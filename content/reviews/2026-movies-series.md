@@ -24,6 +24,10 @@ years = ["2026"]
 
 <hr />
 
+<p><a href="https://www.rottentomatoes.com/tv/a_shop_for_killers/s02"><strong>A Shop for Killers: Season 2</strong></a><br />My Rating: 7<br />Disney+</p>
+
+<p><a href="https://www.rottentomatoes.com/tv/leanne/s02"><strong>Leanne: Season 2</strong></a><br />My Rating: 8<br />Netflix</p>
+
 <p><a href="https://www.rottentomatoes.com/tv/high_potential"><strong>High Potential: Season 2</strong></a><br />My Rating: 7<br />Disney+</p>
 
 <p><a href="https://static.rottentomatoes.com/tv/one_piece_2023/s02"><strong>One Piece: Season 2</strong></a><br />My Rating: 8<br />Netflix</p>
