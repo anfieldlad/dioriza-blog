@@ -22,6 +22,12 @@ years = ["2026"]
 
 <p><a href="https://www.imdb.com/title/tt22084616/"><strong>Spider-Man: Brand New Day</strong></a><br />My Rating: 7<br />Ciputra Cibubur XXI</p>
 
+<p><a href="https://www.themoviedb.org/movie/1721251-bapak-paling-jujur"><strong>Bapak Paling Jujur</strong></a><br />My Rating: 7.5<br />Ciputra Cibubur XXI</p>
+
+<p><a href="https://www.themoviedb.org/movie/1618188-gjls-berapi-api"><strong>GJLS: Berapi-Api</strong></a><br />My Rating: 5<br />Living World Kota Wisata XXI</p>
+
+<p><a href="https://www.imdb.com/title/tt32558705/"><strong>The Hunger Games: Sunrise on the Reaping</strong></a><br />My Rating: 7<br />CGV fX Sudirman</p>
+
 <hr />
 
 <p><a href="https://www.rottentomatoes.com/tv/a_shop_for_killers/s02"><strong>A Shop for Killers: Season 2</strong></a><br />My Rating: 7<br />Disney+</p>
