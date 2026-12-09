@@ -81,6 +81,7 @@
 
 @media (max-width: 899px) {
   .site { grid-template-columns: 1fr; }
+  .main-frame { max-width: var(--read-w); margin-inline: 0; }
   .sidebar { height: auto; position: sticky; z-index: 10; padding: 12px 16px; overflow: visible; }
   .sidebar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .brand { font-size: 1.25rem; }

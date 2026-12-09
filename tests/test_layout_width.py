@@ -50,3 +50,10 @@ class WidthCssTest(unittest.TestCase):
         self.assertRegex(layout, r"\.main-frame \{[^}]*max-width: var\(--wide-w\);[^}]*margin-inline: auto;")
         self.assertRegex(layout, r"\.main \{[^}]*max-width: var\(--read-w\);")
         self.assertRegex(layout, r"\.main-wide \{ max-width: none; \}")
+
+
+class MobileFrameTest(unittest.TestCase):
+    def test_below_900_frame_keeps_old_760_left_aligned_cap(self):
+        layout = (site.ROOT / "assets/css/layout.css").read_text()
+        mobile = layout.split("@media (max-width: 899px)", 1)[1].split("\n}\n", 1)[0]
+        self.assertIn(".main-frame { max-width: var(--read-w); margin-inline: 0; }", mobile)
