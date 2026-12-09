@@ -41,7 +41,7 @@ The trips index's sorting moves into `trips/sorted.html`, so `/trips/` and the h
    - "Recently watched" is that year's entries in descending `n` (latest watched first), up to 6.
    - If the year has fewer than 6, the list is topped up from the previous year, again in descending `n`.
    - Each card links to its row on the year page (`/watchlist/<year>/#e<n>`).
-2. **"Latest review".** This is the newest entry with a `review`, scanning years newest first and `n` descending. Today that is Attack on Titan (2026, #26).
+2. **"Latest review".** This is the newest entry with a `review`, scanning years newest first and `n` descending. Today that is Attack on Titan (2026, #27).
    - The pull quote is `quote` if set. Otherwise it is the review's first sentence, after `markdownify | plainify`, matched with `^.*?[.!?](\s|$)`, then trimmed.
    - If the review has no sentence end, the quote is the whole plain review truncated at 200 characters.
 3. **Rating chip.** It shows the number only, styled like a small tag: Instrument Sans, `tabular-nums`, `--ink` on `--bar-track`. It reads "Rated 9 out of 10" to screen readers through visually hidden text. No color carries meaning by itself.
@@ -127,7 +127,7 @@ class LatestReviewTest(unittest.TestCase):
     def test_latest_review_is_attack_on_titan(self):
         self.assertIn('<h2 id="review-title">Latest review</h2>', self.block)
         self.assertIn("Attack on Titan: Complete Series (2013–2023)", self.block)
-        self.assertIn('href="/watchlist/2026/#e26"', self.block)
+        self.assertIn('href="/watchlist/2026/#e27"', self.block)
         self.assertIn(">Read the review →</a>", self.block)
 
     def test_pull_quote_is_first_sentence(self):

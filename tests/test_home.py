@@ -71,3 +71,10 @@ class TripNotesTest(unittest.TestCase):
 
     def test_old_latest_list_is_gone(self):
         self.assertNotIn('class="archive-row"', self.html)
+
+
+class ReviewPosterCssTest(unittest.TestCase):
+    def test_review_poster_fills_its_grid_column(self):
+        # .poster-strip is a fixed 120px; the review column narrows to 80px on small screens.
+        css = (site.ROOT / "assets/css/components/home.css").read_text()
+        self.assertIn(".review-feature .poster-strip { width: 100%; }", css)
