@@ -1,0 +1,71 @@
+entries:
+  - title: Nanti Kita Cerita Tentang Hari Ini
+    kind: movie
+    rating: 7
+    where: XXI Epicentrum
+    imdb: tt10773114
+  - title: Bad Boys for Life
+    kind: movie
+    rating: 7
+    where: CGV Slipi Jaya
+    imdb: tt1502397
+  - title: Birds of Prey
+    kind: movie
+    rating: 7
+    where: XXI Epicentrum
+    imdb: tt7713068
+  - title: 'Milea: Suara dari Dilan'
+    kind: movie
+    rating: 7
+    where: XXI Metropole
+    imdb: tt11127878
+  - title: Sebelum Iblis Menjemput Ayat 2
+    kind: movie
+    rating: 7
+    where: XXI Epicentrum
+    imdb: tt10776270
+  - title: Onward
+    kind: movie
+    rating: 9
+    where: XXI Epicentrum
+    imdb: tt7146812
+  - title: Enola Holmes
+    kind: movie
+    rating: 7
+    where: Netflix
+    imdb: tt7846844
+  - title: Giri/Haji
+    kind: series
+    rating: 7
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/giri_haji
+  - title: 'Money Heist: Part 4'
+    kind: series
+    rating: 7
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/money_heist/s04
+  - title: 'Kingdom: Season 2'
+    kind: series
+    rating: 7
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/kingdom/s02
+  - title: 'Dark: Season 3'
+    kind: series
+    rating: 9
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/dark/s03
+  - title: 'The Umbrella Academy: Season 2'
+    kind: series
+    rating: 7
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/the_umbrella_academy/s02
+  - title: 'Killing Eve: Season 1'
+    kind: series
+    rating: 7
+    where: Mola TV
+    link: https://www.rottentomatoes.com/tv/killing_eve/s01
+  - title: The Queen's Gambit
+    kind: series
+    rating: 9
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/the_queens_gambit

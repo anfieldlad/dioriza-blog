@@ -1,0 +1,86 @@
+entries:
+  - title: Captain Marvel
+    kind: movie
+    rating: 7
+    where: CGV Slipi Jaya
+    imdb: tt4154664
+  - title: 'Avengers: Endgame'
+    kind: movie
+    rating: 8
+    where: CGV Slipi Jaya
+    imdb: tt4154796
+  - title: 'Spider-Man: Far From Home'
+    kind: movie
+    rating: 7
+    where: CGV Slipi Jaya
+    imdb: tt6320628
+  - title: 'Terminator: Dark Fate'
+    kind: movie
+    rating: 6
+    where: CGV Grand Indonesia
+    imdb: tt6450804
+  - title: Frozen II
+    kind: movie
+    rating: 8
+    where: CGV FX Senayan
+    imdb: tt4520988
+  - title: 'Jumanji: The Next Level'
+    kind: movie
+    rating: 7
+    where: CGV Grand Indonesia (Gold Class)
+    imdb: tt7975244
+  - title: 'Star Wars: The Rise of Skywalker'
+    kind: movie
+    rating: 7
+    where: CGV Slipi Jaya
+    imdb: tt2527338
+  - title: Spies in Disguise
+    kind: movie
+    rating: 8
+    where: CGV Central Park
+    imdb: tt5814534
+  - title: 'Game of Thrones: Season 8'
+    kind: series
+    rating: 6
+    where: HBO
+    link: https://www.rottentomatoes.com/tv/game_of_thrones/s08
+  - title: 'Stranger Things: Season 3'
+    kind: series
+    rating: 9
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/stranger_things/s03
+  - title: 'Dark: Season 2'
+    kind: series
+    rating: 9
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/dark/s02
+  - title: 'The Umbrella Academy: Season 1'
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/the_umbrella_academy/s01
+  - title: 'Peaky Blinders: Season 5'
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/peaky_blinders/s05
+  - title: 'Money Heist: Part 3'
+    kind: series
+    rating: 7
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/money_heist/s03
+  - title: 'Kingdom: Season 1'
+    kind: series
+    rating: 7
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/kingdom_2019/s01
+  - title: Bodyguard
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/bodyguard
+  - title: Crashing
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/crashing_2016

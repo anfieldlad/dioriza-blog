@@ -1,0 +1,86 @@
+entries:
+  - title: Raya and the Last Dragon
+    kind: movie
+    rating: 6
+    where: Disney+
+    imdb: tt5109280
+  - title: Luca
+    kind: movie
+    rating: 8
+    where: Disney+
+    imdb: tt12801262
+  - title: 'Rurouni Kenshin: The Final'
+    kind: movie
+    rating: 7
+    where: Netflix
+    imdb: tt11809034
+  - title: 'Rurouni Kenshin: The Beginning'
+    kind: movie
+    rating: 7
+    where: Netflix
+    imdb: tt11991748
+  - title: Black Widow
+    kind: movie
+    rating: 7
+    where: Disney+
+    imdb: tt3480822
+  - title: Shang-Chi and the Legend of the Ten Rings
+    kind: movie
+    rating: 8
+    where: Disney+
+    imdb: tt9376612
+  - title: Eternals
+    kind: movie
+    rating: 8
+    where: XXI Mal Ciputra Cibubur
+    imdb: tt9032400
+  - title: 'Spider-Man: No Way Home'
+    kind: movie
+    rating: 8
+    where: XXI Lotte Shopping Avenue
+    imdb: tt10872600
+  - title: WandaVision
+    kind: series
+    rating: 9
+    where: Disney+
+    link: https://www.rottentomatoes.com/tv/wandavision/s01
+  - title: 'Loki: Season 1'
+    kind: series
+    rating: 8
+    where: Disney+
+    link: https://www.rottentomatoes.com/tv/loki/s01
+  - title: Alice in Borderland
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://asianwiki.com/Alice_in_Borderland
+  - title: 'Hospital Playlist: Season 2'
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://asianwiki.com/Hospital_Playlist_2
+  - title: Kotaro Lives Alone
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://asianwiki.com/Kotaro_Lives_By_Himself
+  - title: 'Kingdom: Ashin of the North (Special Episode)'
+    kind: series
+    rating: 7
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/kingdom_2019/114483
+  - title: Squid Game
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://asianwiki.com/Squid_Game
+  - title: 'Money Heist: Part 5'
+    kind: series
+    rating: 8
+    where: Netflix
+    link: https://www.rottentomatoes.com/tv/money_heist/s05
+  - title: Hawkeye
+    kind: series
+    rating: 8
+    where: Disney+
+    link: https://www.rottentomatoes.com/tv/hawkeye/s01
