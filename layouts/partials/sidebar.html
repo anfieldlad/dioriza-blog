@@ -1,0 +1,31 @@
+{{- $years := where site.RegularPages "Section" "watchlist" -}}
+<header class="sidebar">
+  <div class="sidebar-top">
+    <a class="brand" href="/">{{ replace site.Title " " "<br>" | safeHTML }}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  </div>
+  <div class="sidebar-menu" id="site-menu">
+    <p class="tagline">{{ site.Params.intro }}</p>
+    <nav class="sidebar-nav" aria-label="Main">
+      {{- range site.Menus.main }}
+        {{- $exact := $.IsMenuCurrent "main" . -}}
+        {{- $within := $.HasMenuCurrent "main" . -}}
+        <a href="{{ .URL }}" class="{{ if or $exact $within }}is-active{{ end }}"{{ if $exact }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    {{- with $years }}
+    <div class="sidebar-years">
+      <p class="sidebar-label">Watchlist years</p>
+      <ul>
+        {{- range sort . "Params.year" "desc" }}
+        <li><a href="{{ .RelPermalink }}">{{ .Params.year }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+      <span class="theme-toggle-icon" aria-hidden="true"></span>
+      <span>Night mode</span>
+    </button>
+  </div>
+</header>

@@ -10,11 +10,16 @@
     {{ partial "head/css.html" . }}
   </head>
   <body>
-    {{ partial "header.html" . }}
-    <main class="shell site-main" id="content">
-      {{ block "main" . }}{{ end }}
-    </main>
-    {{ partial "footer.html" . }}
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="site">
+      {{ partial "sidebar.html" . }}
+      <div class="main-col">
+        <main class="main" id="content" tabindex="-1">
+          {{ block "main" . }}{{ end }}
+        </main>
+        {{ partial "footer.html" . }}
+      </div>
+    </div>
     {{ $js := resources.Get "js/site.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
     <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
   </body>
