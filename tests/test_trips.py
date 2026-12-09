@@ -273,11 +273,11 @@ class TripsIndexTest(unittest.TestCase):
         self.assertIn('href="/trips/umroh-2024/"', lead)
         self.assertIn("Saudi Arabia", lead)
         self.assertIn("October 2024", lead)
-        self.assertIn('<div class="trip-band trip-band-lead" aria-hidden="true"><span>', lead)
+        self.assertRegex(lead, r'<img class="trip-photo trip-photo-lead" src="/trips/umroh-2024/jabal-khandamah_hu_[0-9a-f]+\.webp"[^>]* alt=""')
 
     def test_lead_image_link_is_hidden_from_assistive_tech(self):
         lead = re.search(r'<section class="trip-lead"[^>]*>(.*?)</section>', self.html, re.S).group(1)
-        self.assertRegex(lead, r'<a href="/trips/umroh-2024/" aria-hidden="true" tabindex="-1">\s*<div class="trip-band')
+        self.assertRegex(lead, r'<a href="/trips/umroh-2024/" aria-hidden="true" tabindex="-1">\s*<img class="trip-photo trip-photo-lead"')
         self.assertRegex(lead, r'<h2 id="lead-title"><a href="/trips/umroh-2024/">')
 
     def test_grouped_by_year_newest_first(self):
@@ -298,3 +298,20 @@ class TripsIndexTest(unittest.TestCase):
         row = re.search(r'<li class="trip-row is-cancelled">(.*?)</li>', self.html, re.S).group(1)
         self.assertIn("<s>", row)
         self.assertIn('<span class="trip-status">Cancelled</span>', row)
+
+
+class UmrohHeroTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/trips/umroh-2024/")
+
+    def test_hero_figure_with_caption(self):
+        self.assertRegex(self.html, r'<figure class="trip-hero">\s*<img class="trip-photo trip-photo-hero" src="/trips/umroh-2024/jabal-khandamah_hu_[0-9a-f]+\.webp"[^>]* alt="" fetchpriority="high"')
+        self.assertIn('<figcaption class="meta">With my family on Jabal Khandamah, Mecca</figcaption>', self.html)
+
+    def test_never_upscaled_beyond_the_source_width(self):
+        widths = [int(w) for w in re.findall(r'\.webp (\d+)w', re.search(r'<img class="trip-photo trip-photo-hero"[^>]*>', self.html).group(0))]
+        self.assertEqual(widths, [750, 1500])
+
+    def test_photos_crop_to_four_by_three(self):
+        css = (site.ROOT / "assets/css/components/trips.css").read_text()
+        self.assertIn(".trip-photo-hero, .trip-photo-lead { aspect-ratio: 4 / 3; object-fit: cover; }", css)

@@ -123,17 +123,5 @@ class FinalReviewFixesTest(unittest.TestCase):
             self.assertIn(f"{selector} {{ max-width: var(--read-w); }}", narrow)
 
     def test_lead_photo_sizes_follow_the_lead_column(self):
-        def add_photo(src):
-            import shutil
-            bundle = src / "content/trips/umroh-2024"
-            shutil.copy(src / "assets/posters/movie-1476928.jpg", bundle / "a.jpg")
-            md = bundle / "index.md"
-            md.write_text(md.read_text().replace('city = "Madinah & Mecca"', 'city = "Madinah & Mecca"\nhero = "a.jpg"', 1))
-
-        from tests.test_trips import build_copy
-        code, log, out = build_copy(add_photo)
-        self.assertEqual(code, 0, log)
-        html = (out / "trips/index.html").read_text()
-        self.assertIn('sizes="(max-width: 899px) 100vw, (max-width: 1399px) 760px, 480px"', html)
-        page = (out / "trips/umroh-2024/index.html").read_text()
-        self.assertIn('sizes="(max-width: 899px) 100vw, 760px"', page)
+        self.assertIn('sizes="(max-width: 899px) 100vw, (max-width: 1399px) 760px, 480px"', site.read("/trips/"))
+        self.assertIn('sizes="(max-width: 899px) 100vw, 760px"', site.read("/trips/umroh-2024/"))

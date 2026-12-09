@@ -1,6 +1,6 @@
 .trip-hero { margin: 0 0 0; }
 .trip-photo { display: block; width: 100%; height: auto; }
-.trip-photo-hero { aspect-ratio: 16 / 9; object-fit: cover; }
+.trip-photo-hero, .trip-photo-lead { aspect-ratio: 4 / 3; object-fit: cover; }
 .trip-band {
   display: flex; align-items: flex-end;
   background: var(--side); color: var(--side-ink);
