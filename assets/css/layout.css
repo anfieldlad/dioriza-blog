@@ -75,6 +75,9 @@
   color: var(--muted);
 }
 
+.tmdb-logo { display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.tmdb-logo img { display: block; }
+
 @media (max-width: 899px) {
   .site { grid-template-columns: 1fr; }
   .sidebar { height: auto; position: sticky; z-index: 10; padding: 12px 16px; overflow: visible; }

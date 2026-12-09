@@ -197,6 +197,12 @@ class IndexTest(unittest.TestCase):
         for path in ("/", "/watchlist/", "/notes/"):
             self.assertIn("This product uses the TMDB API but is not endorsed or certified by TMDB.", site.read(path))
 
+    def test_tmdb_logo_in_footer(self):
+        html = site.read("/")
+        self.assertRegex(html, r'<a class="tmdb-logo" href="https://www.themoviedb.org/"><img src="/images/tmdb(?:\.[0-9a-f]+)?\.svg" alt="TMDB" width="\d+" height="\d+"></a>')
+        svg = (site.ROOT / "assets" / "images" / "tmdb.svg").read_text(encoding="utf-8")
+        self.assertNotIn("<script", svg)
+
     def test_anchor_offset_for_sticky_bar(self):
         css = (site.ROOT / "assets" / "css" / "layout.css").read_text(encoding="utf-8")
         self.assertIn("scroll-margin-top: 4.5rem", css)
