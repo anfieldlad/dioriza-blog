@@ -14,10 +14,12 @@
     <div class="site">
       {{ partial "sidebar.html" . }}
       <div class="main-col">
-        <main class="main" id="content" tabindex="-1">
-          {{ block "main" . }}{{ end }}
-        </main>
-        {{ partial "footer.html" . }}
+        <div class="main-frame">
+          <main class="main{{ block "main-class" . }}{{ end }}" id="content" tabindex="-1">
+            {{ block "main" . }}{{ end }}
+          </main>
+          {{ partial "footer.html" . }}
+        </div>
       </div>
     </div>
     {{ $js := resources.Get "js/site.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}

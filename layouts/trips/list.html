@@ -1,3 +1,4 @@
+{{ define "main-class" }} main-wide{{ end }}
 {{ define "main" }}
   {{- $sorted := partial "trips/sorted.html" .RegularPages -}}
   {{- $trips := $sorted.trips -}}{{- $lead := $sorted.lead -}}
