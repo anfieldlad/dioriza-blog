@@ -83,6 +83,53 @@ A new year needs two files: `data/watchlist/<year>.yaml` starting with `entries:
 
 `scripts/migrate_watchlist.py` is the one-off script that produced the YAML from the original Markdown pages; it is kept as a record of how the data was made.
 
+## Trips and photos
+
+### Trip bundles
+
+Each trip is a page bundle: `content/trips/<slug>/index.md`, with its photos next to it in the same folder. `content/trips/tokyo-2023/index.md` is the example to copy. Its front matter:
+
+```toml
+title = "Tokyo 2023"
+date = 2023-11-12T11:29:15+00:00
+type = "trips"
+slug = "tokyo-2023"
+summary = "My first trip abroad with my wife, ..."
+country = "Japan"
+city = "Tokyo"
+start = 2023-11-04
+end = 2023-11-11
+highlights = "Disneyland, Kawaguchiko, Coldplay"
+status = "done"
+route = ["Jakarta", "Bali", "Hanoi", "Tokyo", "Singapore", "Jakarta"]
+stays = ["G-Stays Shinjuku", "Hotel Amanek Asakusa Ekimae"]
+booked = ["Tokyo Disneyland 1-Day Passport", "Shibuya Sky"]
+```
+
+The build checks these keys (`layouts/partials/trips/trip.html`) and fails with a clear message if they are wrong:
+
+- `status` must be `done` or `cancelled`.
+- `city` is required.
+- `start` and `end` are required for `done` trips, and `end` must not be before `start`.
+
+### Day index and sections
+
+Write each day as a `## Day N: Title` heading. The headings become the sticky day index (chips on mobile), and the current day is highlighted while you scroll. Costs go under `## Costs` and practical notes under `## Details`.
+
+### Adding photos
+
+Photos are my own. No stock or scraped images.
+
+1. Drop JPEGs into `content/trips/<slug>/`.
+2. For a hero image, set `hero = "tokyo-hero.jpg"` in the front matter. The file must be in the bundle, otherwise the build fails. Without `hero`, the page shows a colored band with the city name. If `hero_caption` is set, it is shown as the visible caption.
+3. For photos inside a day, add a gallery under that day's heading:
+
+   ```
+   {{< gallery files="a.jpg b.jpg" caption="Shibuya at night" alt="Crowds crossing Shibuya" >}}
+   ```
+
+   Separate files with spaces. Every file must be in the bundle. `alt` defaults to `caption`, and a gallery with neither fails the build. Images are resized to WebP automatically.
+
 ## Deployment
 
 A separate deployment guide for Vercel is available here:
