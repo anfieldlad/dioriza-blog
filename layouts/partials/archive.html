@@ -1,0 +1,18 @@
+{{- $pages := .pages -}}
+{{- $fmt := .dateFormat | default "2 Jan" -}}
+{{- range $pages.GroupByDate "2006" }}
+<section class="archive-year" aria-labelledby="archive-{{ .Key }}">
+  <h2 class="archive-year-label" id="archive-{{ .Key }}">{{ .Key }}</h2>
+  <ol class="archive-list">
+    {{- range .Pages }}
+    <li class="archive-row">
+      <a class="archive-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- with .Params.summary }}
+      <p class="archive-summary">{{ . }}</p>
+      {{- end }}
+      <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $fmt }}</time>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}

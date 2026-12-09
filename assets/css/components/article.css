@@ -1,0 +1,4 @@
+.article-head { margin-bottom: 2rem; }
+.article-head h1 { margin-bottom: 0.4rem; }
+.article-head .meta { margin: 0; }
+.article .prose > p:first-child { font-size: 1.25rem; line-height: 1.55; }
