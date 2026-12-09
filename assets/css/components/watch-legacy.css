@@ -64,4 +64,4 @@
 }
 .watch-review { margin: 10px 0 4px; padding-left: 14px; border-left: 3px solid var(--accent); max-width: var(--measure); }
 .watch-review p { margin: 0 0 0.8em; }
-.watch-entry-featured.is-open { background: color-mix(in srgb, var(--paper) 92%, var(--ink)); }
+.watch-entry-featured.is-open { background: color-mix(in srgb, var(--paper) 95%, var(--ink)); }
