@@ -6,10 +6,16 @@
       <h1>{{ .Title }}</h1>
       {{- if $t.cancelled }}<p class="trip-status">Cancelled</p>{{ end }}
     </header>
+    {{- if and .Params.hero (.Resources.Get .Params.hero) }}
     <figure class="trip-hero">
       {{ partial "trips/photo-or-fallback.html" (dict "page" . "size" "hero") }}
-      {{- with .Params.hero_caption }}{{ if $.Params.hero }}<figcaption class="meta">{{ . }}</figcaption>{{ end }}{{ end }}
+      {{- with .Params.hero_caption }}<figcaption class="meta">{{ . }}</figcaption>{{ end }}
     </figure>
+    {{- else }}
+    <div class="trip-hero">
+      {{ partial "trips/photo-or-fallback.html" (dict "page" . "size" "hero") }}
+    </div>
+    {{- end }}
     {{ partial "trips/summary-card.html" (dict "page" . "trip" $t) }}
     <div class="trip-body">
       {{ partial "trips/day-index.html" . }}

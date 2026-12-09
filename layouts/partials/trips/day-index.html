@@ -4,7 +4,7 @@
 {{- end -}}{{- end -}}
 {{- if $days -}}
 <nav class="trip-day-index" aria-label="Days">
-  <ol>{{ range $days }}<li><a href="#{{ .ID }}">{{ index (split .Title ":") 0 }}</a><span class="meta">{{ trim (substr .Title (add (len (index (split .Title ":") 0)) 1)) " " | plainify }}</span></li>{{ end }}</ol>
-  {{- with $other }}<ul class="trip-day-other">{{ range . }}<li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>{{ end }}</ul>{{ end }}
+  <ol role="list">{{ range $days }}{{ $head := index (split .Title ":") 0 }}{{ $has := strings.Contains .Title ":" }}<li><a href="#{{ .ID }}">{{ if $has }}{{ $head }}{{ else }}{{ .Title | plainify }}{{ end }}</a>{{ if $has }}<span class="meta">{{ trim (substr .Title (add (len $head) 1)) " " | plainify }}</span>{{ end }}</li>{{ end }}</ol>
+  {{- with $other }}<ul class="trip-day-other" role="list">{{ range . }}<li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>{{ end }}</ul>{{ end }}
 </nav>
 {{- end -}}

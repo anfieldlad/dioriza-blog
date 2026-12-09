@@ -6,10 +6,10 @@
   background: var(--side); color: var(--side-ink);
   font-family: var(--serif); line-height: 1;
 }
-.trip-band-hero { aspect-ratio: 16 / 7; padding: 24px 28px; font-size: clamp(2.5rem, 8vw, 4.5rem); }
-.trip-band-lead { aspect-ratio: 16 / 7; padding: 20px 24px; font-size: clamp(2rem, 6vw, 3.5rem); }
+.trip-band-hero { aspect-ratio: 16 / 7; padding: 24px 28px 56px; font-size: clamp(2.5rem, 8vw, 4.5rem); }
+.trip-band-lead { aspect-ratio: 16 / 7; padding: 20px 24px 56px; font-size: clamp(2rem, 6vw, 3.5rem); }
 .trip-band-thumb { width: 80px; height: 60px; padding: 6px 8px; font-size: 0.8125rem; }
-.trip-hero figcaption { margin-top: 6px; }
+.trip-hero figcaption { margin: 6px 0 40px; }
 
 .trip-card {
   position: relative; margin: -40px 20px 2.5rem; padding: 18px 20px;
@@ -28,14 +28,16 @@
 .trip-day-index a { color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
 .trip-day-index a:hover { color: var(--accent); text-decoration: underline; }
 .trip-day-index a[aria-current] { color: var(--accent); font-weight: 600; }
-.trip-day-other { margin-top: 12px !important; }
+.trip-day-index ul.trip-day-other { margin-top: 12px; }
 .trip .prose h2 { scroll-margin-top: 24px; }
 .trip-status { font-family: var(--sans); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0.4rem 0 0; }
 
 @media (max-width: 899px) {
   .trip-card { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -24px 12px 2rem; }
+  .trip-band-hero, .trip-band-lead { padding-bottom: 40px; }
+  .trip-hero figcaption { margin-bottom: 24px; }
   .trip-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .trip-day-index { position: static; overflow-x: auto; }
+  .trip-day-index { position: static; overflow-x: auto; padding: 6px 4px; }
   .trip-day-index ol { display: flex; gap: 8px; }
   .trip-day-index li { border: 1px solid var(--rule); padding: 4px 10px; white-space: nowrap; }
   .trip-day-index li .meta, .trip-day-other { display: none; }
@@ -43,4 +45,6 @@
 }
 @media (max-width: 479px) {
   .trip-card { grid-template-columns: minmax(0, 1fr); margin: -16px 8px 1.5rem; }
+  .trip-band-hero, .trip-band-lead { padding-bottom: 32px; }
+  .trip-hero figcaption { margin-bottom: 16px; }
 }

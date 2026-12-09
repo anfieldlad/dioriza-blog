@@ -61,7 +61,7 @@ def build_copy(edit):
         ".git", ".venv", "tools", "public", "resources", ".superpowers", "__pycache__"))
     edit(src)
     out = pathlib.Path(tmp) / "out"
-    r = subprocess.run([site.HUGO, "--source", str(src), "--destination", str(out), "--quiet"], capture_output=True, text=True)
+    r = subprocess.run([site.HUGO, "--source", str(src), "--destination", str(out)], capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr, out
 
 
@@ -75,6 +75,28 @@ class TripPageTest(unittest.TestCase):
 
     def test_fallback_band_without_photos(self):
         self.assertRegex(self.html, r'<div class="trip-band trip-band-hero" aria-hidden="true"><span>Tokyo</span></div>')
+
+    def test_no_photo_hero_is_div_not_figure(self):
+        self.assertIn('<div class="trip-hero">', self.html)
+        self.assertNotIn('<figure class="trip-hero">', self.html)
+
+    def test_missing_hero_fails_build(self):
+        def edit(src):
+            f = src / "content" / "trips" / "tokyo-2023" / "index.md"
+            text = f.read_text(encoding="utf-8")
+            self.assertIn('status = "done"', text)
+            f.write_text(text.replace('status = "done"', 'status = "done"\nhero = "nope.jpg"', 1), encoding="utf-8")
+        code, out, _ = build_copy(edit)
+        self.assertNotEqual(code, 0)
+        self.assertIn('hero "nope.jpg" not found', out)
+
+    def test_band_padding_clears_card_overlap(self):
+        css = (site.ROOT / "assets" / "css" / "components" / "trips.css").read_text(encoding="utf-8")
+        self.assertIn("padding: 24px 28px 56px", css)
+        self.assertNotIn("!important", css)
+
+    def test_day_index_lists_keep_role(self):
+        self.assertIn('<ol role="list">', self.html)
 
     def test_summary_card_cells(self):
         card = re.search(r'<dl class="trip-card">(.*?)</dl>', self.html, re.S).group(1)
@@ -117,10 +139,8 @@ class TripPageTest(unittest.TestCase):
         def edit(src):
             f = src / "content" / "trips" / "tokyo-2018" / "index.md"
             text = f.read_text(encoding="utf-8")
-            fm = tomllib.loads(text.split("+++")[1])
             start = text.split("+++")[1]
-            import re as _re
-            new = _re.sub(r"(?m)^end\s*=.*$", lambda m: "end = " + _re.search(r"(?m)^start\s*=\s*(.*)$", start).group(1), start)
+            new = re.sub(r"(?m)^end\s*=.*$", lambda m: "end = " + re.search(r"(?m)^start\s*=\s*(.*)$", start).group(1), start)
             f.write_text(text.replace(start, new), encoding="utf-8")
         code, out, dest = build_copy(edit)
         self.assertEqual(code, 0, out)

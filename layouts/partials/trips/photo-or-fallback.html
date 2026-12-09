@@ -1,12 +1,13 @@
 {{- $p := .page -}}
 {{- $size := .size | default "hero" -}}
 {{- $img := false -}}
-{{- with $p.Params.hero }}{{ $img = $p.Resources.Get . }}{{ end -}}
+{{- with $p.Params.hero }}{{ $img = $p.Resources.Get . }}{{ if not $img }}{{ errorf "trip %s: hero %q not found in bundle" $p.File.Path . }}{{ end }}{{ end -}}
 {{- with $img -}}
   {{- $w := cond (eq $size "thumb") 160 1520 -}}
   {{- $big := .Resize (printf "%dx webp q75" $w) -}}
   {{- $small := .Resize (printf "%dx webp q75" (div $w 2)) -}}
   {{- $alt := $p.Params.hero_caption | default (printf "%s, %s" $p.Params.city $p.Params.country) -}}
+  {{- if and (eq $size "hero") $p.Params.hero_caption }}{{ $alt = "" }}{{ end -}}
   <img class="trip-photo trip-photo-{{ $size }}" src="{{ $big.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $big.RelPermalink }} {{ $big.Width }}w" sizes="{{ cond (eq $size "thumb") "80px" "(max-width: 899px) 100vw, 760px" }}" width="{{ $big.Width }}" height="{{ $big.Height }}" alt="{{ $alt }}" {{ if eq $size "hero" }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
 {{- else -}}
   <div class="trip-band trip-band-{{ $size }}" aria-hidden="true"><span>{{ $p.Params.city }}</span></div>
