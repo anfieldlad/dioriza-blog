@@ -12,7 +12,7 @@ aliases = ["/itineraries/cancelled-singapore-2020/"]
 city = "Singapore"
 highlights = "Fully booked, cancelled by COVID-19"
 status = "cancelled"
-route = ["Jakarta", "Singapore"]
+route = ["Jakarta", "Singapore", "Jakarta"]
 stays = ["BOND Boutique Capsule Hotel"]
 booked = ["Universal Studios Singapore", "ArtScience Museum: Disney: Magic of Animation"]
 +++
