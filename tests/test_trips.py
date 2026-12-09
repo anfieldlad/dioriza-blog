@@ -147,3 +147,15 @@ class TripPageTest(unittest.TestCase):
         html = (dest / "trips" / "tokyo-2018" / "index.html").read_text(encoding="utf-8")
         card = re.search(r'<dl class="trip-card">(.*?)</dl>', html, re.S).group(1)
         self.assertRegex(card, r"<dd>\d{1,2} \w+ 2018<span class=\"meta\"> · 1 day</span>")
+
+
+class TripNavTest(unittest.TestCase):
+    def test_script_only_on_trip_pages(self):
+        self.assertRegex(site.read("/trips/tokyo-2023/"), r'<script src="/js/trip-nav\.[0-9a-f]+\.js" integrity="[^"]+" defer></script>')
+        self.assertNotIn("trip-nav", site.read("/trips/"))
+        self.assertNotIn("trip-nav", site.read("/watchlist/2026/"))
+
+    def test_script_source(self):
+        js = (site.ROOT / "assets" / "js" / "trip-nav.js").read_text(encoding="utf-8")
+        for needle in ("IntersectionObserver", "aria-current", ".trip-day-index"):
+            self.assertIn(needle, js)
