@@ -31,6 +31,10 @@
 .trip-day-index ul.trip-day-other { margin-top: 12px; }
 .trip .prose h2 { scroll-margin-top: 24px; }
 .trip-status { font-family: var(--sans); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0.4rem 0 0; }
+.gallery { margin: 1.5rem 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery-1 { grid-template-columns: minmax(0, 1fr); }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gallery figcaption { grid-column: 1 / -1; font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); }
 
 @media (max-width: 899px) {
   .trip-card { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -24px 12px 2rem; }

@@ -159,3 +159,45 @@ class TripNavTest(unittest.TestCase):
         js = (site.ROOT / "assets" / "js" / "trip-nav.js").read_text(encoding="utf-8")
         for needle in ("IntersectionObserver", "aria-current", ".trip-day-index", "compareDocumentPosition"):
             self.assertIn(needle, js)
+
+
+def add_photo(src, name="a.jpg"):
+    shutil.copy(src / "assets" / "posters" / "movie-1476928.jpg", src / "content" / "trips" / "tokyo-2023" / name)
+
+
+class PhotoTest(unittest.TestCase):
+    def test_hero_photo_replaces_band(self):
+        def edit(src):
+            add_photo(src)
+            p = src / "content" / "trips" / "tokyo-2023" / "index.md"
+            p.write_text(p.read_text(encoding="utf-8").replace('status = "done"', 'status = "done"\nhero = "a.jpg"\nhero_caption = "Kawaguchiko, Day 4"', 1), encoding="utf-8")
+        code, log, out = build_copy(edit)
+        self.assertEqual(code, 0, log)
+        html = (out / "trips" / "tokyo-2023" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("trip-band-hero", html)
+        self.assertIn('<figure class="trip-hero">', html)
+        self.assertRegex(html, r'<img class="trip-photo trip-photo-hero" src="/trips/tokyo-2023/a_hu_[0-9a-f]+\.webp" srcset="[^"]+ \d+w, [^"]+ \d+w"[^>]* alt="" fetchpriority="high"')
+        self.assertIn('<figcaption class="meta">Kawaguchiko, Day 4</figcaption>', html)
+
+    def test_gallery_shortcode(self):
+        def edit(src):
+            add_photo(src, "a.jpg"); add_photo(src, "b.jpg")
+            p = src / "content" / "trips" / "tokyo-2023" / "index.md"
+            text = p.read_text(encoding="utf-8")
+            p.write_text(text.replace("## Day 2", '{{< gallery files="a.jpg b.jpg" caption="Shinjuku at night" >}}\n\n## Day 2', 1), encoding="utf-8")
+        code, log, out = build_copy(edit)
+        self.assertEqual(code, 0, log)
+        html = (out / "trips" / "tokyo-2023" / "index.html").read_text(encoding="utf-8")
+        fig = re.search(r'<figure class="gallery gallery-2">(.*?)</figure>', html, re.S).group(1)
+        self.assertEqual(len(re.findall(r'<img [^>]*loading="lazy"', fig)), 2)
+        self.assertEqual(len(re.findall(r'alt="Shinjuku at night"', fig)), 2)
+        self.assertIn("<figcaption>Shinjuku at night</figcaption>", fig)
+
+    def test_gallery_without_alt_or_caption_fails(self):
+        def edit(src):
+            add_photo(src)
+            p = src / "content" / "trips" / "tokyo-2023" / "index.md"
+            p.write_text(p.read_text(encoding="utf-8").replace("## Day 2", '{{< gallery files="a.jpg" >}}\n\n## Day 2', 1), encoding="utf-8")
+        code, log, _ = build_copy(edit)
+        self.assertNotEqual(code, 0)
+        self.assertIn("gallery needs alt or caption", log)

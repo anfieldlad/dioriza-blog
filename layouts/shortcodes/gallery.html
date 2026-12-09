@@ -1,0 +1,15 @@
+{{- $files := split (.Get "files" | default "") " " -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- if not $alt }}{{ errorf "%s: gallery needs alt or caption" .Page.File.Path }}{{ end -}}
+{{- $imgs := slice -}}
+{{- range $files }}{{ with . }}
+  {{- with $.Page.Resources.Get . }}{{ $imgs = $imgs | append . }}{{ else }}{{ errorf "%s: gallery image %q not found in bundle" $.Page.File.Path . }}{{ end -}}
+{{ end }}{{ end -}}
+<figure class="gallery gallery-{{ len $imgs }}">
+  {{- range $imgs -}}
+    {{- $big := .Resize "720x webp q75" -}}{{- $small := .Resize "360x webp q75" -}}
+    <img src="{{ $big.RelPermalink }}" srcset="{{ $small.RelPermalink }} 360w, {{ $big.RelPermalink }} 720w" sizes="(max-width: 899px) 100vw, 560px" width="{{ $big.Width }}" height="{{ $big.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- end -}}
+  {{- with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
