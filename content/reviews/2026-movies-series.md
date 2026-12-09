@@ -28,6 +28,8 @@ years = ["2026"]
 
 <p><a href="https://www.imdb.com/title/tt32558705/"><strong>The Hunger Games: Sunrise on the Reaping</strong></a><br />My Rating: 7<br />CGV fX Sudirman</p>
 
+<p><a href="https://www.imdb.com/title/tt39073352/"><strong>Pulang Kampung</strong></a><br />My Rating: 7.5<br />Plaza Senayan XXI</p>
+
 <hr />
 
 <p><a href="https://www.rottentomatoes.com/tv/visionquest/s01"><strong>VisionQuest: Limited Series</strong></a><br />My Rating: 8<br />Disney+</p>
