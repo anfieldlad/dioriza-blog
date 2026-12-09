@@ -1,39 +1,36 @@
 {{ define "main" }}
-  <article class="article article-watchlist">
+  {{- $year := .Params.year -}}
+  {{- $entries := partial "watchlist/entries.html" $year -}}
+  {{- $years := slice -}}
+  {{- range $key, $_ := hugo.Data.watchlist }}{{ $years = $years | append $key }}{{ end -}}
+  {{- $prev := "" -}}{{- $next := "" -}}
+  {{- range $i, $y := $years -}}
+    {{- if eq $y $year -}}
+      {{- if gt $i 0 }}{{ $prev = index $years (sub $i 1) }}{{ end -}}
+      {{- if lt (add $i 1) (len $years) }}{{ $next = index $years (add $i 1) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  <article class="watchlist-year">
     <header class="article-head">
-      <p class="label">Watchlist · {{ .Params.year }}</p>
+      <nav class="crumbs label" aria-label="Breadcrumb"><a href="{{ (site.GetPage "/watchlist").RelPermalink }}">Watchlist</a> · {{ $year }}</nav>
       <h1>{{ .Title }}</h1>
       {{ with .Params.summary }}<p class="section-copy">{{ . }}</p>{{ end }}
+      {{- if or $prev $next }}
+      <nav class="year-nav meta" aria-label="Other years">
+        {{- with $prev }}{{ with site.GetPage (printf "/watchlist/%s" .) }}<a rel="prev" href="{{ .RelPermalink }}">← {{ $prev }}</a>{{ end }}{{ end }}
+        {{- with $next }}{{ with site.GetPage (printf "/watchlist/%s" .) }}<a rel="next" href="{{ .RelPermalink }}">{{ $next }} →</a>{{ end }}{{ end }}
+      </nav>
+      {{- end }}
     </header>
 
-    {{ $entry := `<article class="watch-entry"><div class="watch-entry-main"><h3 class="watch-title">$1</h3><div class="watch-meta"><span class="watch-rating">$2</span><span class="watch-source">$3</span></div></div></article>` }}
-    {{ $pattern := `(?s)<p>\s*((?:<a[^>]*>.*?</a>|<strong>.*?</strong>))\s*<br ?/?>\s*My Rating:\s*([0-9.]+)\s*<br ?/?>\s*([^<]+)\s*</p>` }}
-    {{ $parts := split .RawContent "<hr />" }}
+    {{ partial "watchlist/fact-row.html" (dict "entries" $entries "compact" false) }}
 
-    {{ if ge (len $parts) 2 }}
-      {{ $movies := index $parts 0 | replaceRE `(?s)<!--.*?-->` "" | replaceRE $pattern $entry | replaceRE `(?s)<p>\s*</p>` "" }}
-      {{ $series := delimit (after 1 $parts) "" | replaceRE `(?s)<!--.*?-->` "" | replaceRE $pattern $entry | replaceRE `(?s)<p>\s*</p>` "" }}
-      <div class="review-sections">
-        <section class="review-section" aria-labelledby="movies-heading">
-          <div class="review-section-head">
-            <p class="label">Part one</p>
-            <h2 id="movies-heading">Movies</h2>
-          </div>
-          <div class="review-grid">{{ $movies | safeHTML }}</div>
-        </section>
-        <section class="review-section" aria-labelledby="series-heading">
-          <div class="review-section-head">
-            <p class="label">Part two</p>
-            <h2 id="series-heading">Series</h2>
-          </div>
-          <div class="review-grid">{{ $series | safeHTML }}</div>
-        </section>
-      </div>
-    {{ else }}
-      <div class="prose">{{ .Content }}</div>
-    {{ end }}
+    {{ block "watch-controls" . }}{{ end }}
+
+    <ol class="watch-list">
+      {{- range $entries }}
+      {{ partial "watchlist/watch-row.html" . }}
+      {{- end }}
+    </ol>
   </article>
-
-  {{ $js := resources.Get "js/legacy-watch.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
-  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}

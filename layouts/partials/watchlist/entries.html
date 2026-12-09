@@ -1,0 +1,31 @@
+{{- /* Validates one year's data and returns its entries with n, year and url added. */ -}}
+{{- $year := . -}}
+{{- $data := index hugo.Data.watchlist $year -}}
+{{- if not $data -}}
+  {{- errorf "watchlist %s: data/watchlist/%s.yaml is missing" $year $year -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range $i, $e := $data.entries -}}
+  {{- $n := add $i 1 -}}
+  {{- $title := $e.title | default "untitled" -}}
+  {{- range slice "title" "kind" "rating" "where" -}}
+    {{- if not (isset $e .) -}}
+      {{- errorf "watchlist %s entry %d (%s): missing %q" $year $n $title . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not (in (slice "movie" "series") $e.kind) -}}
+    {{- errorf "watchlist %s entry %d (%s): kind must be movie or series, got %q" $year $n $title $e.kind -}}
+  {{- end -}}
+  {{- $url := "" -}}
+  {{- with $e.link -}}
+    {{- $url = . -}}
+  {{- else -}}
+    {{- with $e.imdb -}}
+      {{- $url = printf "https://www.imdb.com/title/%s/" . -}}
+    {{- else -}}
+      {{- with $e.tmdb }}{{ $url = printf "https://www.themoviedb.org/%s" . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $out = $out | append (merge $e (dict "n" $n "year" $year "url" $url)) -}}
+{{- end -}}
+{{- return $out -}}

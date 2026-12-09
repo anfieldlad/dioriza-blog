@@ -1,0 +1,15 @@
+{{- $entries := .entries -}}
+{{- $sum := 0.0 -}}{{- $movies := 0 -}}{{- $reviews := 0 -}}
+{{- range $entries -}}
+  {{- $sum = add $sum (float .rating) -}}
+  {{- if eq .kind "movie" }}{{ $movies = add $movies 1 }}{{ end -}}
+  {{- with .review }}{{ $reviews = add $reviews 1 }}{{ end -}}
+{{- end -}}
+{{- $n := len $entries -}}
+<dl class="fact-row{{ if .compact }} fact-row-compact{{ end }}">
+  <div><dt>Titles</dt><dd>{{ $n }}</dd></div>
+  <div><dt>Movies</dt><dd>{{ $movies }}</dd></div>
+  <div><dt>Series</dt><dd>{{ sub $n $movies }}</dd></div>
+  <div><dt>Average</dt><dd>{{ if $n }}{{ lang.FormatNumber 1 (div $sum $n) }}{{ else }}–{{ end }}</dd></div>
+  <div><dt>Reviews</dt><dd>{{ $reviews }}</dd></div>
+</dl>

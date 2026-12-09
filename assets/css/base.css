@@ -72,6 +72,8 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
   white-space: nowrap;
 }
 
+[hidden] { display: none !important; }
+
 .prose { max-width: var(--measure); }
 .prose h2 { font-size: 1.5rem; margin-top: 2.2em; padding-top: 0.4em; border-top: 1px solid var(--ink); }
 .prose h3 { margin-top: 1.6em; }

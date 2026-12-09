@@ -1,0 +1,94 @@
+import pathlib
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+import yaml
+
+from tests import site
+
+COUNTS = {"2019": 17, "2020": 14, "2021": 17, "2022": 13, "2023": 22, "2024": 11, "2025": 31, "2026": 28}
+
+
+def facts(html):
+    return dict(re.findall(r"<dt>([^<]+)</dt>\s*<dd>([^<]+)</dd>", html))
+
+
+class YearPageTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/watchlist/2026/")
+
+    def test_every_year_renders_all_rows(self):
+        for year, count in COUNTS.items():
+            html = site.read(f"/watchlist/{year}/")
+            self.assertEqual(len(re.findall(r'<li class="watch-row"', html)), count, year)
+
+    def test_rows_are_in_watch_order_with_numbers(self):
+        rows = re.findall(r'<li class="watch-row" id="e(\d+)" data-kind="(movie|series)" data-rating="([0-9.]+)" data-order="(\d+)"', self.html)
+        self.assertEqual([int(r[0]) for r in rows], list(range(1, 29)))
+        self.assertEqual(rows[0][1:], ("movie", "8", "1"))
+        self.assertIn('<span class="watch-n">1</span>', self.html)
+
+    def test_fact_row_is_computed_from_data(self):
+        self.assertEqual(facts(self.html), {"Titles": "28", "Movies": "10", "Series": "18", "Average": "7.7", "Reviews": "4"})
+        self.assertEqual(facts(site.read("/watchlist/2023/"))["Movies"], "20")
+
+    def test_rating_bar(self):
+        self.assertRegex(self.html, r'<span class="rating-fill" style="width: 80%"></span></span><span class="rating-num">8</span>')
+        self.assertIn('<span class="visually-hidden"> out of 10</span>', self.html)
+
+    def test_outbound_links(self):
+        self.assertIn('<a href="https://www.imdb.com/title/tt38607663/">Na Willa</a>', self.html)
+        self.assertIn('<a href="https://www.rottentomatoes.com/tv/attack_on_titan">Attack on Titan', self.html)
+
+    def test_reviews_are_in_the_html_and_toggles_start_hidden(self):
+        self.assertIn("best anime of all time", self.html)
+        toggles = re.findall(r'<button class="watch-toggle" type="button" aria-expanded="true" aria-controls="review-(\d+)" hidden>', self.html)
+        self.assertEqual(len(toggles), 4)
+        for n in toggles:
+            self.assertIn(f'<div class="watch-review prose" id="review-{n}">', self.html)
+
+    def test_every_row_has_a_poster_or_fallback(self):
+        posters = len(re.findall(r'<picture class="poster poster-thumb"', self.html))
+        fallbacks = len(re.findall(r'<span class="poster poster-thumb poster-fallback" aria-hidden="true">', self.html))
+        self.assertEqual(posters + fallbacks, 28)
+
+    def test_breadcrumb_and_year_navigation(self):
+        self.assertRegex(self.html, r'<nav class="crumbs label" aria-label="Breadcrumb"><a href="/watchlist/">Watchlist</a> · 2026</nav>')
+        self.assertIn('<a rel="prev" href="/watchlist/2025/">← 2025</a>', self.html)
+        self.assertNotIn('rel="next"', self.html)
+        first = site.read("/watchlist/2019/")
+        self.assertNotIn('rel="prev"', first)
+        self.assertIn('<a rel="next" href="/watchlist/2020/">2020 →</a>', first)
+
+    def test_legacy_rendering_is_gone(self):
+        self.assertNotIn("watch-entry", self.html)
+        self.assertNotIn("legacy-watch", self.html)
+        for path in (site.ROOT / "content" / "watchlist").glob("20*.md"):
+            self.assertNotIn("My Rating", path.read_text(encoding="utf-8"), path.name)
+        self.assertFalse((site.ROOT / "assets" / "js" / "legacy-watch.js").exists())
+
+    def test_old_urls_still_redirect(self):
+        self.assertTrue(site.is_alias("/reviews/2026-movies-series/"))
+
+
+class ValidationTest(unittest.TestCase):
+    def test_missing_rating_fails_the_build_with_a_clear_message(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp) / "site"
+            shutil.copytree(site.ROOT, src, ignore=shutil.ignore_patterns(
+                ".git", ".venv", "tools", "public", "resources", ".superpowers", "__pycache__"))
+            path = src / "data" / "watchlist" / "2026.yaml"
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            del data["entries"][0]["rating"]
+            path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+            result = subprocess.run([site.HUGO, "--source", str(src), "--destination", str(pathlib.Path(tmp) / "out")],
+                                    capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('watchlist 2026 entry 1 (Na Willa): missing "rating"', result.stdout + result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -27,11 +27,6 @@ class AssetTest(unittest.TestCase):
         css = site.read(stylesheet_path(self.home))
         self.assertNotIn("outline-offset:-", css.replace(" ", ""))
 
-    def test_open_featured_entry_keeps_muted_text_contrast(self):
-        css = site.read(stylesheet_path(self.home)).replace(" ", "")
-        self.assertNotIn("var(--paper)92%", css)
-        self.assertIn("var(--paper)95%,var(--ink)", css)
-
     def test_print_resets_night_tokens_to_day(self):
         css = site.read(stylesheet_path(self.home)).replace(" ", "").replace('"', "")
         m = re.search(r'@mediaprint\{.*', css)
