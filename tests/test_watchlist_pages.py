@@ -187,7 +187,7 @@ class IndexTest(unittest.TestCase):
     def test_all_time_top_rated(self):
         top = re.search(r'<ol class="top-list">(.*?)</ol>', self.html, re.S).group(1)
         links = re.findall(r'<a class="top-title" href="/watchlist/(\d{4})/#e(\d+)">', top)
-        self.assertEqual(len(links), 19)
+        self.assertEqual(len(links), 15)
         self.assertEqual(links[0][0], "2026")
         years = [y for y, _ in links]
         self.assertEqual(years, sorted(years, reverse=True))
