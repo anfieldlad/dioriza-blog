@@ -196,7 +196,8 @@ class IndexTest(unittest.TestCase):
         reviews = re.search(r'<ol class="review-list">(.*?)</ol>', self.html, re.S).group(1)
         self.assertEqual(len(re.findall(r'<li class="review-item">', reviews)), 4)
         self.assertIn('href="/watchlist/2026/#e', reviews)
-        self.assertIn("Years after its release", reviews)
+        self.assertIn("For me, it&rsquo;s the best anime of all time.", reviews)
+        self.assertIn("Finally, after years, I&rsquo;ve finished this series.", reviews)
 
     def test_tmdb_credit_in_footer(self):
         for path in ("/", "/watchlist/", "/notes/"):

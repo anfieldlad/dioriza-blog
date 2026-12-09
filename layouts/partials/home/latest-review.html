@@ -10,7 +10,8 @@
 {{- end -}}
 {{- $result := false -}}
 {{- with $found -}}
-  {{- $pull := .quote | default "" -}}
+  {{- $pull := "" -}}
+  {{- with .quote }}{{ $pull = . | markdownify | plainify | htmlUnescape | strings.TrimSpace }}{{ end -}}
   {{- if not $pull -}}
     {{- $plain := .review | markdownify | plainify | htmlUnescape | strings.TrimSpace -}}
     {{- $first := index (findRE `^[\s\S]*?[.!?](\s|$)` $plain 1) 0 | default "" -}}

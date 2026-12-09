@@ -40,8 +40,21 @@ class LatestReviewTest(unittest.TestCase):
         self.assertIn('href="/watchlist/2026/#e27"', self.block)
         self.assertIn(">Read the review →</a>", self.block)
 
-    def test_pull_quote_is_first_sentence(self):
+    def test_pull_quote_uses_the_entry_quote(self):
         quote = re.search(r'<blockquote class="pull">\s*<p>(.*?)</p>', self.block, re.S).group(1)
+        self.assertEqual(quote.strip(), "For me, it’s the best anime of all time.")
+
+    def test_pull_quote_falls_back_to_first_sentence(self):
+        from tests.test_trips import build_copy
+
+        def drop_quote(src):
+            f = src / "data/watchlist/2026.yaml"
+            f.write_text(re.sub(r"\n    quote: [^\n]*", "", f.read_text()))
+
+        code, log, out = build_copy(drop_quote)
+        self.assertEqual(code, 0, log)
+        block = section((out / "index.html").read_text(), "review-title")
+        quote = re.search(r'<blockquote class="pull">\s*<p>(.*?)</p>', block, re.S).group(1)
         self.assertTrue(quote.startswith("Years after its release"), quote)
         self.assertTrue(quote.rstrip().endswith((".", "!", "?")), quote)
         self.assertNotIn("<", quote)
