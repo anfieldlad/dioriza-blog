@@ -8,7 +8,7 @@
 }
 .trip-band-hero { aspect-ratio: 16 / 7; padding: 24px 28px 56px; font-size: clamp(2.5rem, 8vw, 4.5rem); }
 .trip-band-lead { aspect-ratio: 16 / 7; padding: 20px 24px 56px; font-size: clamp(2rem, 6vw, 3.5rem); }
-.trip-band-thumb { width: 80px; height: 60px; padding: 6px 8px; font-size: 0.8125rem; }
+.trip-band-thumb { overflow: hidden; width: 80px; height: 60px; padding: 6px 8px; font-size: 0.8125rem; }
 .trip-hero figcaption { margin: 6px 0 40px; }
 
 .trip-card {
@@ -20,8 +20,8 @@
 .trip-card dd { margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
 .trip-card ul { margin: 0; padding: 0; list-style: none; }
 
-.trip-body { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; }
-.trip-day-index { position: sticky; top: 24px; align-self: start; font-family: var(--sans); font-size: 0.875rem; }
+.trip-body.has-index { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; }
+.trip-day-index { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-family: var(--sans); font-size: 0.875rem; }
 .trip-day-index ol, .trip-day-index ul { margin: 0; padding: 0; list-style: none; }
 .trip-day-index li { padding: 6px 0; border-top: 1px solid var(--rule); }
 .trip-day-index li .meta { display: block; font-size: 0.75rem; }
@@ -40,8 +40,8 @@
   .trip-card { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: -24px 12px 2rem; }
   .trip-band-hero, .trip-band-lead { padding-bottom: 40px; }
   .trip-hero figcaption { margin-bottom: 24px; }
-  .trip-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .trip-day-index { position: static; overflow-x: auto; padding: 6px 4px; }
+  .trip-body.has-index { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .trip-day-index { position: static; max-height: none; overflow-x: auto; padding: 6px 4px; }
   .trip-day-index ol { display: flex; gap: 8px; }
   .trip-day-index li { border: 1px solid var(--rule); padding: 4px 10px; white-space: nowrap; }
   .trip-day-index li .meta, .trip-day-other { display: none; }

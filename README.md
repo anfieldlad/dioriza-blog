@@ -92,9 +92,13 @@ Each trip is a page bundle: `content/trips/<slug>/index.md`, with its photos nex
 ```toml
 title = "Tokyo 2023"
 date = 2023-11-12T11:29:15+00:00
+draft = false
 type = "trips"
 slug = "tokyo-2023"
-summary = "My first trip abroad with my wife, ..."
+summary = "My first trip abroad with my wife, with Tokyo Disneyland, Kawaguchiko, and Coldplay at Tokyo Dome as the highlights."
+aliases = ["/itineraries/tokyo-itinerary-2023/", "/itineraries/tokyo-2023/"]
+categories = ["travel"]
+destinations = ["tokyo"]
 country = "Japan"
 city = "Tokyo"
 start = 2023-11-04
@@ -103,8 +107,10 @@ highlights = "Disneyland, Kawaguchiko, Coldplay"
 status = "done"
 route = ["Jakarta", "Bali", "Hanoi", "Tokyo", "Singapore", "Jakarta"]
 stays = ["G-Stays Shinjuku", "Hotel Amanek Asakusa Ekimae"]
-booked = ["Tokyo Disneyland 1-Day Passport", "Shibuya Sky"]
+booked = ["Tokyo Disneyland 1-Day Passport", "Shibuya Sky", "Tokyo Subway Ticket 48h", "Coldplay at Tokyo Dome"]
 ```
+
+Keep `aliases`: it makes the old `/itineraries/` URLs keep working.
 
 The build checks these keys (`layouts/partials/trips/trip.html`) and fails with a clear message if they are wrong:
 

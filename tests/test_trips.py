@@ -110,7 +110,7 @@ class TripPageTest(unittest.TestCase):
         self.assertNotIn("<dt>Booked ahead</dt>", card)
 
     def test_day_index_from_headings(self):
-        nav = re.search(r'<nav class="trip-day-index" aria-label="Days">(.*?)</nav>', self.html, re.S).group(1)
+        nav = re.search(r'<nav class="trip-day-index" aria-label="On this page">(.*?)</nav>', self.html, re.S).group(1)
         links = re.findall(r'<a href="#([^"]+)">([^<]+)</a>', nav)
         self.assertEqual(links[0], ("day-0-departure-and-transit", "Day 0"))
         self.assertEqual(len([l for l in links if l[1].startswith("Day ")]), 8)
@@ -201,6 +201,67 @@ class PhotoTest(unittest.TestCase):
         code, log, _ = build_copy(edit)
         self.assertNotEqual(code, 0)
         self.assertIn("gallery needs alt or caption", log)
+
+
+def edit_trip(slug, fn):
+    def edit(src):
+        f = src / "content" / "trips" / slug / "index.md"
+        f.write_text(fn(f.read_text(encoding="utf-8")), encoding="utf-8")
+    return edit
+
+
+class ErrorPathTest(unittest.TestCase):
+    def assert_fails(self, fn, message, slug="tokyo-2023"):
+        code, log, _ = build_copy(edit_trip(slug, fn))
+        self.assertNotEqual(code, 0, log)
+        self.assertIn(message, log)
+
+    def test_bad_status(self):
+        self.assert_fails(lambda t: t.replace('status = "done"', 'status = "maybe"'), 'status must be "done" or "cancelled"')
+
+    def test_missing_city(self):
+        self.assert_fails(lambda t: t.replace('city = "Tokyo"\n', ""), 'missing "city"')
+
+    def test_start_without_end(self):
+        self.assert_fails(lambda t: t.replace("end = 2023-11-11\n", ""), '"start" without "end"')
+
+    def test_end_before_start(self):
+        self.assert_fails(lambda t: t.replace("end = 2023-11-11", "end = 2023-11-01"), '"end" is before "start"')
+
+    def test_done_trip_without_start(self):
+        self.assert_fails(lambda t: t.replace("start = 2023-11-04\n", "").replace("end = 2023-11-11\n", ""), 'missing "start"')
+
+    def test_gallery_missing_file(self):
+        self.assert_fails(lambda t: t.replace("## Day 2", '{{< gallery files="nope.jpg" caption="x" >}}\n\n## Day 2', 1), 'gallery image "nope.jpg" not found')
+
+    def test_gallery_without_images(self):
+        self.assert_fails(lambda t: t.replace("## Day 2", '{{< gallery files="" caption="x" >}}\n\n## Day 2', 1), "gallery has no images")
+
+    def test_start_without_end_is_the_only_error(self):
+        code, log, _ = build_copy(edit_trip("tokyo-2023", lambda t: t.replace("end = 2023-11-11\n", "")))
+        self.assertEqual(log.count("ERROR trip "), 1, log)
+        self.assertNotIn("nil", log)
+
+
+class TripBodyLayoutTest(unittest.TestCase):
+    def test_trip_without_days_has_no_index_column(self):
+        html = site.read("/trips/cancelled-singapore-2020/")
+        self.assertNotIn("trip-day-index", html)
+        self.assertIn('<div class="trip-body">', html)
+        self.assertNotIn("has-index", html)
+
+    def test_trip_with_days_has_index_column(self):
+        self.assertIn('<div class="trip-body has-index">', site.read("/trips/tokyo-2023/"))
+
+    def test_thumbnail_image_has_empty_alt(self):
+        def edit(src):
+            add_photo(src)
+            edit_trip("tokyo-2023", lambda t: t.replace('status = "done"', 'status = "done"\nhero = "a.jpg"', 1))(src)
+        code, log, out = build_copy(edit)
+        self.assertEqual(code, 0, log)
+        html = (out / "trips" / "index.html").read_text(encoding="utf-8")
+        row = re.search(r'<li class="trip-row">(?:(?!</li>).)*tokyo-2023(?:(?!</li>).)*</li>', html, re.S).group(0)
+        self.assertRegex(row, r'<img class="trip-photo trip-photo-thumb"[^>]* alt=""')
 
 
 class TripsIndexTest(unittest.TestCase):

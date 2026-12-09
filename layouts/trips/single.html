@@ -17,8 +17,9 @@
     </div>
     {{- end }}
     {{ partial "trips/summary-card.html" (dict "page" . "trip" $t) }}
-    <div class="trip-body">
-      {{ partial "trips/day-index.html" . }}
+    {{- $index := partial "trips/day-index.html" . -}}
+    <div class="trip-body{{ if $index }} has-index{{ end }}">
+      {{ $index }}
       <div class="prose">{{ .Content }}</div>
     </div>
   </article>

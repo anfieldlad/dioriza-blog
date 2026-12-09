@@ -6,6 +6,7 @@
 {{- range $files }}{{ with . }}
   {{- with $.Page.Resources.Get . }}{{ $imgs = $imgs | append . }}{{ else }}{{ errorf "%s: gallery image %q not found in bundle" $.Page.File.Path . }}{{ end -}}
 {{ end }}{{ end -}}
+{{- if not $imgs }}{{ errorf "%s: gallery has no images" .Page.File.Path }}{{ end -}}
 <figure class="gallery gallery-{{ len $imgs }}">
   {{- range $imgs -}}
     {{- $big := .Resize "720x webp q75" -}}{{- $small := .Resize "360x webp q75" -}}

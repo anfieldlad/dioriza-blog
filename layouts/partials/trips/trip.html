@@ -5,8 +5,8 @@
 {{- $dates := "" -}}{{- $days := 0 -}}{{- $year := $p.Date.Format "2006" -}}
 {{- with $p.Params.start -}}
   {{- $s := time.AsTime . -}}
-  {{- with $p.Params.end }}{{ else }}{{ errorf "trip %s: \"start\" without \"end\"" $p.File.Path }}{{ end -}}
-  {{- $e := time.AsTime $p.Params.end -}}
+  {{- if not $p.Params.end }}{{ errorf "trip %s: \"start\" without \"end\"" $p.File.Path }}{{ end -}}
+  {{- $e := time.AsTime ($p.Params.end | default .) -}}
   {{- if $e.Before $s }}{{ errorf "trip %s: \"end\" is before \"start\"" $p.File.Path }}{{ end -}}
   {{- $days = add (math.Round (div ($e.Sub $s).Hours 24) | int) 1 -}}
   {{- $year = $s.Format "2006" -}}
