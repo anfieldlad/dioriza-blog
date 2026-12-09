@@ -154,3 +154,11 @@
   .year-row { grid-template-columns: 1fr; row-gap: 6px; }
   .top-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+@media (min-width: 1400px) {
+  .watchlist-year { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 48px; align-items: start; }
+  .watchlist-year > :not(.year-aside) { grid-column: 2; }
+  .year-aside { grid-row: 1 / span 3; position: sticky; top: 32px; max-height: calc(100vh - 48px); overflow-y: auto; }
+  .year-aside .fact-row { gap: 8px 24px; }
+  .year-aside .watch-controls { flex-direction: column; align-items: flex-start; }
+}

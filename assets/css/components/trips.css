@@ -71,3 +71,9 @@
   .trip-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .trip-row-dates { text-align: left; padding-left: 94px; }
 }
+
+@media (min-width: 1400px) {
+  .trips-index { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; align-items: start; }
+  .trips-index > .trip-lead { position: sticky; top: 32px; margin: 0; }
+  .trips-index > .trip-years:only-child { grid-column: 1 / -1; }
+}

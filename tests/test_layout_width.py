@@ -77,3 +77,34 @@ class HomeWideTest(unittest.TestCase):
         css = (site.ROOT / "assets/css/components/home.css").read_text()
         wide = css.split("@media (min-width: 1400px)", 1)[1]
         self.assertIn(".home-lower { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);", wide)
+
+
+class YearAsideTest(unittest.TestCase):
+    def test_aside_holds_head_facts_controls_before_list(self):
+        html = site.read("/watchlist/2026/")
+        aside = re.search(r'<div class="year-aside">(.*?)</div>\s*<h2 class="visually-hidden">Titles</h2>', html, re.S)
+        self.assertIsNotNone(aside)
+        block = aside.group(1)
+        for needle in ('class="article-head"', 'class="fact-row', 'class="watch-controls"'):
+            self.assertIn(needle, block)
+
+    def test_css(self):
+        css = (site.ROOT / "assets/css/components/watchlist.css").read_text()
+        wide = css.split("@media (min-width: 1400px)", 1)[1]
+        self.assertIn(".watchlist-year { display: grid; grid-template-columns: 300px minmax(0, 1fr);", wide)
+        self.assertRegex(wide, r"\.year-aside \{[^}]*position: sticky;[^}]*max-height: calc\(100vh - 48px\);")
+
+
+class TripsIndexWideTest(unittest.TestCase):
+    def test_lead_then_years_inside_grid(self):
+        html = site.read("/trips/")
+        grid = html.split('<div class="trips-index">', 1)[1]
+        self.assertLess(grid.index('class="trip-lead"'), grid.index('<div class="trip-years">'))
+        years = grid.split('<div class="trip-years">', 1)[1]
+        self.assertEqual(len(re.findall(r'<section class="trip-year"', years)), len(re.findall(r'<section class="trip-year"', html)))
+
+    def test_css(self):
+        css = (site.ROOT / "assets/css/components/trips.css").read_text()
+        wide = css.split("@media (min-width: 1400px)", 1)[1]
+        self.assertIn(".trips-index { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);", wide)
+        self.assertRegex(wide, r"\.trips-index > \.trip-lead \{[^}]*position: sticky;")
