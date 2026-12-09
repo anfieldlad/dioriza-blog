@@ -6,14 +6,14 @@ A personal Hugo blog for yearly movie and series reviews, trip itineraries, and 
 
 - [Hugo](https://gohugo.io/)
 - Custom layouts in `layouts/`
-- Custom styling in `static/css/site.css`
+- Custom styling in `assets/css/` (`tokens`, `base`, `layout`, `components/`), bundled and fingerprinted by Hugo Pipes
 - WordPress import script in `scripts/import_wordpress.py`
 
 ## Content Structure
 
-- `content/reviews/` for yearly movies and series posts
-- `content/itineraries/` for trip plans and travel notes
-- `content/thoughts/` for essays and personal writing
+- `content/watchlist/` for yearly movies and series pages
+- `content/trips/` for trip plans and travel notes
+- `content/notes/` for essays and personal writing
 - `content/pages/` for standalone pages such as About
 
 ## Run Locally
@@ -45,9 +45,9 @@ python3 -m unittest discover -s tests -t . -v
 Examples:
 
 ```powershell
-hugo new reviews/2026-movies-series.md
-hugo new itineraries/seoul-2026.md
-hugo new thoughts/my-new-note.md
+hugo new watchlist/2027-movies-series.md
+hugo new trips/seoul-2026.md
+hugo new notes/my-new-note.md
 ```
 
 ## WordPress Import
