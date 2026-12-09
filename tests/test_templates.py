@@ -44,6 +44,7 @@ class ArchiveTemplateTest(unittest.TestCase):
         html = site.read("/")
         self.assertIn('href="/watchlist/2026/"', html)
         self.assertNotIn('class="archive-title" href="/about/"', html)
+        self.assertIn('<h2 id="recent-title">Recently watched</h2>', html)
 
     def test_year_taxonomy_term_page(self):
         html = site.read("/years/2026/")

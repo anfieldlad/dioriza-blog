@@ -1,8 +1,68 @@
 {{ define "main" }}
-  <header class="section-intro">
-    <p class="label">Latest</p>
+  {{- $recent := partial "home/recent.html" . -}}
+  {{- $review := partial "home/latest-review.html" . -}}
+  <header class="home-head">
     <h1>{{ site.Params.intro }}</h1>
   </header>
-  {{ $recent := where site.RegularPages "Type" "in" (slice "watchlist" "trips" "notes") }}
-  {{ partial "archive.html" (dict "pages" (first 12 $recent.ByDate.Reverse)) }}
+
+  {{- with $recent }}{{ $year := (index . 0).year }}
+  <section class="home-block" aria-labelledby="recent-title">
+    <div class="home-block-head">
+      <h2 id="recent-title">Recently watched</h2>
+      {{ with site.GetPage (printf "/watchlist/%s" $year) }}<a class="more" href="{{ .RelPermalink }}">{{ $year }} watchlist →</a>{{ end }}
+    </div>
+    <ol class="recent-list">
+      {{- range . }}
+      <li class="recent-item">
+        <a class="recent-card" href="/watchlist/{{ .year }}/#e{{ .n }}">
+          {{ partial "watchlist/poster.html" (dict "entry" . "size" "strip") }}
+          <span class="recent-title">{{ .title }}</span>
+        </a>
+        {{ partial "home/rating-chip.html" .rating }}
+        <span class="recent-where meta">{{ .where }}</span>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- with $review }}{{ $e := .entry }}
+  <section class="home-block home-review" aria-labelledby="review-title">
+    <h2 id="review-title">Latest review</h2>
+    <div class="review-feature">
+      {{ partial "watchlist/poster.html" (dict "entry" $e "size" "strip") }}
+      <div>
+        <blockquote class="pull">
+          <p>{{ .pull }}</p>
+        </blockquote>
+        <p class="review-feature-title">{{ $e.title }} {{ partial "home/rating-chip.html" $e.rating }}</p>
+        <p><a href="/watchlist/{{ $e.year }}/#e{{ $e.n }}">Read the review →</a></p>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- $lead := (partial "trips/sorted.html" (site.GetPage "/trips").RegularPages).lead -}}
+  {{- $notes := first 3 (where site.RegularPages "Type" "notes").ByDate.Reverse -}}
+  <div class="home-split">
+    {{- with $lead }}{{ $p := .page }}
+    <section class="home-block" aria-labelledby="trip-title">
+      <h2 id="trip-title">Latest trip</h2>
+      <a href="{{ $p.RelPermalink }}" aria-hidden="true" tabindex="-1">{{ partial "trips/photo-or-fallback.html" (dict "page" $p "size" "lead") }}</a>
+      <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+      <p class="meta">{{ $p.Params.country }} · {{ (time.AsTime $p.Params.start).Format "January 2006" }}</p>
+    </section>
+    {{- end }}
+    {{- with $notes }}
+    <section class="home-block" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes</h2>
+      <ul class="home-notes">
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="meta">{{ .Date.Format "2006" }}</span></li>
+        {{- end }}
+      </ul>
+      {{ with site.GetPage "/notes" }}<a class="more" href="{{ .RelPermalink }}">All notes →</a>{{ end }}
+    </section>
+    {{- end }}
+  </div>
 {{ end }}

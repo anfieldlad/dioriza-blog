@@ -1,0 +1,22 @@
+{{- $years := slice -}}
+{{- range $k, $_ := hugo.Data.watchlist }}{{ $years = $years | append $k }}{{ end -}}
+{{- $found := false -}}
+{{- range sort $years "value" "desc" -}}
+  {{- if not $found -}}
+    {{- range sort (partial "watchlist/entries.html" .) "n" "desc" -}}
+      {{- if and (not $found) .review }}{{ $found = . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $result := false -}}
+{{- with $found -}}
+  {{- $pull := "" -}}
+  {{- with .quote }}{{ $pull = . | markdownify | plainify | htmlUnescape | strings.TrimSpace }}{{ end -}}
+  {{- if not $pull -}}
+    {{- $plain := .review | markdownify | plainify | htmlUnescape | strings.TrimSpace -}}
+    {{- $first := index (findRE `^[\s\S]*?[.!?](\s|$)` $plain 1) 0 | default "" -}}
+    {{- $pull = cond (ne $first "") (strings.TrimSpace $first) (truncate 200 $plain) -}}
+  {{- end -}}
+  {{- $result = dict "entry" . "pull" $pull -}}
+{{- end -}}
+{{- return $result -}}
