@@ -8,7 +8,7 @@
   {{- $small := .Resize (printf "%dx webp q75" (div $w 2)) -}}
   {{- $alt := $p.Params.hero_caption | default (printf "%s, %s" $p.Params.city $p.Params.country) -}}
   {{- if or (ne $size "hero") $p.Params.hero_caption }}{{ $alt = "" }}{{ end -}}
-  <img class="trip-photo trip-photo-{{ $size }}" src="{{ $big.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $big.RelPermalink }} {{ $big.Width }}w" sizes="{{ cond (eq $size "thumb") "80px" "(max-width: 899px) 100vw, 760px" }}" width="{{ $big.Width }}" height="{{ $big.Height }}" alt="{{ $alt }}" {{ if eq $size "hero" }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+  <img class="trip-photo trip-photo-{{ $size }}" src="{{ $big.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $big.RelPermalink }} {{ $big.Width }}w" sizes="{{ index (dict "thumb" "80px" "lead" "(max-width: 899px) 100vw, (max-width: 1399px) 760px, 480px") $size | default "(max-width: 899px) 100vw, 760px" }}" width="{{ $big.Width }}" height="{{ $big.Height }}" alt="{{ $alt }}" {{ if eq $size "hero" }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
 {{- else -}}
   <div class="trip-band trip-band-{{ $size }}" aria-hidden="true"><span>{{ $p.Params.city }}</span></div>
 {{- end -}}

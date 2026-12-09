@@ -15,7 +15,7 @@
 
 .review-feature { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: start; }
 .review-feature .poster-strip { width: 100%; }
-.pull { margin: 0 0 12px; padding: 0; border: 0; font-family: var(--serif); font-size: 1.375rem; line-height: 1.4; }
+.pull { max-width: var(--measure); margin: 0 0 12px; padding: 0; border: 0; font-family: var(--serif); font-size: 1.375rem; line-height: 1.4; }
 .pull p { margin: 0; }
 .pull p::before { content: "“"; }
 .pull p::after { content: "”"; }

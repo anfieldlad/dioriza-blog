@@ -77,3 +77,8 @@
   .trips-index > .trip-lead { position: sticky; top: 32px; margin: 0; }
   .trips-index > .trip-years:only-child { grid-column: 1 / -1; }
 }
+
+/* Below the wide breakpoint the trips index keeps the reading width it had before Phase 5. */
+@media (max-width: 1399px) {
+  .trips-index { max-width: var(--read-w); }
+}

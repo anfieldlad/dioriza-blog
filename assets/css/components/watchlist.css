@@ -162,3 +162,8 @@
   .year-aside .fact-row { gap: 8px 24px; }
   .year-aside .watch-controls { flex-direction: column; align-items: flex-start; }
 }
+
+/* Below the wide breakpoint the year page keeps the reading width it had before Phase 5. */
+@media (max-width: 1399px) {
+  .watchlist-year { max-width: var(--read-w); }
+}
