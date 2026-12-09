@@ -1,5 +1,5 @@
 ﻿{{ define "main" }}
-  <article class="article{{ if eq .Type "reviews" }} article-review{{ end }}">
+  <article class="article{{ if eq .Type "watchlist" }} article-review{{ end }}">
     <header class="article-head">
       <p class="eyebrow">{{ .Type | title }}</p>
       <h1>{{ .Title }}</h1>
@@ -19,7 +19,7 @@
       </div>
     </header>
 
-    {{ if eq .Type "reviews" }}
+    {{ if eq .Type "watchlist" }}
       {{ $parts := split .RawContent "<hr />" }}
       {{ if ge (len $parts) 2 }}
         {{ $movies := index $parts 0 }}
@@ -66,7 +66,7 @@
     {{ end }}
   </article>
 
-  {{ if eq .Type "reviews" }}
+  {{ if eq .Type "watchlist" }}
   <script>
     document.querySelectorAll('.review-section').forEach(function(section) {
       var entries = section.querySelectorAll('.watch-entry');

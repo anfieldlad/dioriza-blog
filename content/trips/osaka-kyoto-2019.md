@@ -2,15 +2,16 @@
 title = "Osaka & Kyoto 2019"
 date = 2019-12-15T13:38:20+00:00
 draft = false
-type = "itineraries"
+type = "trips"
 slug = "osaka-kyoto-2019"
 summary = "Osaka and Kyoto trip, 1 to 6 September 2019, continuing the friendships from my Tokyo 2018 trip with a few new travel companions added along the way."
 categories = ["travel"]
 destinations = ["osaka-kyoto"]
 country = "Japan"
+aliases = ["/itineraries/osaka-kyoto-2019/"]
 +++
 
-This trip reunited some of the friends I had first traveled with in [Tokyo 2018](/itineraries/tokyo-2018/) through the Backpacker Indonesia forum, along with a few new people joining the group as well. Unlike the Tokyo trip, this time we shared accommodation to keep the overall cost lower and more efficient, even though our flights were still booked separately. I arrived earlier than some of the others, had a bit more time in the trip overall, and even did a solo transit in Malaysia before the group fully came together in Osaka.
+This trip reunited some of the friends I had first traveled with in [Tokyo 2018](/trips/tokyo-2018/) through the Backpacker Indonesia forum, along with a few new people joining the group as well. Unlike the Tokyo trip, this time we shared accommodation to keep the overall cost lower and more efficient, even though our flights were still booked separately. I arrived earlier than some of the others, had a bit more time in the trip overall, and even did a solo transit in Malaysia before the group fully came together in Osaka.
 
 ## Osaka Kyoto Trip
 

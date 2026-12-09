@@ -2,12 +2,13 @@
 title = "Cancelled: Singapore 2020"
 date = 2020-03-22T01:22:04+00:00
 draft = false
-type = "itineraries"
+type = "trips"
 slug = "cancelled-singapore-2020"
 summary = "A short Singapore trip plan that was fully booked, then cancelled when COVID-19 changed everything."
 categories = ["travel"]
 destinations = ["singapore"]
 country = "Singapore"
+aliases = ["/itineraries/cancelled-singapore-2020/"]
 +++
 
 A short Singapore getaway that was already booked, but ultimately cancelled because of COVID-19.

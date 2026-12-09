@@ -2,16 +2,16 @@
 title = "Tokyo 2023"
 date = 2023-11-12T11:29:15+00:00
 draft = false
-type = "itineraries"
+type = "trips"
 slug = "tokyo-2023"
 summary = "My first trip abroad with my wife, with Tokyo Disneyland, Kawaguchiko, and Coldplay at Tokyo Dome as the highlights."
-aliases = ["/itineraries/tokyo-itinerary-2023/"]
+aliases = ["/itineraries/tokyo-itinerary-2023/", "/itineraries/tokyo-2023/"]
 categories = ["travel"]
 destinations = ["tokyo"]
 country = "Japan"
 +++
 
-This was my first trip abroad with my wife, which already made the whole Tokyo journey feel special from the very beginning, especially after the COVID-19 period when traveling abroad felt out of reach for a while. I had been to Japan before I got married, through [Tokyo 2018](/itineraries/tokyo-2018/) and [Osaka & Kyoto 2019](/itineraries/osaka-kyoto-2019/), so this trip also felt like returning to a place I already loved, but in a very different chapter of life.
+This was my first trip abroad with my wife, which already made the whole Tokyo journey feel special from the very beginning, especially after the COVID-19 period when traveling abroad felt out of reach for a while. I had been to Japan before I got married, through [Tokyo 2018](/trips/tokyo-2018/) and [Osaka & Kyoto 2019](/trips/osaka-kyoto-2019/), so this trip also felt like returning to a place I already loved, but in a very different chapter of life.
 
 ## Tokyo Trip
 

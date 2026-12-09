@@ -2,10 +2,11 @@
 title = "Exciting Indonesia's Infrastructure Projects"
 date = 2020-10-01T13:00:00+00:00
 draft = false
-type = "thoughts"
+type = "notes"
 slug = "exciting-indonesias-infrastructure-projects"
 summary = "A personal list of Indonesian infrastructure projects I was most excited about during the pandemic era, from toll roads and urban transit to intercity rail."
 categories = ["thought"]
+aliases = ["/thoughts/exciting-indonesias-infrastructure-projects/"]
 +++
 
 The Indonesian government was deeply disappointing in its handling of the COVID-19 pandemic.

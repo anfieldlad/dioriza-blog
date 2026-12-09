@@ -2,10 +2,11 @@
 title = "IT Project Paradox"
 date = 2020-03-23T13:10:31+00:00
 draft = false
-type = "thoughts"
+type = "notes"
 slug = "it-project-paradox"
 summary = "A short observation on the vicious cycle of unrealistic timelines, weak requirement gathering, rework, and delayed IT projects."
 categories = ["thought"]
+aliases = ["/thoughts/it-project-paradox/"]
 +++
 
 There is a paradox in IT projects that feels very familiar.

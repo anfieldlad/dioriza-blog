@@ -2,12 +2,13 @@
 title = "Tokyo 2018"
 date = 2018-10-06T11:07:30+00:00
 draft = false
-type = "itineraries"
+type = "trips"
 slug = "tokyo-2018"
 summary = "Tokyo trip, 21 to 25 September 2018, with friends I first knew from the Backpacker Indonesia forum, covering Shinjuku, Asakusa, Hakone, and Odaiba."
 categories = ["travel"]
 destinations = ["tokyo"]
 country = "Japan"
+aliases = ["/itineraries/tokyo-2018/"]
 +++
 
 This Tokyo trip was done with several friends I met through the Backpacker Indonesia forum. Since we booked our own flights and accommodations separately, we stayed in different parts of Tokyo and decided on meeting points each day before exploring the city together.

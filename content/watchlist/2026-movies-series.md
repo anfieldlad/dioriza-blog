@@ -2,12 +2,13 @@
 title = "2026 Movies & Series"
 date = 2026-04-01T00:00:00+07:00
 draft = false
-type = "reviews"
-slug = "2026-movies-series"
+type = "watchlist"
+slug = "2026"
 summary = "A warm start to my 2026 watchlist, with Na Willa standing out as a family film that felt especially right to watch during Lebaran."
 categories = ["movies-and-series"]
 year = "2026"
 years = ["2026"]
+aliases = ["/reviews/2026-movies-series/"]
 +++
 
 <p><a href="https://www.imdb.com/title/tt38607663/"><strong>Na Willa</strong></a><br />My Rating: 8<br />Trans Studio Mall Bandung XXI</p>

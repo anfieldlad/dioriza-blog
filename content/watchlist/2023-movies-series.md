@@ -2,12 +2,13 @@
 title = "2023 Movies & Series"
 date = 2023-12-06T03:18:29+00:00
 draft = false
-type = "reviews"
-slug = "2023-movies-series"
+type = "watchlist"
+slug = "2023"
 summary = "My 2023 review of movies and series, with Jatuh Cinta Seperti di Film-Film standing out as the title that stayed with me most."
 categories = ["movies-and-series"]
 year = "2023"
 years = ["2023"]
+aliases = ["/reviews/2023-movies-series/"]
 +++
 
 <!-- wp:paragraph -->

@@ -2,12 +2,13 @@
 title = "Singapore 2019"
 date = 2019-03-10T12:06:41+00:00
 draft = false
-type = "itineraries"
+type = "trips"
 slug = "singapore-2019"
 summary = "My first and only fully solo trip, 28 February to 3 March 2019, with a compact Singapore itinerary covering Kampong Glam, Sentosa, Marina Bay, and Chinatown."
 categories = ["travel"]
 destinations = ["singapore"]
 country = "Singapore"
+aliases = ["/itineraries/singapore-2019/"]
 +++
 
 This was my first and, so far, only fully solo trip. It was also my second trip abroad, which made Singapore feel both exciting and manageable at the same time.

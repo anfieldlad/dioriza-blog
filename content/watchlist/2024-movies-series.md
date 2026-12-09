@@ -2,12 +2,13 @@
 title = "2024 Movies & Series"
 date = 2024-01-15T03:43:34+00:00
 draft = false
-type = "reviews"
-slug = "2024-movies-series"
+type = "watchlist"
+slug = "2024"
 summary = "A 2024 watchlist of cinema and streaming titles, with Young Sheldon: Season 7 standing out because of its emotional season finale."
 categories = ["movies-and-series"]
 year = "2024"
 years = ["2024"]
+aliases = ["/reviews/2024-movies-series/"]
 +++
 
 <!-- wp:paragraph -->

@@ -2,10 +2,10 @@
 title = "Umroh 2024"
 date = 2024-11-20T09:47:31+00:00
 draft = false
-type = "itineraries"
+type = "trips"
 slug = "umroh-2024"
 summary = "An eight-day Umroh journey through Al Ula, Madinah, Mecca, and Jeddah, combining worship, city visits, and a few memorable food and coffee stops."
-aliases = ["/itineraries/umroh-itinerary-2024/"]
+aliases = ["/itineraries/umroh-itinerary-2024/", "/itineraries/umroh-2024/"]
 categories = ["travel"]
 tags = ["history", "islam", "mecca", "umroh"]
 destinations = ["umroh"]

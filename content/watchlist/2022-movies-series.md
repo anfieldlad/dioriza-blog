@@ -2,12 +2,13 @@
 title = "2022 Movies & Series"
 date = 2022-06-27T09:33:48+00:00
 draft = false
-type = "reviews"
-slug = "2022-movies-series"
+type = "watchlist"
+slug = "2022"
 summary = "A 2022 roundup of movies and series, with 1899 standing out especially because it came from the creators of Dark."
 categories = ["movies-and-series"]
 year = "2022"
 years = ["2022"]
+aliases = ["/reviews/2022-movies-series/"]
 +++
 
 <p><a href="https://www.imdb.com/title/tt8097030/"><strong>Turning Red</strong></a><br>My Rating: 9<br>Disney+</p>
