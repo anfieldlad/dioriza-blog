@@ -1,0 +1,17 @@
+{{- $files := slice
+  "css/tokens.css"
+  "css/fonts.css"
+  "css/base.css"
+  "css/layout.css"
+  "css/components/article.css"
+  "css/components/archive.css"
+  "css/components/watch-legacy.css"
+-}}
+{{- $resources := slice -}}
+{{- range $files -}}
+  {{- $resources = $resources | append (resources.Get .) -}}
+{{- end -}}
+{{- $css := $resources | resources.Concat "css/site.css" | minify | fingerprint -}}
+<link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

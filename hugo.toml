@@ -14,8 +14,8 @@ enableRobotsTXT = true
 
 [params]
   author = "Bobby Dioriza"
-  description = "A personal blog about yearly movie and series reviews, plus trip itineraries."
-  intro = "Yearly watchlists, travel plans, and a few personal notes."
+  description = "Bobby Dioriza's yearly watchlists of movies and series, trip itineraries, and a few notes."
+  intro = "Films, series & trips, written down so I remember them."
   email = "bobalonso99@gmail.com"
   keywords = ["Bobby Dioriza", "movie reviews", "series reviews", "travel itineraries", "personal blog"]
   defaultImage = "/images/social-card-default.png"
@@ -23,9 +23,9 @@ enableRobotsTXT = true
   locale = "en_US"
 
 [permalinks]
-  reviews = "/reviews/:slug/"
-  itineraries = "/itineraries/:slug/"
-  thoughts = "/thoughts/:slug/"
+  watchlist = "/watchlist/:slug/"
+  trips = "/trips/:slug/"
+  notes = "/notes/:slug/"
   pages = "/:slug/"
 
 [taxonomies]
@@ -45,14 +45,18 @@ enableRobotsTXT = true
     pageRef = "/"
     weight = 1
   [[menu.main]]
-    name = "Reviews"
-    pageRef = "/reviews"
+    name = "Watchlist"
+    pageRef = "/watchlist"
     weight = 2
   [[menu.main]]
-    name = "Itineraries"
-    pageRef = "/itineraries"
+    name = "Trips"
+    pageRef = "/trips"
     weight = 3
   [[menu.main]]
-    name = "Thoughts"
-    pageRef = "/thoughts"
+    name = "Notes"
+    pageRef = "/notes"
     weight = 4
+  [[menu.main]]
+    name = "About"
+    pageRef = "/pages/about"
+    weight = 5
