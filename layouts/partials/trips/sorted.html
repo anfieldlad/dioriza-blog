@@ -1,0 +1,9 @@
+{{- $trips := slice -}}
+{{- range . -}}
+  {{- $t := partial "trips/trip.html" . -}}
+  {{- $trips = $trips | append (dict "page" . "trip" $t "key" (printf "%s|%s" (cond (ne .Params.start nil) (string .Params.start) (.Date.Format "2006-01-02")) .Title)) -}}
+{{- end -}}
+{{- $trips = sort $trips "key" "desc" -}}
+{{- $lead := false -}}
+{{- range $trips }}{{ if and (not $lead) (not .trip.cancelled) }}{{ $lead = . }}{{ end }}{{ end -}}
+{{- return dict "trips" $trips "lead" $lead -}}

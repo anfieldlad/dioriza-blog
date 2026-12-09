@@ -45,3 +45,29 @@ class LatestReviewTest(unittest.TestCase):
         self.assertTrue(quote.startswith("Years after its release"), quote)
         self.assertTrue(quote.rstrip().endswith((".", "!", "?")), quote)
         self.assertNotIn("<", quote)
+
+
+class TripNotesTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/")
+
+    def test_latest_trip(self):
+        block = section(self.html, "trip-title")
+        self.assertIn('<h2 id="trip-title">Latest trip</h2>', block)
+        self.assertIn('href="/trips/umroh-2024/"', block)
+        self.assertIn("Umroh 2024", block)
+        self.assertIn("Saudi Arabia · October 2024", block)
+        self.assertIn('<div class="trip-band trip-band-lead" aria-hidden="true"><span>Madinah &amp; Mecca</span></div>', block)
+
+    def test_latest_three_notes_with_year(self):
+        block = section(self.html, "notes-title")
+        items = re.findall(r'<li><a href="(/notes/[^"]+/)">([^<]+)</a>\s*<span class="meta">(\d{4})</span></li>', block)
+        self.assertEqual(len(items), 3)
+        self.assertEqual([y for _, _, y in items], sorted([y for _, _, y in items], reverse=True))
+        self.assertIn('<a class="more" href="/notes/">All notes →</a>', block)
+
+    def test_two_columns_wrapper(self):
+        self.assertRegex(self.html, r'<div class="home-split">\s*<section class="home-block" aria-labelledby="trip-title">')
+
+    def test_old_latest_list_is_gone(self):
+        self.assertNotIn('class="archive-row"', self.html)

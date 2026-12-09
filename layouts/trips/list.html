@@ -1,9 +1,6 @@
 {{ define "main" }}
-  {{- $trips := slice -}}
-  {{- range .RegularPages }}{{ $t := partial "trips/trip.html" . }}{{ $trips = $trips | append (dict "page" . "trip" $t "key" (printf "%s|%s" (cond (ne .Params.start nil) (string .Params.start) (.Date.Format "2006-01-02")) .Title)) }}{{ end -}}
-  {{- $trips = sort $trips "key" "desc" -}}
-  {{- $lead := false -}}
-  {{- range $trips }}{{ if and (not $lead) (not .trip.cancelled) }}{{ $lead = . }}{{ end }}{{ end -}}
+  {{- $sorted := partial "trips/sorted.html" .RegularPages -}}
+  {{- $trips := $sorted.trips -}}{{- $lead := $sorted.lead -}}
   <header class="article-head">
     <p class="label">{{ .Title }}</p>
     <h1>{{ .Title }}</h1>

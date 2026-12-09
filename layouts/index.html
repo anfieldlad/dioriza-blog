@@ -41,4 +41,28 @@
     </div>
   </section>
   {{- end }}
+
+  {{- $lead := (partial "trips/sorted.html" (site.GetPage "/trips").RegularPages).lead -}}
+  {{- $notes := first 3 (where site.RegularPages "Type" "notes").ByDate.Reverse -}}
+  <div class="home-split">
+    {{- with $lead }}{{ $p := .page }}
+    <section class="home-block" aria-labelledby="trip-title">
+      <h2 id="trip-title">Latest trip</h2>
+      <a href="{{ $p.RelPermalink }}" aria-hidden="true" tabindex="-1">{{ partial "trips/photo-or-fallback.html" (dict "page" $p "size" "lead") }}</a>
+      <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+      <p class="meta">{{ $p.Params.country }} · {{ (time.AsTime $p.Params.start).Format "January 2006" }}</p>
+    </section>
+    {{- end }}
+    {{- with $notes }}
+    <section class="home-block" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes</h2>
+      <ul class="home-notes">
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="meta">{{ .Date.Format "2006" }}</span></li>
+        {{- end }}
+      </ul>
+      {{ with site.GetPage "/notes" }}<a class="more" href="{{ .RelPermalink }}">All notes →</a>{{ end }}
+    </section>
+    {{- end }}
+  </div>
 {{ end }}
