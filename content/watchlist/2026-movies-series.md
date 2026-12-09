@@ -39,7 +39,7 @@ aliases = ["/reviews/2026-movies-series/"]
   <div class="watch-entry-main">
     <h3 class="watch-title"><a href="https://www.rottentomatoes.com/tv/attack_on_titan"><strong>Attack on Titan: Complete Series (2013–2023)</strong></a></h3>
     <div class="watch-meta">
-      <span class="watch-rating">&#9733; 9.5</span>
+      <span class="watch-rating">&#9733; 9</span>
       <span class="watch-source">Netflix</span>
     </div>
   </div>
