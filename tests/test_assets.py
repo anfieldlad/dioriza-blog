@@ -32,6 +32,12 @@ class AssetTest(unittest.TestCase):
         self.assertNotIn("var(--paper)92%", css)
         self.assertIn("var(--paper)95%,var(--ink)", css)
 
+    def test_print_resets_night_tokens_to_day(self):
+        css = site.read(stylesheet_path(self.home)).replace(" ", "").replace('"', "")
+        m = re.search(r'@mediaprint\{.*', css)
+        self.assertIsNotNone(m, "@media print block not found")
+        self.assertRegex(m.group(0), r':root\[data-theme=night\]\{[^}]*--ink:#1d2a24')
+
     def test_old_static_stylesheet_is_gone(self):
         self.assertFalse(site.exists("/css/site.css"))
 

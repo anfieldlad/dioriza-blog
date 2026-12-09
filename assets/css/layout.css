@@ -99,4 +99,12 @@
 @media print {
   .sidebar, .skip-link, .site-footer { display: none; }
   .site { display: block; }
+  :root[data-theme="night"] {
+    --paper: #efeae0;
+    --ink: #1d2a24;
+    --muted: #5b6560;
+    --accent: #8b3a2b;
+    --rule: #cfc7b6;
+    --bar-track: #d9d1c1;
+  }
 }
