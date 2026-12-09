@@ -18,18 +18,26 @@ A personal Hugo blog for yearly movie and series reviews, trip itineraries, and 
 
 ## Run Locally
 
-Install Hugo Extended first, then run from the project root:
+The site is pinned to Hugo extended 0.159.1, the same version Vercel uses. Install it into `tools/hugo/` (git-ignored) once:
 
-```powershell
-hugo server --buildDrafts --disableFastRender
+```bash
+scripts/setup_hugo.sh
 ```
 
-Open the local URL shown by Hugo, usually [http://localhost:1313](http://localhost:1313).
+Then start the dev server:
 
-If you use the local Hugo binary stored in this repo, run:
+```bash
+tools/hugo/hugo server --buildDrafts --disableFastRender
+```
 
-```powershell
-.\tools\hugo\hugo.exe server --buildDrafts --disableFastRender
+Open [http://localhost:1313](http://localhost:1313).
+
+## Tests
+
+The tests build the site and check the generated HTML:
+
+```bash
+python3 -m unittest discover -s tests -t . -v
 ```
 
 ## Create New Posts
