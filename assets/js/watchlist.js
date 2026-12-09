@@ -2,6 +2,7 @@ const list = document.querySelector(".watch-list");
 
 if (list) {
   const rows = Array.from(list.querySelectorAll(".watch-row"));
+  const openers = new Map();
 
   for (const row of rows) {
     const button = row.querySelector(".watch-toggle");
@@ -12,12 +13,18 @@ if (list) {
       button.textContent = open ? "Close review" : "Read review";
       review.hidden = !open;
     };
+    openers.set(row.id, setOpen);
     button.hidden = false;
     setOpen(location.hash === `#${row.id}`);
     button.addEventListener("click", () => {
       setOpen(button.getAttribute("aria-expanded") !== "true");
     });
   }
+
+  window.addEventListener("hashchange", () => {
+    const open = openers.get(location.hash.slice(1));
+    if (open) open(true);
+  });
 
   const controls = document.querySelector(".watch-controls");
   if (controls) {
@@ -35,7 +42,7 @@ if (list) {
         if (match) shown += 1;
         list.append(row);
       }
-      status.textContent = `Showing ${shown} of ${rows.length}`;
+      status.textContent = `Showing ${shown} of ${rows.length}, ${sort === "rating" ? "by rating" : "in watch order"}`;
     };
 
     controls.addEventListener("click", (event) => {

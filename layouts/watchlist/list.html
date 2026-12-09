@@ -1,0 +1,61 @@
+{{ define "main" }}
+  {{- $pages := sort (where .RegularPages "Params.year" "!=" nil) "Params.year" "desc" -}}
+  {{- $all := slice -}}
+  <header class="section-intro">
+    <p class="label">Watchlist</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="section-copy">{{ . }}</div>{{ end }}
+  </header>
+
+  <section class="watch-index" aria-labelledby="by-year">
+    <h2 id="by-year">By year</h2>
+    <ol class="year-list">
+      {{- range $pages }}
+      {{- $entries := partial "watchlist/entries.html" .Params.year }}
+      {{- $all = $all | append $entries }}
+      <li class="year-row">
+        <a class="year-link" href="{{ .RelPermalink }}">{{ .Params.year }}</a>
+        {{ partial "watchlist/fact-row.html" (dict "entries" $entries "compact" true) }}
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+
+  {{- $top := slice -}}
+  {{- range where $all "rating" "ge" 9 -}}
+    {{- $top = $top | append (merge . (dict "sortkey" (printf "%04.1f|%s|%03d" (float .rating) .year (sub 999 .n)))) -}}
+  {{- end }}
+  {{- with $top }}
+  <section class="watch-index" aria-labelledby="top-rated">
+    <h2 id="top-rated">All-time top rated</h2>
+    <p class="meta">Everything I rated 9 or higher.</p>
+    <ol class="top-list">
+      {{- range sort . "sortkey" "desc" }}
+      <li class="top-item">
+        {{ partial "watchlist/poster.html" (dict "entry" . "size" "strip") }}
+        <a class="top-title" href="/watchlist/{{ .year }}/#e{{ .n }}">{{ .title }}</a>
+        <p class="meta">{{ .year }} · {{ cond (eq .kind "movie") "Movie" "Series" }}</p>
+        {{ partial "watchlist/rating-bar.html" .rating }}
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+
+  {{- $reviews := slice -}}
+  {{- range $all }}{{ if .review }}{{ $reviews = $reviews | append (merge . (dict "sortkey" (printf "%s|%03d" .year .n))) }}{{ end }}{{ end }}
+  {{- with $reviews }}
+  <section class="watch-index" aria-labelledby="written-reviews">
+    <h2 id="written-reviews">Written reviews</h2>
+    <ol class="review-list">
+      {{- range sort . "sortkey" "desc" }}
+      <li class="review-item">
+        <a class="review-title" href="/watchlist/{{ .year }}/#e{{ .n }}">{{ .title }}</a>
+        <p class="meta">{{ .year }} · {{ .rating }}/10 · {{ .where }}</p>
+        <p class="review-excerpt">{{ (.quote | default (index (split .review "\n\n") 0)) | markdownify | plainify | truncate 240 }}</p>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+{{ end }}

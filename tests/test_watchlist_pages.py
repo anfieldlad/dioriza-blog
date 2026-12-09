@@ -112,7 +112,7 @@ class ControlsTest(unittest.TestCase):
 
     def test_script_source_handles_toggle_filter_sort_and_hash(self):
         js = (site.ROOT / "assets" / "js" / "watchlist.js").read_text(encoding="utf-8")
-        for needle in ('aria-expanded', 'aria-pressed', 'dataset.rating', 'dataset.order', 'location.hash', 'Read review'):
+        for needle in ('aria-expanded', 'aria-pressed', 'dataset.rating', 'dataset.order', 'location.hash', 'Read review', 'by rating', 'in watch order', 'hashchange'):
             self.assertIn(needle, js)
 
 
@@ -137,6 +137,38 @@ class TidyTest(unittest.TestCase):
         h = '<h2 class="visually-hidden">Titles</h2>'
         self.assertIn(h, self.html)
         self.assertLess(self.html.index(h), self.html.index('<ol class="watch-list">'))
+
+
+class IndexTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/watchlist/")
+
+    def test_years_newest_first_with_fact_rows(self):
+        years = re.findall(r'<a class="year-link" href="/watchlist/(\d{4})/">', self.html)
+        self.assertEqual(years, ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019"])
+        self.assertEqual(self.html.count('<dl class="fact-row fact-row-compact">'), 8)
+
+    def test_all_time_top_rated(self):
+        top = re.search(r'<ol class="top-list">(.*?)</ol>', self.html, re.S).group(1)
+        links = re.findall(r'<a class="top-title" href="/watchlist/(\d{4})/#e(\d+)">', top)
+        self.assertEqual(len(links), 19)
+        self.assertEqual(links[0][0], "2026")
+        years = [y for y, _ in links]
+        self.assertEqual(years, sorted(years, reverse=True))
+
+    def test_written_reviews(self):
+        reviews = re.search(r'<ol class="review-list">(.*?)</ol>', self.html, re.S).group(1)
+        self.assertEqual(len(re.findall(r'<li class="review-item">', reviews)), 4)
+        self.assertIn('href="/watchlist/2026/#e', reviews)
+        self.assertIn("Years after its release", reviews)
+
+    def test_tmdb_credit_in_footer(self):
+        for path in ("/", "/watchlist/", "/notes/"):
+            self.assertIn("This product uses the TMDB API but is not endorsed or certified by TMDB.", site.read(path))
+
+    def test_anchor_offset_for_sticky_bar(self):
+        css = (site.ROOT / "assets" / "css" / "layout.css").read_text(encoding="utf-8")
+        self.assertIn("scroll-margin-top: 4.5rem", css)
 
 
 if __name__ == "__main__":

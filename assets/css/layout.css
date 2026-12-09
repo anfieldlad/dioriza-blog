@@ -94,6 +94,7 @@
   .js .sidebar-menu { display: none; padding: 8px 0 16px; }
   .js .sidebar-menu.is-open { display: block; }
   .main-col { padding: 28px 16px 0; }
+  [id] { scroll-margin-top: 4.5rem; }
 }
 
 @media print {
