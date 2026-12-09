@@ -127,7 +127,7 @@ Write each day as a `## Day N: Title` heading. The headings become the sticky da
 Photos are my own. No stock or scraped images.
 
 1. Drop JPEGs into `content/trips/<slug>/`.
-2. For a hero image, set `hero = "tokyo-hero.jpg"` in the front matter. The file must be in the bundle, otherwise the build fails. Without `hero`, the page shows a colored band with the city name. If `hero_caption` is set, it is shown as the visible caption.
+2. For a hero image, set `hero = "tokyo-hero.jpg"` in the front matter. The file must be in the bundle, otherwise the build fails. Hero and lead photos are cropped to 4:3 around the centre, so portrait and landscape photos both work; keep the important part near the middle. Photos are never enlarged beyond their own width. Without `hero`, the page shows a colored band with the city name. If `hero_caption` is set, it is shown as the visible caption.
 3. For photos inside a day, add a gallery under that day's heading:
 
    ```

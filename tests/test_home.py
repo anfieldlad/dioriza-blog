@@ -70,7 +70,7 @@ class TripNotesTest(unittest.TestCase):
         self.assertIn('href="/trips/umroh-2024/"', block)
         self.assertIn("Umroh 2024", block)
         self.assertIn("Saudi Arabia · October 2024", block)
-        self.assertIn('<div class="trip-band trip-band-lead" aria-hidden="true"><span>Madinah &amp; Mecca</span></div>', block)
+        self.assertRegex(block, r'<a href="/trips/umroh-2024/" aria-hidden="true" tabindex="-1"><img class="trip-photo trip-photo-lead" [^>]*alt=""')
 
     def test_latest_three_notes_with_year(self):
         block = section(self.html, "notes-title")
