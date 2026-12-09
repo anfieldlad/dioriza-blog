@@ -3,61 +3,75 @@ entries:
     kind: movie
     rating: 8
     where: Trans Studio Mall Bandung XXI
+    tmdb: movie/1476928
     imdb: tt38607663
   - title: Tunggu Aku Sukses Nanti
     kind: movie
     rating: 7.5
     where: Plaza Blok M XXI
+    tmdb: movie/1589775
     imdb: tt39292550
   - title: Ghost In The Cell
     kind: movie
     rating: 8.5
     where: CGV Pacific Place
+    tmdb: movie/1393326
     imdb: tt9000310
   - title: Exhuma (2024)
     kind: movie
     rating: 8
     where: Viu
+    tmdb: movie/838209
     imdb: tt29471182
   - title: The Odyssey
     kind: movie
     rating: 8.5
     where: Setiabudi XXI
+    tmdb: movie/1368337
     imdb: tt33764258
   - title: 'Spider-Man: Brand New Day'
     kind: movie
     rating: 7
     where: Ciputra Cibubur XXI
+    tmdb: movie/969681
     imdb: tt22084616
   - title: Bapak Paling Jujur
     kind: movie
     rating: 7.5
     where: Ciputra Cibubur XXI
+    tmdb: movie/1721251
     imdb: tt43635436
   - title: 'GJLS: Berapi-Api'
     kind: movie
     rating: 5
     where: Living World Kota Wisata XXI
+    tmdb: movie/1618188
     imdb: tt39375825
   - title: 'The Hunger Games: Sunrise on the Reaping'
     kind: movie
     rating: 7
     where: CGV fX Sudirman
+    tmdb: movie/1300968
     imdb: tt32558705
   - title: Pulang Kampung
     kind: movie
     rating: 7.5
     where: Plaza Senayan XXI
+    tmdb: movie/1590752
     imdb: tt39073352
   - title: 'VisionQuest: Limited Series'
     kind: series
     rating: 8
     where: Disney+
+    tmdb: tv/213375
+    imdb: tt23112594
     link: https://www.rottentomatoes.com/tv/visionquest/s01
   - title: 'Attack on Titan: Complete Series (2013–2023)'
     kind: series
     rating: 9
     where: Netflix
+    tmdb: tv/1429
+    imdb: tt2560140
     link: https://www.rottentomatoes.com/tv/attack_on_titan
     review: |
       Years after its release, I finally watched the whole series, pushed by the Attack on Titan debate on Malaka Books' YouTube channel.
@@ -73,26 +87,36 @@ entries:
     kind: series
     rating: 7
     where: Disney+
+    tmdb: tv/215072
+    imdb: tt26450613
     link: https://www.rottentomatoes.com/tv/a_shop_for_killers/s02
   - title: 'Leanne: Season 2'
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/252751
+    imdb: tt32213668
     link: https://www.rottentomatoes.com/tv/leanne/s02
   - title: 'High Potential: Season 2'
     kind: series
     rating: 7
     where: Disney+
+    tmdb: tv/226637
+    imdb: tt22091076
     link: https://www.rottentomatoes.com/tv/high_potential
   - title: 'One Piece: Season 2'
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/111110
+    imdb: tt11737520
     link: https://www.rottentomatoes.com/tv/one_piece_2023/s02
   - title: 'Peaky Blinders: Season 6 (2022)'
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/60574
+    imdb: tt2442560
     link: https://www.rottentomatoes.com/tv/peaky_blinders/s06
     review: |
       Finally finished the final season of Peaky Blinders—four years late, but better late than never. What I enjoyed most throughout the series were the scenes driven by the music. The combination of visuals, atmosphere, and soundtrack is incredibly satisfying, and for me, that remains the show's greatest strength.
@@ -102,21 +126,29 @@ entries:
     kind: series
     rating: 7.5
     where: Netflix
+    tmdb: tv/243875
+    imdb: tt31589662
     link: https://www.rottentomatoes.com/tv/georgie_and_mandys_first_marriage/s02
   - title: 'Leanne: Season 1 (2025)'
     kind: series
     rating: 7.5
     where: Netflix
+    tmdb: tv/252751
+    imdb: tt32213668
     link: https://www.rottentomatoes.com/tv/leanne/s01
   - title: 'Frieren: Season 2'
     kind: series
     rating: 7.5
     where: Netflix
+    tmdb: tv/209867
+    imdb: tt22248376
     link: https://www.rottentomatoes.com/tv/frieren_beyond_journeys_end/s02
   - title: 'Daredevil: Born Again: Season 2'
     kind: series
     rating: 7
     where: Disney+
+    tmdb: tv/202555
+    imdb: tt18923754
     link: https://www.rottentomatoes.com/tv/daredevil_born_again/s02
     review: |
       Born Again Season 2 ultimately fails as a hero's journey because Matt's obsession with moral purity turns him into a dangerous enabler. By saving Fisk from Bullseye only to watch him slaughter hundreds more, Matt prioritizes his own "clean hands" over the lives of the innocent people he swore to protect. Letting a mass murderer walk free while Matt rots in a cell isn't justice—it's a betrayal that proves his rigid principles have become more destructive than the villains he fights.
@@ -124,21 +156,29 @@ entries:
     kind: series
     rating: 8.5
     where: Netflix
+    tmdb: tv/285838
+    imdb: tt36104233
     link: https://www.rottentomatoes.com/tv/if_wishes_could_kill
   - title: 'The Boroughs: Season 1'
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/224941
+    imdb: tt27557289
     link: https://www.rottentomatoes.com/tv/the_boroughs
   - title: 'Teach You a Lesson: Season 1'
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/276161
+    imdb: tt34809853
     link: https://www.rottentomatoes.com/tv/teach_you_a_lesson/s01
   - title: 'Breaking Bad: Season 5'
     kind: series
     rating: 9
     where: Netflix
+    tmdb: tv/1396
+    imdb: tt0903747
     link: https://www.rottentomatoes.com/tv/breaking_bad/s05
     review: |
       Finally, after years, I've finished this series. The premise of a terminally ill chemistry teacher breaking bad is a brilliant hook, but the early seasons are undeniably a slow burn. The pacing made it so difficult to follow that I even dropped it at one point, returning only because of its undeniable reputation as one of the greatest TV shows of all time. As it turns out, that title is entirely well-deserved, proving that the slow build was a necessary foundation for the massive emotional payoff at the end.
@@ -150,14 +190,20 @@ entries:
     kind: series
     rating: 7.5
     where: Disney+
+    tmdb: tv/284725
+    imdb: tt35823838
     link: https://www.rottentomatoes.com/tv/not_suitable_for_work/s01
   - title: 'Agent Kim Reactivated: Season 1'
     kind: series
     rating: 8.5
     where: Netflix
+    tmdb: tv/296206
+    imdb: tt42127457
     link: https://www.rottentomatoes.com/tv/agent_kim_reactivated/s01
   - title: 'A Shop for Killers: Season 1 (2024)'
     kind: series
     rating: 7.5
     where: Disney+
+    tmdb: tv/215072
+    imdb: tt26450613
     link: https://www.rottentomatoes.com/tv/a_shop_for_killers/s01

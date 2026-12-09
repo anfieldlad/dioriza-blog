@@ -3,84 +3,110 @@ entries:
     kind: movie
     rating: 6
     where: Disney+
+    tmdb: movie/527774
     imdb: tt5109280
   - title: Luca
     kind: movie
     rating: 8
     where: Disney+
+    tmdb: movie/508943
     imdb: tt12801262
   - title: 'Rurouni Kenshin: The Final'
     kind: movie
     rating: 7
     where: Netflix
+    tmdb: movie/602063
     imdb: tt11809034
   - title: 'Rurouni Kenshin: The Beginning'
     kind: movie
     rating: 7
     where: Netflix
+    tmdb: movie/672322
     imdb: tt11991748
   - title: Black Widow
     kind: movie
     rating: 7
     where: Disney+
+    tmdb: movie/497698
     imdb: tt3480822
   - title: Shang-Chi and the Legend of the Ten Rings
     kind: movie
     rating: 8
     where: Disney+
+    tmdb: movie/566525
     imdb: tt9376612
   - title: Eternals
     kind: movie
     rating: 8
     where: XXI Mal Ciputra Cibubur
+    tmdb: movie/524434
     imdb: tt9032400
   - title: 'Spider-Man: No Way Home'
     kind: movie
     rating: 8
     where: XXI Lotte Shopping Avenue
+    tmdb: movie/634649
     imdb: tt10872600
   - title: WandaVision
     kind: series
     rating: 9
     where: Disney+
+    tmdb: tv/85271
+    imdb: tt9140560
     link: https://www.rottentomatoes.com/tv/wandavision/s01
   - title: 'Loki: Season 1'
     kind: series
     rating: 8
     where: Disney+
+    tmdb: tv/84958
+    imdb: tt9140554
     link: https://www.rottentomatoes.com/tv/loki/s01
   - title: Alice in Borderland
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/110316
+    imdb: tt10795658
     link: https://asianwiki.com/Alice_in_Borderland
   - title: 'Hospital Playlist: Season 2'
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/96102
+    imdb: tt11769304
     link: https://asianwiki.com/Hospital_Playlist_2
   - title: Kotaro Lives Alone
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/123499
+    imdb: tt15078598
     link: https://asianwiki.com/Kotaro_Lives_By_Himself
   - title: 'Kingdom: Ashin of the North (Special Episode)'
     kind: series
     rating: 7
     where: Netflix
+    tmdb: movie/845222
+    imdb: tt13412252
     link: https://www.rottentomatoes.com/tv/kingdom_2019/114483
   - title: Squid Game
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/93405
+    imdb: tt10919420
     link: https://asianwiki.com/Squid_Game
   - title: 'Money Heist: Part 5'
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/71446
+    imdb: tt6468322
     link: https://www.rottentomatoes.com/tv/money_heist/s05
   - title: Hawkeye
     kind: series
     rating: 8
     where: Disney+
+    tmdb: tv/88329
+    imdb: tt10160804
     link: https://www.rottentomatoes.com/tv/hawkeye/s01

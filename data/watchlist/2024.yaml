@@ -3,54 +3,69 @@ entries:
     kind: movie
     rating: 8
     where: Lotte XXI
+    tmdb: movie/1175161
     imdb: tt28856462
   - title: Inside Out 2
     kind: movie
     rating: 9
     where: CGV Grand Indonesia
+    tmdb: movie/1022789
     imdb: tt22022452
   - title: Deadpool & Wolverine
     kind: movie
     rating: 9
     where: Living World Kota Wisata XXI - IMAX
+    tmdb: movie/533535
     imdb: tt6263850
   - title: No Hard Feelings
     kind: movie
     rating: 7.5
     where: Netflix
+    tmdb: movie/884605
     imdb: tt15671028
   - title: The First Slam Dunk
     kind: movie
     rating: 8
     where: Disney+
+    tmdb: movie/783675
     imdb: tt15242330
   - title: The Brothers Sun
     kind: series
     rating: 8.5
     where: Netflix
+    tmdb: tv/227004
+    imdb: tt17632862
     link: https://www.rottentomatoes.com/tv/the_brothers_sun/s01
   - title: Tira
     kind: series
     rating: 8
     where: Disney+
+    tmdb: tv/211346
     imdb: tt22458716
   - title: The Gentlemen
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/236235
+    imdb: tt13210838
     link: https://www.rottentomatoes.com/tv/the_gentlemen/s01
   - title: 3 Body Problem
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/108545
+    imdb: tt13016388
     link: https://www.rottentomatoes.com/tv/3_body_problem/s01
   - title: Joko Anwar's Nightmares and Daydreams
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/228958
     imdb: tt21962590
   - title: 'Young Sheldon: Season 7'
     kind: series
     rating: 8
     where: Netflix
+    tmdb: tv/71728
+    imdb: tt6226232
     link: https://www.rottentomatoes.com/tv/young_sheldon/s07

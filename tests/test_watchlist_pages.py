@@ -121,11 +121,34 @@ class TidyTest(unittest.TestCase):
         self.html = site.read("/watchlist/2026/")
 
     def test_fallback_initials_are_letters_only(self):
-        found = re.findall(r'poster-fallback" aria-hidden="true">([^<]*)<', self.html)
-        self.assertTrue(found)
+        # Every real entry has a poster now, so build a copy whose 2026 entries have no tmdb id.
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp) / "site"
+            shutil.copytree(site.ROOT, src, ignore=shutil.ignore_patterns(
+                ".git", ".venv", "tools", "public", "resources", ".superpowers", "__pycache__", "posters"))
+            path = src / "data" / "watchlist" / "2026.yaml"
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            for entry in data["entries"]:
+                entry.pop("tmdb", None)
+            data["entries"][3]["title"] = "Exhuma (2024)"
+            data["entries"][4]["title"] = "1899"
+            path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+            out = pathlib.Path(tmp) / "out"
+            result = subprocess.run([site.HUGO, "--source", str(src), "--destination", str(out), "--quiet"],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            html = (out / "watchlist" / "2026" / "index.html").read_text(encoding="utf-8")
+        found = re.findall(r'poster-fallback" aria-hidden="true">([^<]*)<', html)
+        self.assertEqual(len(found), len(data["entries"]))
+        self.assertEqual(found[3], "E")
+        self.assertEqual(found[4], "•")
         for text in found:
             self.assertRegex(text, r"^(?:[^\W\d_]{1,2}|•)$")
             self.assertEqual(text, text.upper())
+
+    def test_every_entry_has_a_poster(self):
+        self.assertNotIn("poster-fallback", self.html)
+        self.assertRegex(self.html, r'<source srcset="/posters/movie-1476928_hu_[0-9a-f]+\.webp" type="image/webp">')
 
     def test_reviews_start_with_a_paragraph(self):
         reviews = re.findall(r'<div class="watch-review prose" id="review-\d+">(\s*<?[^>]{0,3})', self.html)
