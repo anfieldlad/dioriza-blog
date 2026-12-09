@@ -66,6 +66,8 @@
 .poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .poster-thumb { width: 68px; }
 .poster-strip { width: 120px; }
+.poster-card { width: 180px; }
+.poster-card.poster-fallback { font-size: 1.75rem; }
 .poster-fallback {
   display: grid;
   place-items: center;

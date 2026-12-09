@@ -57,3 +57,23 @@ class MobileFrameTest(unittest.TestCase):
         layout = (site.ROOT / "assets/css/layout.css").read_text()
         mobile = layout.split("@media (max-width: 899px)", 1)[1].split("\n}\n", 1)[0]
         self.assertIn(".main-frame { max-width: var(--read-w); margin-inline: 0; }", mobile)
+
+
+class HomeWideTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/")
+
+    def test_recent_posters_use_card_size(self):
+        cards = re.findall(r'<a class="recent-card"[^>]*>\s*<picture class="poster poster-card">.*?<img [^>]*width="180" height="270"', self.html, re.S)
+        self.assertEqual(len(cards), 6)
+
+    def test_lower_grid_holds_review_trip_notes_in_order(self):
+        lower = self.html.split('<div class="home-lower">', 1)[1]
+        ids = re.findall(r'<section class="home-block[^"]*" aria-labelledby="([a-z-]+)">', lower)
+        self.assertEqual(ids, ["review-title", "trip-title", "notes-title"])
+        self.assertNotIn("home-split", self.html)
+
+    def test_three_columns_from_1400(self):
+        css = (site.ROOT / "assets/css/components/home.css").read_text()
+        wide = css.split("@media (min-width: 1400px)", 1)[1]
+        self.assertIn(".home-lower { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);", wide)
