@@ -55,7 +55,7 @@
 
 /* Trips index */
 .trip-lead { margin: 0 0 3rem; }
-.trip-lead > a { display: block; margin-bottom: 14px; }
+.trip-lead > a { display: block; margin-bottom: 14px; text-decoration: none; }
 .trip-lead h2 { margin: 0.2rem 0; }
 .trip-year h2 { font-size: 1.5rem; border-top: 1px solid var(--ink); padding-top: 10px; }
 .trip-list { list-style: none; margin: 0 0 2rem; padding: 0; }
