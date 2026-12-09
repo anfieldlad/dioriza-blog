@@ -29,7 +29,12 @@ class YearPageTest(unittest.TestCase):
     def test_rows_are_in_watch_order_with_numbers(self):
         rows = re.findall(r'<li class="watch-row" id="e(\d+)" data-kind="(movie|series)" data-rating="([0-9.]+)" data-order="(\d+)"', self.html)
         self.assertEqual([int(r[0]) for r in rows], list(range(1, 29)))
-        self.assertEqual(rows[0][1:], ("movie", "8", "1"))
+        self.assertEqual(rows[0][1:], ("series", "7.5", "1"))
+
+    def test_movies_and_series_interleave_in_watch_order(self):
+        titles = re.findall(r'<h3 class="watch-title"><a [^>]*>([^<]+)</a>', self.html)
+        self.assertEqual(titles[:5], ["Leanne: Season 1 (2025)", "Frieren: Season 2", "One Piece: Season 2", "Na Willa", "Tunggu Aku Sukses Nanti"])
+        self.assertEqual(titles[-3:], ["The Hunger Games: Sunrise on the Reaping", "Attack on Titan: Complete Series (2013–2023)", "Pulang Kampung"])
         self.assertIn('<span class="watch-n">1</span>', self.html)
 
     def test_fact_row_is_computed_from_data(self):
@@ -88,7 +93,7 @@ class ValidationTest(unittest.TestCase):
             result = subprocess.run([site.HUGO, "--source", str(src), "--destination", str(pathlib.Path(tmp) / "out")],
                                     capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('watchlist 2026 entry 1 (Na Willa): missing "rating"', result.stdout + result.stderr)
+        self.assertIn('watchlist 2026 entry 1 (Leanne: Season 1 (2025)): missing "rating"', result.stdout + result.stderr)
 
 
 class ControlsTest(unittest.TestCase):

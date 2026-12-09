@@ -35,12 +35,13 @@ entries:
     where: XXI Epicentrum
     tmdb: movie/508439
     imdb: tt7146812
-  - title: Enola Holmes
-    kind: movie
+  - title: 'Kingdom: Season 2'
+    kind: series
     rating: 7
     where: Netflix
-    tmdb: movie/497582
-    imdb: tt7846844
+    tmdb: tv/70593
+    imdb: tt6611916
+    link: https://www.rottentomatoes.com/tv/kingdom/s02
   - title: Giri/Haji
     kind: series
     rating: 7
@@ -55,13 +56,6 @@ entries:
     tmdb: tv/71446
     imdb: tt6468322
     link: https://www.rottentomatoes.com/tv/money_heist/s04
-  - title: 'Kingdom: Season 2'
-    kind: series
-    rating: 7
-    where: Netflix
-    tmdb: tv/70593
-    imdb: tt6611916
-    link: https://www.rottentomatoes.com/tv/kingdom/s02
   - title: 'Dark: Season 3'
     kind: series
     rating: 9
@@ -83,6 +77,12 @@ entries:
     tmdb: tv/72750
     imdb: tt7016936
     link: https://www.rottentomatoes.com/tv/killing_eve/s01
+  - title: Enola Holmes
+    kind: movie
+    rating: 7
+    where: Netflix
+    tmdb: movie/497582
+    imdb: tt7846844
   - title: The Queen's Gambit
     kind: series
     rating: 9

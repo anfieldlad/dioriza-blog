@@ -5,6 +5,12 @@ entries:
     where: Setiabudi XXI
     tmdb: movie/640146
     imdb: tt10954600
+  - title: Ghosted
+    kind: movie
+    rating: 6
+    where: Apple TV+
+    tmdb: movie/868759
+    imdb: tt15326988
   - title: Guardians of the Galaxy Vol. 3
     kind: movie
     rating: 9
@@ -53,6 +59,13 @@ entries:
     where: Metmall Cibubur XXI
     tmdb: movie/575264
     imdb: tt9603212
+  - title: Trillion Game
+    kind: series
+    rating: 8.5
+    where: Netflix
+    tmdb: tv/229302
+    imdb: tt28371434
+    link: https://mydramalist.com/749993-trillion-game
   - title: Oppenheimer
     kind: movie
     rating: 8.5
@@ -65,12 +78,30 @@ entries:
     where: CGV Grand Indonesia
     tmdb: movie/346698
     imdb: tt1517268
+  - title: 'Zom 100: Bucket List of the Dead'
+    kind: movie
+    rating: 7
+    where: Netflix
+    tmdb: movie/1070514
+    imdb: tt20672534
+  - title: Heart of Stone
+    kind: movie
+    rating: 6
+    where: Netflix
+    tmdb: movie/724209
+    imdb: tt13603966
   - title: Petualangan Sherina 2
     kind: movie
     rating: 8
     where: Revo Town XXI
     tmdb: movie/739303
     imdb: tt13370162
+  - title: Gadis Kretek
+    kind: series
+    rating: 8.5
+    where: Netflix
+    tmdb: tv/228957
+    imdb: tt21279114
   - title: The Marvels
     kind: movie
     rating: 7.5
@@ -101,34 +132,3 @@ entries:
     where: Lotte Shopping Avenue XXI
     tmdb: movie/508883
     imdb: tt6587046
-  - title: Ghosted
-    kind: movie
-    rating: 6
-    where: Apple TV+
-    tmdb: movie/868759
-    imdb: tt15326988
-  - title: Heart of Stone
-    kind: movie
-    rating: 6
-    where: Netflix
-    tmdb: movie/724209
-    imdb: tt13603966
-  - title: 'Zom 100: Bucket List of the Dead'
-    kind: movie
-    rating: 7
-    where: Netflix
-    tmdb: movie/1070514
-    imdb: tt20672534
-  - title: Trillion Game
-    kind: series
-    rating: 8.5
-    where: Netflix
-    tmdb: tv/229302
-    imdb: tt28371434
-    link: https://mydramalist.com/749993-trillion-game
-  - title: Gadis Kretek
-    kind: series
-    rating: 8.5
-    where: Netflix
-    tmdb: tv/228957
-    imdb: tt21279114

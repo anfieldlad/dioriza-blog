@@ -11,6 +11,19 @@ entries:
     where: Revo Town XXI
     tmdb: movie/453395
     imdb: tt9419884
+  - title: Ngeri-Ngeri Sedap
+    kind: movie
+    rating: 8
+    where: Netflix
+    tmdb: movie/904689
+    imdb: tt16266336
+  - title: 'The Umbrella Academy: Season 3'
+    kind: series
+    rating: 8
+    where: Netflix
+    tmdb: tv/75006
+    imdb: tt1312171
+    link: https://www.rottentomatoes.com/tv/the_umbrella_academy/s03
   - title: 'Thor: Love and Thunder'
     kind: movie
     rating: 8
@@ -29,12 +42,6 @@ entries:
     where: Gandaria City XXI
     tmdb: movie/832544
     imdb: tt13484872
-  - title: Ngeri-Ngeri Sedap
-    kind: movie
-    rating: 8
-    where: Netflix
-    tmdb: movie/904689
-    imdb: tt16266336
   - title: 'Black Panther: Wakanda Forever'
     kind: movie
     rating: 8
@@ -47,19 +54,6 @@ entries:
     where: Lotte Shopping Avenue XXI
     tmdb: movie/624091
     imdb: tt10994712
-  - title: The Big 4
-    kind: movie
-    rating: 8
-    where: Netflix
-    tmdb: movie/683328
-    imdb: tt15528292
-  - title: 'The Umbrella Academy: Season 3'
-    kind: series
-    rating: 8
-    where: Netflix
-    tmdb: tv/75006
-    imdb: tt1312171
-    link: https://www.rottentomatoes.com/tv/the_umbrella_academy/s03
   - title: '1899'
     kind: series
     rating: 9
@@ -74,6 +68,12 @@ entries:
     tmdb: tv/119051
     imdb: tt13443470
     link: https://www.rottentomatoes.com/tv/wednesday/s01
+  - title: The Big 4
+    kind: movie
+    rating: 8
+    where: Netflix
+    tmdb: movie/683328
+    imdb: tt15528292
   - title: 'Alice in Borderland: Season 2'
     kind: series
     rating: 7
