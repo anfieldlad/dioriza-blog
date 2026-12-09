@@ -24,7 +24,6 @@
   cursor: pointer;
 }
 .review-sort-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.review-sort-btn:focus-visible { outline-offset: -4px; }
 
 .review-grid { border-top: 1px solid var(--rule); }
 .watch-entry { border-bottom: 1px solid var(--rule); padding: 10px 0; }

@@ -23,6 +23,10 @@ class AssetTest(unittest.TestCase):
         self.assertIn('[data-theme=night]', css.replace('"', ""))
         self.assertIn("font-display:swap", css)
 
+    def test_no_negative_outline_offset(self):
+        css = site.read(stylesheet_path(self.home))
+        self.assertNotIn("outline-offset:-", css.replace(" ", ""))
+
     def test_old_static_stylesheet_is_gone(self):
         self.assertFalse(site.exists("/css/site.css"))
 
