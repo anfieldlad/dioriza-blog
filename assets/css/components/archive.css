@@ -38,15 +38,6 @@
 }
 ol.archive-list:not(.archive-year ol) { border-top: 1px solid var(--ink); }
 
-.pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 2rem;
-  font-family: var(--sans);
-  font-size: 0.875rem;
-}
-
 @media (max-width: 599px) {
   .archive-year { grid-template-columns: 1fr; }
   .archive-year-label { padding: 10px 0 0; }

@@ -1,9 +1,0 @@
-{{ with .Paginator }}
-  {{ if gt .TotalPages 1 }}
-    <nav class="pagination" aria-label="Pagination">
-      {{ if .HasPrev }}<a href="{{ .Prev.URL }}">← Newer</a>{{ else }}<span aria-hidden="true"></span>{{ end }}
-      <span class="meta">Page {{ .PageNumber }} of {{ .TotalPages }}</span>
-      {{ if .HasNext }}<a href="{{ .Next.URL }}">Older →</a>{{ else }}<span aria-hidden="true"></span>{{ end }}
-    </nav>
-  {{ end }}
-{{ end }}

@@ -1,0 +1,112 @@
+entries:
+  - title: 'Kingdom: Season 1'
+    kind: series
+    rating: 7
+    where: Netflix
+    tmdb: tv/70593
+    imdb: tt6611916
+    link: https://www.rottentomatoes.com/tv/kingdom_2019/s01
+  - title: Bodyguard
+    kind: series
+    rating: 8
+    where: Netflix
+    tmdb: tv/80307
+    imdb: tt7493974
+    link: https://www.rottentomatoes.com/tv/bodyguard
+  - title: Crashing
+    kind: series
+    rating: 8
+    where: Netflix
+    tmdb: tv/65251
+    imdb: tt5295524
+    link: https://www.rottentomatoes.com/tv/crashing_2016
+  - title: 'The Umbrella Academy: Season 1'
+    kind: series
+    rating: 8
+    where: Netflix
+    tmdb: tv/75006
+    imdb: tt1312171
+    link: https://www.rottentomatoes.com/tv/the_umbrella_academy/s01
+  - title: Captain Marvel
+    kind: movie
+    rating: 7
+    where: CGV Slipi Jaya
+    tmdb: movie/299537
+    imdb: tt4154664
+  - title: 'Game of Thrones: Season 8'
+    kind: series
+    rating: 6
+    where: HBO
+    tmdb: tv/1399
+    imdb: tt0944947
+    link: https://www.rottentomatoes.com/tv/game_of_thrones/s08
+  - title: 'Avengers: Endgame'
+    kind: movie
+    rating: 8
+    where: CGV Slipi Jaya
+    tmdb: movie/299534
+    imdb: tt4154796
+  - title: 'Dark: Season 2'
+    kind: series
+    rating: 9
+    where: Netflix
+    tmdb: tv/70523
+    imdb: tt5753856
+    link: https://www.rottentomatoes.com/tv/dark/s02
+  - title: 'Spider-Man: Far From Home'
+    kind: movie
+    rating: 7
+    where: CGV Slipi Jaya
+    tmdb: movie/429617
+    imdb: tt6320628
+  - title: 'Stranger Things: Season 3'
+    kind: series
+    rating: 9
+    where: Netflix
+    tmdb: tv/66732
+    imdb: tt4574334
+    link: https://www.rottentomatoes.com/tv/stranger_things/s03
+  - title: 'Money Heist: Part 3'
+    kind: series
+    rating: 7
+    where: Netflix
+    tmdb: tv/71446
+    imdb: tt6468322
+    link: https://www.rottentomatoes.com/tv/money_heist/s03
+  - title: 'Peaky Blinders: Season 5'
+    kind: series
+    rating: 8
+    where: Netflix
+    tmdb: tv/60574
+    imdb: tt2442560
+    link: https://www.rottentomatoes.com/tv/peaky_blinders/s05
+  - title: 'Terminator: Dark Fate'
+    kind: movie
+    rating: 6
+    where: CGV Grand Indonesia
+    tmdb: movie/290859
+    imdb: tt6450804
+  - title: Frozen II
+    kind: movie
+    rating: 8
+    where: CGV FX Senayan
+    tmdb: movie/330457
+    imdb: tt4520988
+  - title: 'Jumanji: The Next Level'
+    kind: movie
+    rating: 7
+    where: CGV Grand Indonesia (Gold Class)
+    tmdb: movie/512200
+    imdb: tt7975244
+  - title: Spies in Disguise
+    kind: movie
+    rating: 8
+    where: CGV Central Park
+    tmdb: movie/431693
+    imdb: tt5814534
+  - title: 'Star Wars: The Rise of Skywalker'
+    kind: movie
+    rating: 7
+    where: CGV Slipi Jaya
+    tmdb: movie/181812
+    imdb: tt2527338

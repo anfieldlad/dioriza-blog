@@ -1,0 +1,92 @@
+entries:
+  - title: Nanti Kita Cerita Tentang Hari Ini
+    kind: movie
+    rating: 7
+    where: XXI Epicentrum
+    tmdb: movie/613710
+    imdb: tt10773114
+  - title: Bad Boys for Life
+    kind: movie
+    rating: 7
+    where: CGV Slipi Jaya
+    tmdb: movie/38700
+    imdb: tt1502397
+  - title: Birds of Prey
+    kind: movie
+    rating: 7
+    where: XXI Epicentrum
+    tmdb: movie/495764
+    imdb: tt7713068
+  - title: 'Milea: Suara dari Dilan'
+    kind: movie
+    rating: 7
+    where: XXI Metropole
+    tmdb: movie/642657
+    imdb: tt11127878
+  - title: Sebelum Iblis Menjemput Ayat 2
+    kind: movie
+    rating: 7
+    where: XXI Epicentrum
+    tmdb: movie/632885
+    imdb: tt10776270
+  - title: Onward
+    kind: movie
+    rating: 9
+    where: XXI Epicentrum
+    tmdb: movie/508439
+    imdb: tt7146812
+  - title: 'Kingdom: Season 2'
+    kind: series
+    rating: 7
+    where: Netflix
+    tmdb: tv/70593
+    imdb: tt6611916
+    link: https://www.rottentomatoes.com/tv/kingdom/s02
+  - title: Giri/Haji
+    kind: series
+    rating: 7
+    where: Netflix
+    tmdb: tv/94659
+    imdb: tt8001106
+    link: https://www.rottentomatoes.com/tv/giri_haji
+  - title: 'Money Heist: Part 4'
+    kind: series
+    rating: 7
+    where: Netflix
+    tmdb: tv/71446
+    imdb: tt6468322
+    link: https://www.rottentomatoes.com/tv/money_heist/s04
+  - title: 'Dark: Season 3'
+    kind: series
+    rating: 9
+    where: Netflix
+    tmdb: tv/70523
+    imdb: tt5753856
+    link: https://www.rottentomatoes.com/tv/dark/s03
+  - title: 'The Umbrella Academy: Season 2'
+    kind: series
+    rating: 7
+    where: Netflix
+    tmdb: tv/75006
+    imdb: tt1312171
+    link: https://www.rottentomatoes.com/tv/the_umbrella_academy/s02
+  - title: 'Killing Eve: Season 1'
+    kind: series
+    rating: 7
+    where: Mola TV
+    tmdb: tv/72750
+    imdb: tt7016936
+    link: https://www.rottentomatoes.com/tv/killing_eve/s01
+  - title: Enola Holmes
+    kind: movie
+    rating: 7
+    where: Netflix
+    tmdb: movie/497582
+    imdb: tt7846844
+  - title: The Queen's Gambit
+    kind: series
+    rating: 9
+    where: Netflix
+    tmdb: tv/87739
+    imdb: tt10048342
+    link: https://www.rottentomatoes.com/tv/the_queens_gambit

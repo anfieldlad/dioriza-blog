@@ -1,0 +1,17 @@
+{{- $e := .entry -}}
+{{- $size := .size | default "thumb" -}}
+{{- $w := cond (eq $size "strip") 120 68 -}}
+{{- $h := div (mul $w 3) 2 -}}
+{{- $img := false -}}
+{{- with $e.tmdb }}{{ $img = resources.Get (printf "posters/%s.jpg" (replace . "/" "-")) }}{{ end -}}
+{{- with $img -}}
+  {{- $px := printf "%dx" (mul $w 2) -}}
+  {{- $webp := .Resize (printf "%s webp q75" $px) -}}
+  {{- $jpg := .Resize (printf "%s jpg q80" $px) -}}
+  <picture class="poster poster-{{ $size }}">
+    <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
+    <img src="{{ $jpg.RelPermalink }}" alt="" width="{{ $w }}" height="{{ $h }}" loading="lazy" decoding="async">
+  </picture>
+{{- else -}}
+  <span class="poster poster-{{ $size }} poster-fallback" aria-hidden="true">{{ $ini := "" }}{{ $n := 0 }}{{ range split (replaceRE `[^\p{L}\s]` "" $e.title) " " }}{{ if and . (lt $n 2) }}{{ $ini = printf "%s%s" $ini (substr . 0 1 | upper) }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $ini | default "•" }}</span>
+{{- end -}}

@@ -1,0 +1,2 @@
+{{- $r := float . -}}
+<span class="rating"><span class="rating-bar" aria-hidden="true"><span class="rating-fill" style="width: {{ mul $r 10 }}%"></span></span><span class="rating-num">{{ . }}</span><span class="visually-hidden"> out of 10</span></span>

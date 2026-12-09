@@ -1,0 +1,16 @@
+{{- $e := . -}}
+<li class="watch-row" id="e{{ $e.n }}" data-kind="{{ $e.kind }}" data-rating="{{ $e.rating }}" data-order="{{ $e.n }}">
+  <span class="watch-n">{{ $e.n }}</span>
+  {{ partial "watchlist/poster.html" (dict "entry" $e "size" "thumb") }}
+  <div class="watch-body">
+    <h3 class="watch-title">{{ with $e.url }}<a href="{{ . }}">{{ $e.title }}</a>{{ else }}{{ $e.title }}{{ end }}</h3>
+    <p class="watch-meta meta">{{ cond (eq $e.kind "movie") "Movie" "Series" }}{{ with $e.label }} · {{ . }}{{ end }} · {{ $e.where }}</p>
+    {{- with $e.review }}
+    <button class="watch-toggle" type="button" aria-expanded="true" aria-controls="review-{{ $e.n }}" hidden><span class="watch-toggle-text">Close review</span><span class="visually-hidden">: {{ $e.title }}</span></button>
+    {{- end }}
+  </div>
+  {{ partial "watchlist/rating-bar.html" $e.rating }}
+  {{- with $e.review }}
+  <div class="watch-review prose" id="review-{{ $e.n }}">{{ $html := . | markdownify }}{{ if strings.HasPrefix $html "<p>" }}{{ $html }}{{ else }}<p>{{ $html }}</p>{{ end }}</div>
+  {{- end }}
+</li>

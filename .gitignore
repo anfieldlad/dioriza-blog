@@ -10,3 +10,5 @@ tools/
 *.WordPress.*.xml
 data/wordpress/
 assets/jsconfig.json
+.env
+.venv/

@@ -132,9 +132,11 @@
     "author" (dict "@id" (printf "%s#person" site.BaseURL))
     "publisher" (dict "@id" (printf "%s#person" site.BaseURL))
     "mainEntityOfPage" (dict "@id" (printf "%s#webpage" $canonical))
-    "wordCount" .WordCount
     "image" $image
   ) }}
+  {{ if gt .WordCount 0 }}
+    {{ $pageSchema = merge $pageSchema (dict "wordCount" .WordCount) }}
+  {{ end }}
   {{ with $keywords }}
     {{ $pageSchema = merge $pageSchema (dict "keywords" .) }}
   {{ end }}

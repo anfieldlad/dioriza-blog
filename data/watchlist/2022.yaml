@@ -1,0 +1,83 @@
+entries:
+  - title: Turning Red
+    kind: movie
+    rating: 9
+    where: Disney+
+    tmdb: movie/508947
+    imdb: tt8097030
+  - title: Doctor Strange in the Multiverse of Madness
+    kind: movie
+    rating: 8
+    where: Revo Town XXI
+    tmdb: movie/453395
+    imdb: tt9419884
+  - title: Ngeri-Ngeri Sedap
+    kind: movie
+    rating: 8
+    where: Netflix
+    tmdb: movie/904689
+    imdb: tt16266336
+  - title: 'The Umbrella Academy: Season 3'
+    kind: series
+    rating: 8
+    where: Netflix
+    tmdb: tv/75006
+    imdb: tt1312171
+    link: https://www.rottentomatoes.com/tv/the_umbrella_academy/s03
+  - title: 'Thor: Love and Thunder'
+    kind: movie
+    rating: 8
+    where: Setiabudi XXI
+    tmdb: movie/616037
+    imdb: tt10648342
+  - title: 'Pengabdi Setan 2: Communion'
+    kind: movie
+    rating: 8
+    where: Cinepolis Cibubur Junction
+    tmdb: movie/925786
+    imdb: tt16915972
+  - title: Mencuri Raden Saleh
+    kind: movie
+    rating: 8
+    where: Gandaria City XXI
+    tmdb: movie/832544
+    imdb: tt13484872
+  - title: 'Black Panther: Wakanda Forever'
+    kind: movie
+    rating: 8
+    where: Setiabudi XXI
+    tmdb: movie/505642
+    imdb: tt9114286
+  - title: Sri Asih
+    kind: movie
+    rating: 8
+    where: Lotte Shopping Avenue XXI
+    tmdb: movie/624091
+    imdb: tt10994712
+  - title: '1899'
+    kind: series
+    rating: 9
+    where: Netflix
+    tmdb: tv/90669
+    imdb: tt9319668
+    link: https://www.rottentomatoes.com/tv/1899/s01
+  - title: Wednesday
+    kind: series
+    rating: 8
+    where: Netflix
+    tmdb: tv/119051
+    imdb: tt13443470
+    link: https://www.rottentomatoes.com/tv/wednesday/s01
+  - title: The Big 4
+    kind: movie
+    rating: 8
+    where: Netflix
+    tmdb: movie/683328
+    imdb: tt15528292
+  - title: 'Alice in Borderland: Season 2'
+    kind: series
+    rating: 7
+    where: Netflix
+    tmdb: tv/110316
+    imdb: tt10795658
+    link: https://www.rottentomatoes.com/tv/alice_in_borderland/s02

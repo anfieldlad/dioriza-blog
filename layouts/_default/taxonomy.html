@@ -3,7 +3,5 @@
     <p class="label">{{ .Data.Plural | humanize }}</p>
     <h1>{{ .Title }}</h1>
   </header>
-  {{ $paginator := .Paginate .Pages.ByDate.Reverse }}
-  {{ partial "archive.html" (dict "pages" $paginator.Pages) }}
-  {{ partial "pagination.html" . }}
+  {{ partial "archive.html" (dict "pages" .Pages.ByDate.Reverse) }}
 {{ end }}
