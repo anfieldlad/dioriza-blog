@@ -1,3 +1,4 @@
+import json
 import pathlib
 import unittest
 
@@ -45,6 +46,19 @@ class UrlTest(unittest.TestCase):
         html = site.read("/trips/tokyo-2023/")
         self.assertIn('href="/trips/tokyo-2018/"', html)
         self.assertNotIn('href="/itineraries/', html)
+
+
+class VercelRedirectTest(unittest.TestCase):
+    def test_old_section_feeds_redirect(self):
+        config = json.loads((site.ROOT / "vercel.json").read_text(encoding="utf-8"))
+        redirects = {r["source"]: r["destination"] for r in config["redirects"]}
+        self.assertEqual(redirects, {
+            "/reviews/index.xml": "/watchlist/index.xml",
+            "/itineraries/index.xml": "/trips/index.xml",
+            "/thoughts/index.xml": "/notes/index.xml",
+        })
+        self.assertTrue(all(r["permanent"] for r in config["redirects"]))
+        self.assertEqual(set(config), {"redirects"})
 
 
 if __name__ == "__main__":

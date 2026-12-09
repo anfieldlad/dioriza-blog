@@ -31,6 +31,11 @@ class ArchiveTemplateTest(unittest.TestCase):
         self.assertEqual(years, ["2020", "2018"])
         self.assertEqual(len(re.findall(r'class="?archive-row"?', html)), 3)
 
+    def test_taxonomy_lists_every_page_without_pagination(self):
+        html = site.read("/categories/movies-and-series/")
+        self.assertEqual(len(re.findall(r'<li class="archive-row">', html)), 8)
+        self.assertNotIn('class="pagination"', html)
+
     def test_trips_index_lists_all_six_trips(self):
         html = site.read("/trips/")
         self.assertEqual(len(re.findall(r'class="?archive-row"?', html)), 6)

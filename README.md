@@ -7,7 +7,7 @@ A personal Hugo blog for yearly movie and series reviews, trip itineraries, and 
 - [Hugo](https://gohugo.io/)
 - Custom layouts in `layouts/`
 - Custom styling in `assets/css/` (`tokens`, `base`, `layout`, `components/`), bundled and fingerprinted by Hugo Pipes
-- WordPress import script in `scripts/import_wordpress.py`
+- Watchlist data in `data/watchlist/<year>.yaml`, with TMDB posters in `assets/posters/`
 
 ## Content Structure
 
@@ -52,28 +52,36 @@ Then run:
 Examples:
 
 ```powershell
-hugo new watchlist/2027-movies-series.md
 hugo new trips/seoul-2026.md
 hugo new notes/my-new-note.md
 ```
 
-## WordPress Import
+## Watchlist
 
-This repo includes a small importer for WordPress XML exports.
+### Adding a watched title
 
-Example:
+1. Append an entry to `data/watchlist/<year>.yaml` (list order is watch order):
 
-```powershell
-python .\scripts\import_wordpress.py .\your-wordpress-export.xml --copy-source
-```
+   ```yaml
+     - title: Pulang Kampung
+       kind: movie          # movie | series
+       rating: 7.5          # 0–10, half steps
+       where: Plaza Senayan XXI
+   ```
 
-What it does:
+   Optional fields: `label` (e.g. "Season 2"), `link` (overrides the outbound link), `review` (Markdown, use `|`), `quote`.
+2. Look up the TMDB id and poster (needs `TMDB_TOKEN` in `.env`, see `.env.example`):
 
-- imports published posts and pages
-- maps WordPress categories into Hugo sections
-- preserves HTML content for posts that rely on rich formatting
-- carries categories and tags into Hugo front matter
-- supports yearly review and destination-based organization
+   ```bash
+   .venv/bin/python scripts/find_tmdb.py <year>
+   .venv/bin/python scripts/fetch_posters.py
+   ```
+
+3. Commit the YAML and the new file in `assets/posters/`.
+
+A new year needs `content/watchlist/<year>.md` with front matter only (copy the previous year's file and change `title`, `date`, `slug`, `year`, `years`, `summary`, and drop `aliases`).
+
+`scripts/migrate_watchlist.py` is the one-off script that produced the YAML from the original Markdown pages; it is kept as a record of how the data was made.
 
 ## Deployment
 

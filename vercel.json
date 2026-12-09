@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/reviews/index.xml", "destination": "/watchlist/index.xml", "permanent": true },
+    { "source": "/itineraries/index.xml", "destination": "/trips/index.xml", "permanent": true },
+    { "source": "/thoughts/index.xml", "destination": "/notes/index.xml", "permanent": true }
+  ]
+}
