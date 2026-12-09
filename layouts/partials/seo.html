@@ -53,7 +53,8 @@
 <meta name="description" content="{{ $description }}">
 <meta name="author" content="{{ site.Params.author }}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#f7f3ec">
+<meta name="theme-color" content="#1d3b32" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2a22" media="(prefers-color-scheme: dark)">
 {{ with $keywords }}
   <meta name="keywords" content="{{ delimit . ", " }}">
 {{ end }}

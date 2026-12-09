@@ -1,0 +1,12 @@
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add("js");
+    var theme = null;
+    try { theme = localStorage.getItem("theme-preference"); } catch (e) {}
+    if (theme !== "night" && theme !== "day") {
+      theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+    }
+    root.setAttribute("data-theme", theme);
+  })();
+</script>

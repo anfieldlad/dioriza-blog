@@ -1,0 +1,31 @@
+:root {
+  --paper: #efeae0;
+  --ink: #1d2a24;
+  --muted: #5b6560;
+  --accent: #8b3a2b;
+  --rule: #cfc7b6;
+  --bar-track: #d9d1c1;
+  --side: #1d3b32;
+  --side-ink: #e9e3d3;
+  --side-accent: #f0b37e;
+  --side-muted: #b9c4bd;
+  --serif: "Newsreader", Charter, "Iowan Old Style", Georgia, serif;
+  --sans: "Instrument Sans", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --measure: 65ch;
+  --sidebar-w: 190px;
+  color-scheme: light;
+}
+
+:root[data-theme="night"] {
+  --paper: #141a17;
+  --ink: #ece6d8;
+  --muted: #a9b3ad;
+  --accent: #e0896b;
+  --rule: #2e3832;
+  --bar-track: #2e3832;
+  --side: #0e2a22;
+  --side-ink: #e9e3d3;
+  --side-accent: #f0b37e;
+  --side-muted: #b9c4bd;
+  color-scheme: dark;
+}
