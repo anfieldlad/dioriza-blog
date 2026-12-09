@@ -157,5 +157,5 @@ class TripNavTest(unittest.TestCase):
 
     def test_script_source(self):
         js = (site.ROOT / "assets" / "js" / "trip-nav.js").read_text(encoding="utf-8")
-        for needle in ("IntersectionObserver", "aria-current", ".trip-day-index"):
+        for needle in ("IntersectionObserver", "aria-current", ".trip-day-index", "compareDocumentPosition"):
             self.assertIn(needle, js)
