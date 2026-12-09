@@ -1,0 +1,39 @@
+{{ define "main" }}
+  <article class="article article-watchlist">
+    <header class="article-head">
+      <p class="label">Watchlist · {{ .Params.year }}</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.summary }}<p class="section-copy">{{ . }}</p>{{ end }}
+    </header>
+
+    {{ $entry := `<article class="watch-entry"><div class="watch-entry-main"><h3 class="watch-title">$1</h3><div class="watch-meta"><span class="watch-rating">$2</span><span class="watch-source">$3</span></div></div></article>` }}
+    {{ $pattern := `(?s)<p>\s*((?:<a[^>]*>.*?</a>|<strong>.*?</strong>))\s*<br ?/?>\s*My Rating:\s*([0-9.]+)\s*<br ?/?>\s*([^<]+)\s*</p>` }}
+    {{ $parts := split .RawContent "<hr />" }}
+
+    {{ if ge (len $parts) 2 }}
+      {{ $movies := index $parts 0 | replaceRE `(?s)<!--.*?-->` "" | replaceRE $pattern $entry | replaceRE `(?s)<p>\s*</p>` "" }}
+      {{ $series := delimit (after 1 $parts) "" | replaceRE `(?s)<!--.*?-->` "" | replaceRE $pattern $entry | replaceRE `(?s)<p>\s*</p>` "" }}
+      <div class="review-sections">
+        <section class="review-section" aria-labelledby="movies-heading">
+          <div class="review-section-head">
+            <p class="label">Part one</p>
+            <h2 id="movies-heading">Movies</h2>
+          </div>
+          <div class="review-grid">{{ $movies | safeHTML }}</div>
+        </section>
+        <section class="review-section" aria-labelledby="series-heading">
+          <div class="review-section-head">
+            <p class="label">Part two</p>
+            <h2 id="series-heading">Series</h2>
+          </div>
+          <div class="review-grid">{{ $series | safeHTML }}</div>
+        </section>
+      </div>
+    {{ else }}
+      <div class="prose">{{ .Content }}</div>
+    {{ end }}
+  </article>
+
+  {{ $js := resources.Get "js/legacy-watch.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

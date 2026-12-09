@@ -49,5 +49,25 @@ class ArchiveTemplateTest(unittest.TestCase):
         self.assertRegex(html, r'class="?archive-row"?')
 
 
+class WatchlistLegacyTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/watchlist/2026/")
+
+    def test_entries_render_as_cards(self):
+        self.assertEqual(len(re.findall(r'class="?watch-entry[ "]', self.html)), 28)
+
+    def test_movies_and_series_sections(self):
+        heads = re.findall(r"<h2[^>]*>(Movies|Series)</h2>", self.html)
+        self.assertEqual(heads, ["Movies", "Series"])
+
+    def test_featured_reviews_keep_their_text(self):
+        self.assertIn("best anime of all time", self.html)
+        self.assertEqual(len(re.findall(r'class="?watch-entry watch-entry-featured"?', self.html)), 4)
+
+    def test_legacy_script_only_on_watchlist_pages(self):
+        self.assertRegex(self.html, r'/js/legacy-watch(?:\.min)?\.[0-9a-f]+\.js')
+        self.assertNotRegex(site.read("/notes/it-project-paradox/"), r"legacy-watch")
+
+
 if __name__ == "__main__":
     unittest.main()
