@@ -34,10 +34,17 @@ Open [http://localhost:1313](http://localhost:1313).
 
 ## Tests
 
-The tests build the site and check the generated HTML:
+The tests and the data scripts need a local Python environment once:
 
 ```bash
-python3 -m unittest discover -s tests -t . -v
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+```
+
+Then run:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -t . -v
 ```
 
 ## Create New Posts
