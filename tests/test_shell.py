@@ -57,3 +57,17 @@ class ShellTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FaviconTest(unittest.TestCase):
+    def test_ico_entries_are_pngs_matching_their_declared_size(self):
+        import struct
+        data = (site.ROOT / "static/favicon.ico").read_bytes()
+        _, kind, count = struct.unpack_from("<HHH", data, 0)
+        self.assertEqual((kind, count), (1, 3))
+        for i in range(count):
+            w, h, _, _, _, _, size, off = struct.unpack_from("<BBBBHHII", data, 6 + 16 * i)
+            png = data[off:off + size]
+            self.assertEqual(len(png), size)
+            self.assertTrue(png.startswith(b"\x89PNG"))
+            self.assertEqual(struct.unpack(">II", png[16:24]), (w, h))
