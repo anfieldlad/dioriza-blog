@@ -30,6 +30,29 @@ years = ["2026"]
 
 <hr />
 
+<p><a href="https://www.rottentomatoes.com/tv/visionquest/s01"><strong>VisionQuest: Limited Series</strong></a><br />My Rating: 8<br />Disney+</p>
+
+<article class="watch-entry watch-entry-featured">
+  <div class="watch-entry-main">
+    <h3 class="watch-title"><a href="https://www.rottentomatoes.com/tv/attack_on_titan"><strong>Attack on Titan: Complete Series (2013–2023)</strong></a></h3>
+    <div class="watch-meta">
+      <span class="watch-rating">&#9733; 9.5</span>
+      <span class="watch-source">Netflix</span>
+    </div>
+  </div>
+  <div class="watch-review">
+    <p>Years after its release, I finally watched the whole series, pushed by the Attack on Titan debate on Malaka Books' YouTube channel.</p>
+
+    <p>Most reviewers praise the plot twists, but what stood out to me is how they're delivered: quietly, almost unnoticed. When Reiner tells Eren that he and Bertholdt are the Armored and Colossal Titans, Hange is walking away, discussing the Wall with Moblit. The camera cuts to Reiner in the background for a moment, then back to Hange, as if it's just ordinary dialogue. That restraint makes it hit even harder.</p>
+
+    <p>I've always loved stories with no pure good or evil, and AoT fully commits to that. The Final Season stays strong too. My favorite part is Gabi's arc: a deeply brainwashed child who slowly starts seeing the truth on Paradis. And Liberio turns life inside the Walls around, like a mirror.</p>
+
+    <p>The ending didn't blow me away at first. But after reading and watching explanations of the connection between Ymir and Mikasa, it clicked, and it holds up on par with the rest of the series.</p>
+
+    <p>For me, it's the best anime of all time.</p>
+  </div>
+</article>
+
 <p><a href="https://www.rottentomatoes.com/tv/a_shop_for_killers/s02"><strong>A Shop for Killers: Season 2</strong></a><br />My Rating: 7<br />Disney+</p>
 
 <p><a href="https://www.rottentomatoes.com/tv/leanne/s02"><strong>Leanne: Season 2</strong></a><br />My Rating: 8<br />Netflix</p>
