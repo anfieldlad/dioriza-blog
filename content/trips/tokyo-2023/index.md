@@ -9,31 +9,34 @@ aliases = ["/itineraries/tokyo-itinerary-2023/", "/itineraries/tokyo-2023/"]
 categories = ["travel"]
 destinations = ["tokyo"]
 country = "Japan"
+city = "Tokyo"
+start = 2023-11-04
+end = 2023-11-11
+highlights = "Disneyland, Kawaguchiko, Coldplay"
+status = "done"
+route = ["Jakarta", "Bali", "Hanoi", "Tokyo", "Singapore", "Jakarta"]
+stays = ["G-Stays Shinjuku", "Hotel Amanek Asakusa Ekimae"]
+booked = ["Tokyo Disneyland 1-Day Passport", "Shibuya Sky", "Tokyo Subway Ticket 48h", "Coldplay at Tokyo Dome"]
 +++
 
 This was my first trip abroad with my wife, which already made the whole Tokyo journey feel special from the very beginning, especially after the COVID-19 period when traveling abroad felt out of reach for a while. I had been to Japan before I got married, through [Tokyo 2018](/trips/tokyo-2018/) and [Osaka & Kyoto 2019](/trips/osaka-kyoto-2019/), so this trip also felt like returning to a place I already loved, but in a very different chapter of life.
 
-## Tokyo Trip
+## Costs
 
-<p class="summary-block"><strong>Dates:</strong> 4 to 11 November 2023</p>
-<p class="summary-block"><strong>Flights:</strong></p>
-<ul class="tight-list">
-  <li>AirAsia (Jakarta to Bali)</li>
-  <li>VietJet Air (Bali to Tokyo via Hanoi)</li>
-  <li>Scoot (Tokyo to Jakarta via Singapore)</li>
-</ul>
-<p class="summary-block"><strong>Accommodation:</strong></p>
-<ul class="tight-list">
-  <li>G-Stays Shinjuku (near Higashi-Shinjuku Station)</li>
-  <li>Hotel Amanek Asakusa Ekimae (near Asakusa Station)</li>
-</ul>
-<p class="summary-block"><strong>Online bookings:</strong></p>
-<ul class="tight-list">
-  <li>Tokyo Disneyland 1-Day Passport: Rp 1.763.156 for 2 adults</li>
-  <li>Shibuya Sky Ticket: Rp 488.914 for 2 adults</li>
-  <li>Tokyo Subway Ticket 48-Hour: Rp 267.836 for 2 adults, used on Day 5 and Day 6</li>
-  <li>Coldplay Tokyo Dome tickets: 42.420 JPY for 2 tickets</li>
-</ul>
+- Tokyo Disneyland 1-Day Passport: Rp 1.763.156 for 2 adults
+- Shibuya Sky Ticket: Rp 488.914 for 2 adults
+- Tokyo Subway Ticket 48-Hour: Rp 267.836 for 2 adults, used on Day 5 and Day 6
+- Coldplay Tokyo Dome tickets: 42.420 JPY for 2 tickets
+
+## Details
+
+- Flights:
+  - AirAsia (Jakarta to Bali)
+  - VietJet Air (Bali to Tokyo via Hanoi)
+  - Scoot (Tokyo to Jakarta via Singapore)
+- Accommodation:
+  - G-Stays Shinjuku (near Higashi-Shinjuku Station)
+  - Hotel Amanek Asakusa Ekimae (near Asakusa Station)
 
 ## Day 0: Departure and Transit
 

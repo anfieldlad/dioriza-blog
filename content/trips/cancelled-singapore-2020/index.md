@@ -1,4 +1,4 @@
-﻿+++
++++
 title = "Cancelled: Singapore 2020"
 date = 2020-03-22T01:22:04+00:00
 draft = false
@@ -9,6 +9,12 @@ categories = ["travel"]
 destinations = ["singapore"]
 country = "Singapore"
 aliases = ["/itineraries/cancelled-singapore-2020/"]
+city = "Singapore"
+highlights = "Fully booked, cancelled by COVID-19"
+status = "cancelled"
+route = ["Jakarta", "Singapore"]
+stays = ["BOND Boutique Capsule Hotel"]
+booked = ["Universal Studios Singapore", "ArtScience Museum: Disney: Magic of Animation"]
 +++
 
 A short Singapore getaway that was already booked, but ultimately cancelled because of COVID-19.

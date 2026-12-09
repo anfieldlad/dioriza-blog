@@ -9,17 +9,23 @@ categories = ["travel"]
 destinations = ["tokyo"]
 country = "Japan"
 aliases = ["/itineraries/tokyo-2018/"]
+city = "Tokyo"
+start = 2018-09-21
+end = 2018-09-25
+highlights = "Shinjuku, Asakusa, Hakone, Odaiba"
+status = "done"
+route = ["Jakarta", "Tokyo", "Jakarta"]
+stays = ["Nine Hours Shinjuku"]
 +++
 
 This Tokyo trip was done with several friends I met through the Backpacker Indonesia forum. Since we booked our own flights and accommodations separately, we stayed in different parts of Tokyo and decided on meeting points each day before exploring the city together.
 
 Shoutout to Backpacker Indonesia, a forum where people can freely organize open trips. Before Tokyo, I had joined trips to Dieng and Bromo through the forum, so this was my third time traveling with a different group of people from there.
 
-## Tokyo Trip
+## Costs
 
-**Dates:** 21 to 25 September 2018  
-**Return flight:** 2.7 M IDR (AirAsia Jakarta-Tokyo direct flight, promo fare for a newly launched route)  
-**Accommodation:** 2.0 M IDR (4 nights at Nine Hours Shinjuku)
+- Return flight: 2.7 M IDR (AirAsia Jakarta-Tokyo direct flight, promo fare for a newly launched route)
+- Accommodation: 2.0 M IDR (4 nights at Nine Hours Shinjuku)
 
 ## Day 1: Arrival and Central Tokyo
 
