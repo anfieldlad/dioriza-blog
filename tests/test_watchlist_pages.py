@@ -1,4 +1,5 @@
 import pathlib
+import json
 import re
 import shutil
 import subprocess
@@ -45,7 +46,7 @@ class YearPageTest(unittest.TestCase):
 
     def test_reviews_are_in_the_html_and_toggles_start_hidden(self):
         self.assertIn("best anime of all time", self.html)
-        toggles = re.findall(r'<button class="watch-toggle" type="button" aria-expanded="true" aria-controls="review-(\d+)" hidden>', self.html)
+        toggles = re.findall(r'<button class="watch-toggle" type="button" aria-expanded="true" aria-controls="review-(\d+)" hidden><span class="watch-toggle-text">Close review</span><span class="visually-hidden">: [^<]+</span></button>', self.html)
         self.assertEqual(len(toggles), 4)
         for n in toggles:
             self.assertIn(f'<div class="watch-review prose" id="review-{n}">', self.html)
@@ -106,13 +107,20 @@ class ControlsTest(unittest.TestCase):
         self.assertEqual(sorts, [("order", "true", "Watch order"), ("rating", "false", "Rating")])
         self.assertIn('<p class="watch-status meta" aria-live="polite"></p>', self.html)
 
+    def test_toggle_accessible_name_includes_title(self):
+        self.assertRegex(self.html, r'<span class="watch-toggle-text">Close review</span><span class="visually-hidden">: Na Willa</span>|<span class="watch-toggle-text">Close review</span><span class="visually-hidden">: [^<]+</span>')
+
+    def test_script_updates_only_visible_word(self):
+        js = (site.ROOT / "assets" / "js" / "watchlist.js").read_text(encoding="utf-8")
+        self.assertNotIn("button.textContent", js)
+
     def test_script_only_on_year_pages(self):
         self.assertRegex(self.html, r'<script src="/js/watchlist(?:\.min)?\.[0-9a-f]+\.js" integrity="[^"]+" defer></script>')
         self.assertNotRegex(site.read("/notes/it-project-paradox/"), r"/js/watchlist")
 
     def test_script_source_handles_toggle_filter_sort_and_hash(self):
         js = (site.ROOT / "assets" / "js" / "watchlist.js").read_text(encoding="utf-8")
-        for needle in ('aria-expanded', 'aria-pressed', 'dataset.rating', 'dataset.order', 'location.hash', 'Read review', 'by rating', 'in watch order', 'hashchange'):
+        for needle in ('aria-expanded', 'aria-pressed', 'dataset.rating', 'dataset.order', 'location.hash', 'Read review', '.watch-toggle-text', 'by rating', 'in watch order', 'hashchange'):
             self.assertIn(needle, js)
 
 
@@ -196,3 +204,18 @@ class IndexTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JsonLdWordCountTest(unittest.TestCase):
+    @staticmethod
+    def page_schema(path):
+        html = site.read(path)
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        return json.loads(blocks[-1])
+
+    def test_watchlist_year_page_omits_zero_word_count(self):
+        self.assertNotIn('"wordCount":0', site.read("/watchlist/2026/").replace(" ", ""))
+        self.assertNotIn("wordCount", self.page_schema("/watchlist/2026/"))
+
+    def test_note_page_keeps_word_count(self):
+        self.assertGreater(self.page_schema("/notes/it-project-paradox/")["wordCount"], 0)

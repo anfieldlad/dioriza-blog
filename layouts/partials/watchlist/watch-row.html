@@ -6,7 +6,7 @@
     <h3 class="watch-title">{{ with $e.url }}<a href="{{ . }}">{{ $e.title }}</a>{{ else }}{{ $e.title }}{{ end }}</h3>
     <p class="watch-meta meta">{{ cond (eq $e.kind "movie") "Movie" "Series" }}{{ with $e.label }} · {{ . }}{{ end }} · {{ $e.where }}</p>
     {{- with $e.review }}
-    <button class="watch-toggle" type="button" aria-expanded="true" aria-controls="review-{{ $e.n }}" hidden>Close review</button>
+    <button class="watch-toggle" type="button" aria-expanded="true" aria-controls="review-{{ $e.n }}" hidden><span class="watch-toggle-text">Close review</span><span class="visually-hidden">: {{ $e.title }}</span></button>
     {{- end }}
   </div>
   {{ partial "watchlist/rating-bar.html" $e.rating }}

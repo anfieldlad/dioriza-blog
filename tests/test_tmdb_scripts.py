@@ -129,6 +129,9 @@ class SearchTitleTest(unittest.TestCase):
         self.assertEqual(find_tmdb.search_title("Exhuma (2024)", "movie"), "Exhuma")
         self.assertEqual(find_tmdb.search_title("Squid Game: Season 3", "series"), "Squid Game")
         self.assertEqual(find_tmdb.search_title("Na Willa", "movie"), "Na Willa")
+        self.assertEqual(find_tmdb.search_title("Counterpart", "series"), "Counterpart")
+        self.assertEqual(find_tmdb.search_title("Counterpart 2", "series"), "Counterpart 2")
+        self.assertEqual(find_tmdb.search_title("Foo: Part 2", "series"), "Foo")
         self.assertEqual(find_tmdb.search_title("Money Heist: Part 3", "series"), "Money Heist")
 
     def test_movies_keep_volume_and_part(self):

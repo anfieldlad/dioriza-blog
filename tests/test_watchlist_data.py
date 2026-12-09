@@ -42,6 +42,12 @@ class DumpTest(unittest.TestCase):
             self.assertEqual(wd.load(path), {"entries": []})
 
 
+class CommittedDataTest(unittest.TestCase):
+    def test_committed_yaml_is_dump_stable(self):
+        for p in wd.year_files():
+            self.assertEqual(wd.dumps(wd.load(p)), p.read_text(encoding="utf-8"), p.name)
+
+
 class ValidateTest(unittest.TestCase):
     def good(self, **extra):
         entry = {"title": "Na Willa", "kind": "movie", "rating": 8, "where": "XXI"}

@@ -56,6 +56,7 @@
   color: var(--ink);
   font: 500 0.8125rem var(--sans);
   padding: 4px 10px;
+  min-height: 24px;
   cursor: pointer;
 }
 .watch-toggle:hover { border-color: var(--accent); color: var(--accent); }

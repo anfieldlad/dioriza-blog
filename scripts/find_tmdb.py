@@ -14,7 +14,7 @@ import tmdb
 import watchlist_data as wd
 
 SERIES_SUFFIX = re.compile(
-    r"\s*(?::|-|–)?\s*(?:Season|Part|Volume|Vol\.)\s+\d+.*$"
+    r"\s*(?::|-|–)?\s*\b(?:Season|Part|Volume|Vol\.)\s+\d+.*$"
     r"|\s*:\s*Complete Series.*$",
     re.I,
 )

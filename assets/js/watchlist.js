@@ -8,9 +8,10 @@ if (list) {
     const button = row.querySelector(".watch-toggle");
     const review = row.querySelector(".watch-review");
     if (!button || !review) continue;
+    const label = button.querySelector(".watch-toggle-text");
     const setOpen = (open) => {
       button.setAttribute("aria-expanded", String(open));
-      button.textContent = open ? "Close review" : "Read review";
+      label.textContent = open ? "Close review" : "Read review";
       review.hidden = !open;
     };
     openers.set(row.id, setOpen);

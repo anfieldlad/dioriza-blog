@@ -34,7 +34,7 @@ Open [http://localhost:1313](http://localhost:1313).
 
 ## Tests
 
-The tests and the data scripts need a local Python environment once:
+The tests and the data scripts need Python 3.11 or newer (`scripts/migrate_watchlist.py` uses `tomllib`) and a local environment, set up once:
 
 ```bash
 python3 -m venv .venv
@@ -51,9 +51,9 @@ Then run:
 
 Examples:
 
-```powershell
-hugo new trips/seoul-2026.md
-hugo new notes/my-new-note.md
+```bash
+tools/hugo/hugo new trips/seoul-2026.md
+tools/hugo/hugo new notes/my-new-note.md
 ```
 
 ## Watchlist
@@ -79,7 +79,7 @@ hugo new notes/my-new-note.md
 
 3. Commit the YAML and the new file in `assets/posters/`.
 
-A new year needs `content/watchlist/<year>.md` with front matter only (copy the previous year's file and change `title`, `date`, `slug`, `year`, `years`, `summary`, and drop `aliases`).
+A new year needs two files: `data/watchlist/<year>.yaml` starting with `entries:`, and `content/watchlist/<year>.md` with front matter only. Mirror an existing year, for example `content/watchlist/2026.md`, and change `title`, `date`, `slug`, `year`, `years`, `summary`, and drop `aliases`.
 
 `scripts/migrate_watchlist.py` is the one-off script that produced the YAML from the original Markdown pages; it is kept as a record of how the data was made.
 

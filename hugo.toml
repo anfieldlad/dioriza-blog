@@ -4,9 +4,6 @@ title = "Bobby Dioriza"
 timezone = "Asia/Jakarta"
 enableRobotsTXT = true
 
-[pagination]
-  pagerSize = 8
-
 [sitemap]
   changeFreq = "weekly"
   priority = 0.5
