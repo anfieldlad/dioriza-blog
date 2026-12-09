@@ -39,16 +39,20 @@ def main() -> None:
     for path in wd.year_files():
         data = wd.load(path)
         changed = False
-        for n, entry in enumerate(data["entries"], 1):
-            if not entry.get("tmdb"):
-                continue
-            before = entry.get("imdb")
-            notes = fetch(client, entry)
-            changed = changed or entry.get("imdb") != before
-            if notes:
-                print(f"{path.stem} #{n} {entry['title']}: {', '.join(notes)}")
-        if changed:
-            wd.dump(data, path)
+        try:
+            for n, entry in enumerate(data["entries"], 1):
+                if not entry.get("tmdb"):
+                    continue
+                before = entry.get("imdb")
+                try:
+                    notes = fetch(client, entry)
+                finally:
+                    changed = changed or entry.get("imdb") != before
+                if notes:
+                    print(f"{path.stem} #{n} {entry['title']}: {', '.join(notes)}")
+        finally:
+            if changed:
+                wd.dump(data, path)
 
 
 if __name__ == "__main__":

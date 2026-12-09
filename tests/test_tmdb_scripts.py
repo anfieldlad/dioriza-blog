@@ -2,6 +2,7 @@ import io
 import pathlib
 import tempfile
 import unittest
+import urllib.error
 from unittest import mock
 
 import fetch_posters
@@ -63,6 +64,56 @@ class ClientTest(unittest.TestCase):
         self.assertEqual(seen["url"], "https://image.tmdb.org/t/p/w342/abc.jpg")
         self.assertIsNone(seen["auth"])
 
+    def test_download_rejects_non_jpeg(self):
+        def urlopen(request, timeout):
+            return FakeResponse(b"<html>nope</html>")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = pathlib.Path(tmp) / "movie-1.jpg"
+            with self.assertRaises(ValueError) as ctx:
+                tmdb.Client("secret", urlopen=urlopen).download("/abc.jpg", dest)
+            self.assertIn("/abc.jpg", str(ctx.exception))
+            self.assertNotIn("secret", str(ctx.exception))
+            self.assertFalse(dest.exists())
+            self.assertFalse(dest.with_suffix(".part").exists())
+
+    def test_retries_429_then_succeeds(self):
+        calls = []
+
+        def urlopen(request, timeout):
+            calls.append(1)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(request.full_url, 429, "slow", {"Retry-After": "1"}, None)
+            return FakeResponse(b'{"ok": true}')
+
+        with mock.patch.object(tmdb.time, "sleep") as sleep:
+            self.assertEqual(tmdb.Client("s", urlopen=urlopen).get("/x"), {"ok": True})
+        sleep.assert_called_once_with(1)
+
+    def test_retries_5xx_and_url_errors(self):
+        calls = []
+
+        def urlopen(request, timeout):
+            calls.append(1)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(request.full_url, 503, "down", {}, None)
+            if len(calls) == 2:
+                raise urllib.error.URLError("reset")
+            return FakeResponse(b'{"ok": true}')
+
+        with mock.patch.object(tmdb.time, "sleep"):
+            self.assertEqual(tmdb.Client("s", urlopen=urlopen).get("/x"), {"ok": True})
+        self.assertEqual(len(calls), 3)
+
+    def test_does_not_retry_404(self):
+        def urlopen(request, timeout):
+            raise urllib.error.HTTPError(request.full_url, 404, "nf", {}, None)
+
+        with mock.patch.object(tmdb.time, "sleep") as sleep:
+            with self.assertRaises(urllib.error.HTTPError):
+                tmdb.Client("s", urlopen=urlopen).get("/x")
+        sleep.assert_not_called()
+
     def test_from_env_exits_without_token(self):
         with mock.patch.dict("os.environ", {}, clear=True), \
                 mock.patch.object(wd, "load_env", return_value={}):
@@ -73,11 +124,18 @@ class ClientTest(unittest.TestCase):
 
 class SearchTitleTest(unittest.TestCase):
     def test_strips_season_and_years(self):
-        self.assertEqual(find_tmdb.search_title("Young Sheldon: Season 7"), "Young Sheldon")
-        self.assertEqual(find_tmdb.search_title("Attack on Titan: Complete Series (2013–2023)"), "Attack on Titan")
-        self.assertEqual(find_tmdb.search_title("Exhuma (2024)"), "Exhuma")
-        self.assertEqual(find_tmdb.search_title("Squid Game: Season 3"), "Squid Game")
-        self.assertEqual(find_tmdb.search_title("Na Willa"), "Na Willa")
+        self.assertEqual(find_tmdb.search_title("Young Sheldon: Season 7", "series"), "Young Sheldon")
+        self.assertEqual(find_tmdb.search_title("Attack on Titan: Complete Series (2013–2023)", "series"), "Attack on Titan")
+        self.assertEqual(find_tmdb.search_title("Exhuma (2024)", "movie"), "Exhuma")
+        self.assertEqual(find_tmdb.search_title("Squid Game: Season 3", "series"), "Squid Game")
+        self.assertEqual(find_tmdb.search_title("Na Willa", "movie"), "Na Willa")
+        self.assertEqual(find_tmdb.search_title("Money Heist: Part 3", "series"), "Money Heist")
+
+    def test_movies_keep_volume_and_part(self):
+        self.assertEqual(
+            find_tmdb.search_title("Guardians of the Galaxy Vol. 3", "movie"),
+            "Guardians of the Galaxy Vol. 3",
+        )
 
 
 class ResolveTest(unittest.TestCase):
@@ -96,6 +154,11 @@ class ResolveTest(unittest.TestCase):
         entry = {"title": "Attack on Titan: Complete Series (2013–2023)", "kind": "series"}
         self.assertEqual(find_tmdb.resolve(client, entry), ("tv/1429", []))
         self.assertEqual(client.calls, [("/search/tv", {"query": "Attack on Titan"})])
+
+    def test_single_non_matching_result_is_a_candidate(self):
+        client = FakeClient({"/search/tv": {"results": [{"id": 9, "name": "Berapi", "first_air_date": "2020-01-01"}]}})
+        entry = {"title": "GJLS: Berapi-Api", "kind": "series"}
+        self.assertEqual(find_tmdb.resolve(client, entry), (None, [("tv/9", "Berapi", "2020")]))
 
     def test_one_exact_title_among_many(self):
         client = FakeClient({"/search/movie": {"results": [
@@ -144,6 +207,57 @@ class FetchTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(wd, "POSTER_DIR", pathlib.Path(tmp)):
             self.assertEqual(fetch_posters.fetch(client, entry), ["no poster on TMDB"])
         self.assertEqual(entry["imdb"], "tt1")
+
+
+class MainSavesProgressTest(unittest.TestCase):
+    def _data(self, tmp):
+        path = pathlib.Path(tmp) / "2024.yaml"
+        data = {"entries": [
+            {"title": "A", "kind": "movie"},
+            {"title": "B", "kind": "movie"},
+        ]}
+        return path, data
+
+    def test_find_tmdb_dumps_when_a_later_entry_raises(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, data = self._data(tmp)
+            path.write_text("x")
+
+            def resolve(client, entry):
+                if entry["title"] == "B":
+                    raise RuntimeError("boom")
+                return "movie/1", []
+
+            with mock.patch.object(wd, "year_files", return_value=[path]), \
+                    mock.patch.object(wd, "load", return_value=data), \
+                    mock.patch.object(wd, "dump") as dump, \
+                    mock.patch.object(tmdb, "from_env", return_value=object()), \
+                    mock.patch.object(find_tmdb, "resolve", resolve):
+                with self.assertRaises(RuntimeError):
+                    find_tmdb.main([])
+            dump.assert_called_once()
+            self.assertEqual(data["entries"][0]["tmdb"], "movie/1")
+
+    def test_fetch_posters_dumps_when_a_later_entry_raises(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, data = self._data(tmp)
+            for e in data["entries"]:
+                e["tmdb"] = "movie/1"
+
+            def fetch(client, entry):
+                if entry["title"] == "B":
+                    raise RuntimeError("boom")
+                entry["imdb"] = "tt1"
+                return ["imdb tt1"]
+
+            with mock.patch.object(wd, "year_files", return_value=[path]), \
+                    mock.patch.object(wd, "load", return_value=data), \
+                    mock.patch.object(wd, "dump") as dump, \
+                    mock.patch.object(tmdb, "from_env", return_value=object()), \
+                    mock.patch.object(fetch_posters, "fetch", fetch):
+                with self.assertRaises(RuntimeError):
+                    fetch_posters.main()
+            dump.assert_called_once()
 
 
 if __name__ == "__main__":

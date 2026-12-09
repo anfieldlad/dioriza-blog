@@ -2,8 +2,7 @@
 
 Usage: python scripts/find_tmdb.py [YEAR ...]
 
-IMDb ids are looked up first (exact). Otherwise the title is searched; a single result
-or a single exact-title match is accepted. Everything else is printed under CHECK with
+IMDb ids are looked up first (exact). Otherwise the title is searched; a single exact-title match is accepted. Everything else is printed under CHECK with
 candidates, for you to settle by editing data/watchlist/<year>.yaml.
 """
 from __future__ import annotations
@@ -14,18 +13,20 @@ import sys
 import tmdb
 import watchlist_data as wd
 
-SUFFIX = re.compile(
+SERIES_SUFFIX = re.compile(
     r"\s*(?::|-|–)?\s*(?:Season|Part|Volume|Vol\.)\s+\d+.*$"
-    r"|\s*:\s*Complete Series.*$"
-    r"|\s*\(\d{4}(?:\s*[–-]\s*\d{4})?\)\s*$",
+    r"|\s*:\s*Complete Series.*$",
     re.I,
 )
+YEAR_SUFFIX = re.compile(r"\s*\(\d{4}(?:\s*[–-]\s*\d{4})?\)\s*$")
 
 
-def search_title(title: str) -> str:
+def search_title(title: str, kind: str) -> str:
     previous = None
     while previous != title:
-        previous, title = title, SUFFIX.sub("", title).strip()
+        previous, title = title, YEAR_SUFFIX.sub("", title).strip()
+        if kind == "series":
+            title = SERIES_SUFFIX.sub("", title).strip()
     return title
 
 
@@ -49,10 +50,8 @@ def resolve(client, entry: dict):
             hits = found.get(key) or []
             if len(hits) == 1:
                 return f"{kind}/{hits[0]['id']}", []
-    query = search_title(entry["title"])
+    query = search_title(entry["title"], entry["kind"])
     results = client.get(f"/search/{media}", query=query).get("results", [])
-    if len(results) == 1:
-        return f"{media}/{results[0]['id']}", []
     exact = [r for r in results if _norm(_label(r)) == _norm(query)]
     if len(exact) == 1:
         return f"{media}/{exact[0]['id']}", []
@@ -68,22 +67,24 @@ def main(argv: list[str]) -> None:
             continue
         data = wd.load(path)
         changed = False
-        for n, entry in enumerate(data["entries"], 1):
-            if entry.get("tmdb"):
-                continue
-            tmdb_id, candidates = resolve(client, entry)
-            if tmdb_id:
-                entry["tmdb"] = tmdb_id
-                changed = True
-                resolved += 1
-                print(f"{path.stem} #{n} {entry['title']}: {tmdb_id}")
-            else:
-                unresolved += 1
-                print(f"CHECK {path.stem} #{n} {entry['title']}:")
-                for tmdb_id_, label, year in candidates or [("-", "no results", "")]:
-                    print(f"    {tmdb_id_}  {label} ({year})")
-        if changed:
-            wd.dump(data, path)
+        try:
+            for n, entry in enumerate(data["entries"], 1):
+                if entry.get("tmdb"):
+                    continue
+                tmdb_id, candidates = resolve(client, entry)
+                if tmdb_id:
+                    entry["tmdb"] = tmdb_id
+                    changed = True
+                    resolved += 1
+                    print(f"{path.stem} #{n} {entry['title']}: {tmdb_id}")
+                else:
+                    unresolved += 1
+                    print(f"CHECK {path.stem} #{n} {entry['title']}:")
+                    for tmdb_id_, label, year in candidates or [("-", "no results", "")]:
+                        print(f"    {tmdb_id_}  {label} ({year})")
+        finally:
+            if changed:
+                wd.dump(data, path)
     print(f"resolved {resolved}, needs a manual check {unresolved}")
 
 
