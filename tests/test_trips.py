@@ -315,3 +315,13 @@ class UmrohHeroTest(unittest.TestCase):
     def test_photos_crop_to_four_by_three(self):
         css = (site.ROOT / "assets/css/components/trips.css").read_text()
         self.assertIn(".trip-photo-hero, .trip-photo-lead { aspect-ratio: 4 / 3; object-fit: cover; }", css)
+
+
+class OriginalsNotPublishedTest(unittest.TestCase):
+    def test_bundle_originals_stay_private(self):
+        import subprocess, tempfile, pathlib
+        dest = pathlib.Path(tempfile.mkdtemp(prefix="dioriza-pub-"))
+        subprocess.run([site.HUGO, "--source", str(site.ROOT), "--destination", str(dest), "--quiet"], check=True)
+        bundle = dest / "trips/umroh-2024"
+        self.assertFalse((bundle / "jabal-khandamah.jpg").exists())
+        self.assertTrue(list(bundle.glob("jabal-khandamah_hu_*.webp")))
