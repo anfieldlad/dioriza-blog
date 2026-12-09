@@ -10,18 +10,23 @@ categories = ["travel"]
 tags = ["history", "islam", "mecca", "umroh"]
 destinations = ["umroh"]
 country = "Saudi Arabia"
+city = "Madinah & Mecca"
+start = 2024-10-20
+end = 2024-10-27
+highlights = "Al Ula, Madinah, Mecca, Jeddah"
+status = "done"
+route = ["Jakarta", "Doha", "Al Ula", "Madinah", "Mecca", "Jeddah", "Doha", "Jakarta"]
+stays = ["Deyar Al Eiman Hotel", "Al Safwah Hotel Tower 3"]
 +++
 
 An eight-day Umroh trip that started with a stop in Al Ula before continuing to Madinah, Mecca, and a final transit through Jeddah. I made this journey with my father, my mother, my younger sister, and my wife, while also being part of a larger group traveling with Insan Qolbu, a Hajj and Umroh provider based in Bandung.
 
-## Umroh Trip
+## Details
 
-**Dates:** 20 to 27 October 2024  
-**Route:** Jakarta -> Doha -> Al Ula -> Madinah -> Mecca -> Jeddah -> Doha -> Jakarta  
-**Flights:** Round trip with Qatar Airways, with Doha to Jakarta as a Garuda Indonesia codeshare flight  
-**Madinah accommodation:** Deyar Al Eiman Hotel  
-**Mecca accommodation:** Al Safwah Hotel Tower 3  
-**Travel organizer:** Insan Qolbu
+- Flights: Round trip with Qatar Airways, with Doha to Jakarta as a Garuda Indonesia codeshare flight
+- Madinah accommodation: Deyar Al Eiman Hotel
+- Mecca accommodation: Al Safwah Hotel Tower 3
+- Travel organizer: Insan Qolbu
 
 ## Day 1: Exploring Al Ula
 

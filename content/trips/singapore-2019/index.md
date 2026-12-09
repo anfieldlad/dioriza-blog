@@ -9,16 +9,25 @@ categories = ["travel"]
 destinations = ["singapore"]
 country = "Singapore"
 aliases = ["/itineraries/singapore-2019/"]
+city = "Singapore"
+start = 2019-02-28
+end = 2019-03-03
+highlights = "Kampong Glam, Sentosa, Marina Bay, Chinatown"
+status = "done"
+route = ["Jakarta", "Singapore", "Jakarta"]
+stays = ["Wanderloft Capsule Hostel"]
 +++
 
 This was my first and, so far, only fully solo trip. It was also my second trip abroad, which made Singapore feel both exciting and manageable at the same time.
 
-## Singapore Solo Trip
+## Costs
 
-**Dates:** 28 February to 3 March 2019  
-**Flight:** Scoot  
-**Accommodation:** Wanderloft Capsule Hostel, near Clarke Quay  
-**Flight + accommodation cost:** 809K IDR (Traveloka PayLater promo)
+- Flight + accommodation cost: 809K IDR (Traveloka PayLater promo)
+
+## Details
+
+- Flight: Scoot
+- Accommodation: Wanderloft Capsule Hostel, near Clarke Quay
 
 ## Day 1: Arrival
 

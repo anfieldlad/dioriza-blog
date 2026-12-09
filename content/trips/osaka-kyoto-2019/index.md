@@ -9,17 +9,26 @@ categories = ["travel"]
 destinations = ["osaka-kyoto"]
 country = "Japan"
 aliases = ["/itineraries/osaka-kyoto-2019/"]
+city = "Osaka & Kyoto"
+start = 2019-09-01
+end = 2019-09-06
+highlights = "Osaka, Kyoto, Nara, Kuala Lumpur"
+status = "done"
+route = ["Jakarta", "Kuala Lumpur", "Osaka", "Kyoto", "Osaka", "Jakarta"]
+stays = ["Sandpiper Hotel", "Grandouce Nishi-Tengachaya", "Smile Hotel Kyoto Shijo"]
 +++
 
 This trip reunited some of the friends I had first traveled with in [Tokyo 2018](/trips/tokyo-2018/) through the Backpacker Indonesia forum, along with a few new people joining the group as well. Unlike the Tokyo trip, this time we shared accommodation to keep the overall cost lower and more efficient, even though our flights were still booked separately. I arrived earlier than some of the others, had a bit more time in the trip overall, and even did a solo transit in Malaysia before the group fully came together in Osaka.
 
-## Osaka Kyoto Trip
+## Costs
 
-**Dates:** 1 to 6 September 2019  
-**Bonus stops:** Kuala Lumpur and Nara  
-**Return flight:** 4.0 M IDR (AirAsia Jakarta to Osaka via KL)  
-**Accommodation in KL:** 166K IDR (Sandpiper Hotel)  
-**Accommodation in Osaka and Kyoto:** 625K IDR (sharing cost)
+- Return flight: 4.0 M IDR (AirAsia Jakarta to Osaka via KL)
+- Accommodation in KL: 166K IDR (Sandpiper Hotel)
+- Accommodation in Osaka and Kyoto: 625K IDR (sharing cost)
+
+## Details
+
+- Bonus stops: Kuala Lumpur and Nara
 
 ## Day 0: Transit in Kuala Lumpur
 

@@ -89,8 +89,6 @@ a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2em 0; }
 .prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 .prose th, .prose td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--rule); }
-.prose .summary-block { margin: 0.4em 0; }
-.prose .tight-list { margin-top: 0; }
 .prose h2[id^="day-"] + p { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {

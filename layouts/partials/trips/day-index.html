@@ -1,0 +1,10 @@
+{{- $days := slice -}}{{- $other := slice -}}
+{{- range .Fragments.Headings -}}{{- range .Headings -}}
+  {{- if hasPrefix .Title "Day " }}{{ $days = $days | append . }}{{ else }}{{ $other = $other | append . }}{{ end -}}
+{{- end -}}{{- end -}}
+{{- if $days -}}
+<nav class="trip-day-index" aria-label="On this page">
+  <ol role="list">{{ range $days }}{{ $head := index (split .Title ":") 0 }}{{ $has := strings.Contains .Title ":" }}<li><a href="#{{ .ID }}">{{ if $has }}{{ $head }}{{ else }}{{ .Title | plainify }}{{ end }}</a>{{ if $has }}<span class="meta">{{ trim (substr .Title (add (len $head) 1)) " " | plainify }}</span>{{ end }}</li>{{ end }}</ol>
+  {{- with $other }}<ul class="trip-day-other" role="list">{{ range . }}<li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>{{ end }}</ul>{{ end }}
+</nav>
+{{- end -}}

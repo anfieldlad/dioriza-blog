@@ -14,7 +14,7 @@ class ArticleTemplateTest(unittest.TestCase):
 
     def test_trip_article_shows_country(self):
         html = site.read("/trips/tokyo-2023/")
-        self.assertRegex(html, r'<p class="?label"?>Trips</p>')
+        self.assertRegex(html, r'<nav class="?crumbs label"? aria-label="?Breadcrumb"?><a href="?/trips/"?>Trips</a> · Japan')
         self.assertIn("Japan", re.search(r'<header class="?article-head"?>(.*?)</header>', html, re.S).group(1))
 
     def test_standalone_page_has_no_date(self):
@@ -38,7 +38,7 @@ class ArchiveTemplateTest(unittest.TestCase):
 
     def test_trips_index_lists_all_six_trips(self):
         html = site.read("/trips/")
-        self.assertEqual(len(re.findall(r'class="?archive-row"?', html)), 6)
+        self.assertEqual(len(re.findall(r'<li class="?trip-row[ "]', html)), 6)
 
     def test_home_lists_recent_posts_without_pages(self):
         html = site.read("/")

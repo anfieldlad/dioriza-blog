@@ -1,0 +1,25 @@
+{{- $p := . -}}
+{{- $status := $p.Params.status | default "" -}}
+{{- if not (in (slice "done" "cancelled") $status) }}{{ errorf "trip %s: status must be \"done\" or \"cancelled\"" $p.File.Path }}{{ end -}}
+{{- if not $p.Params.city }}{{ errorf "trip %s: missing \"city\"" $p.File.Path }}{{ end -}}
+{{- $dates := "" -}}{{- $days := 0 -}}{{- $year := $p.Date.Format "2006" -}}
+{{- with $p.Params.start -}}
+  {{- $s := time.AsTime . -}}
+  {{- if not $p.Params.end }}{{ errorf "trip %s: \"start\" without \"end\"" $p.File.Path }}{{ end -}}
+  {{- $e := time.AsTime ($p.Params.end | default .) -}}
+  {{- if $e.Before $s }}{{ errorf "trip %s: \"end\" is before \"start\"" $p.File.Path }}{{ end -}}
+  {{- $days = add (math.Round (div ($e.Sub $s).Hours 24) | int) 1 -}}
+  {{- $year = $s.Format "2006" -}}
+  {{- if eq ($s.Format "2006-01-02") ($e.Format "2006-01-02") -}}
+    {{- $dates = $s.Format "2 January 2006" -}}
+  {{- else if eq ($s.Format "2006-01") ($e.Format "2006-01") -}}
+    {{- $dates = printf "%d–%s" $s.Day ($e.Format "2 January 2006") -}}
+  {{- else if eq $s.Year $e.Year -}}
+    {{- $dates = printf "%s – %s" ($s.Format "2 January") ($e.Format "2 January 2006") -}}
+  {{- else -}}
+    {{- $dates = printf "%s – %s" ($s.Format "2 January 2006") ($e.Format "2 January 2006") -}}
+  {{- end -}}
+{{- else -}}
+  {{- if eq $status "done" }}{{ errorf "trip %s: missing \"start\"" $p.File.Path }}{{ end -}}
+{{- end -}}
+{{- return dict "dates" $dates "days" $days "year" $year "cancelled" (eq $status "cancelled") -}}
