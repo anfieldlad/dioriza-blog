@@ -1,0 +1,13 @@
+{{- $years := slice -}}
+{{- range $k, $_ := hugo.Data.watchlist }}{{ $years = $years | append $k }}{{ end -}}
+{{- $years = sort $years "value" "desc" -}}
+{{- $out := slice -}}
+{{- range $years -}}
+  {{- if lt (len $out) 6 -}}
+    {{- $entries := partial "watchlist/entries.html" . -}}
+    {{- range sort $entries "n" "desc" -}}
+      {{- if lt (len $out) 6 }}{{ $out = $out | append . }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
