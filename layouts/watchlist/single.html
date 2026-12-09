@@ -1,3 +1,4 @@
+{{ define "main-class" }} main-wide{{ end }}
 {{ define "main" }}
   {{- $year := .Params.year -}}
   {{- $entries := partial "watchlist/entries.html" $year -}}
@@ -11,6 +12,7 @@
     {{- end -}}
   {{- end -}}
   <article class="watchlist-year">
+    <div class="year-aside">
     <header class="article-head">
       <nav class="crumbs label" aria-label="Breadcrumb"><a href="{{ (site.GetPage "/watchlist").RelPermalink }}">Watchlist</a> · {{ $year }}</nav>
       <h1>{{ .Title }}</h1>
@@ -36,6 +38,7 @@
         <button type="button" data-sort="rating" aria-pressed="false">Rating</button>
       </div>
       <p class="watch-status meta" aria-live="polite"></p>
+    </div>
     </div>
 
     <h2 class="visually-hidden">Titles</h2>

@@ -1,3 +1,4 @@
+{{ define "main-class" }} main-wide{{ end }}
 {{ define "main" }}
   {{- $pages := sort (where .RegularPages "Params.year" "!=" nil) "Params.year" "desc" -}}
   {{- $all := slice -}}

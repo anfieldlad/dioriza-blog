@@ -12,6 +12,8 @@
   --serif: "Newsreader", Charter, "Iowan Old Style", Georgia, serif;
   --sans: "Instrument Sans", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
   --measure: 65ch;
+  --read-w: 760px;
+  --wide-w: 1200px;
   --sidebar-w: 190px;
   color-scheme: light;
 }

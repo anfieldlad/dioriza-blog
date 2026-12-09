@@ -1,6 +1,6 @@
 {{- $e := .entry -}}
 {{- $size := .size | default "thumb" -}}
-{{- $w := cond (eq $size "strip") 120 68 -}}
+{{- $w := index (dict "thumb" 68 "strip" 120 "card" 180) $size | default 68 -}}
 {{- $h := div (mul $w 3) 2 -}}
 {{- $img := false -}}
 {{- with $e.tmdb }}{{ $img = resources.Get (printf "posters/%s.jpg" (replace . "/" "-")) }}{{ end -}}

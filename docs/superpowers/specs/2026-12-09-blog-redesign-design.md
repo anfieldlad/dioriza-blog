@@ -90,7 +90,7 @@ Night mode follows `prefers-color-scheme` on the first visit. A manual toggle ov
 
 ### Layout shell
 
-- **Desktop (≥ 900px):** a fixed left sidebar about 190px wide in `--side`. It holds the name, a one-line tagline ("Films, series & trips, written down so I remember them."), the main nav (Home, Watchlist, Trips, Notes, About) with an arrow marking the active item, the list of watchlist years, and the theme toggle. Content sits to the right with a max width of about 760px.
+- **Desktop (≥ 900px):** a fixed left sidebar about 190px wide in `--side`. It holds the name, a one-line tagline ("Films, series & trips, written down so I remember them."), the main nav (Home, Watchlist, Trips, Notes, About) with an arrow marking the active item, the list of watchlist years, and the theme toggle. Content sits in a frame up to 1200px wide, centred in the space right of the sidebar. Reading pages (notes, about, trip pages, taxonomy lists) keep a 760px column at the frame's left edge. List pages (Home, the watchlist index and year pages, the trips index) use the full frame, with extra columns from 1400px.
 - **Mobile (< 900px):** the sidebar collapses into a top bar with the name and a menu button. The menu opens as a full-width panel. Content runs in a single column with 16px gutters and no horizontal scroll.
 - **Footer:** the existing link to bobby.dioriza.com, plus TMDB attribution ("Posters via TMDB", with the logo), as TMDB's terms require.
 

@@ -79,8 +79,8 @@ class TripNotesTest(unittest.TestCase):
         self.assertEqual([y for _, _, y in items], sorted([y for _, _, y in items], reverse=True))
         self.assertIn('<a class="more" href="/notes/">All notes →</a>', block)
 
-    def test_two_columns_wrapper(self):
-        self.assertRegex(self.html, r'<div class="home-split">\s*<section class="home-block" aria-labelledby="trip-title">')
+    def test_lower_wrapper(self):
+        self.assertRegex(self.html, r'<div class="home-lower">\s*<section class="home-block home-review" aria-labelledby="review-title">')
 
     def test_old_latest_list_is_gone(self):
         self.assertNotIn('class="archive-row"', self.html)

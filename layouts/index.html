@@ -1,3 +1,4 @@
+{{ define "main-class" }} main-wide{{ end }}
 {{ define "main" }}
   {{- $recent := partial "home/recent.html" . -}}
   {{- $review := partial "home/latest-review.html" . -}}
@@ -15,7 +16,7 @@
       {{- range . }}
       <li class="recent-item">
         <a class="recent-card" href="/watchlist/{{ .year }}/#e{{ .n }}">
-          {{ partial "watchlist/poster.html" (dict "entry" . "size" "strip") }}
+          {{ partial "watchlist/poster.html" (dict "entry" . "size" "card") }}
           <span class="recent-title">{{ .title }}</span>
         </a>
         {{ partial "home/rating-chip.html" .rating }}
@@ -26,6 +27,9 @@
   </section>
   {{- end }}
 
+  {{- $lead := (partial "trips/sorted.html" (site.GetPage "/trips").RegularPages).lead -}}
+  {{- $notes := first 3 (where site.RegularPages "Type" "notes").ByDate.Reverse -}}
+  <div class="home-lower">
   {{- with $review }}{{ $e := .entry }}
   <section class="home-block home-review" aria-labelledby="review-title">
     <h2 id="review-title">Latest review</h2>
@@ -42,11 +46,8 @@
   </section>
   {{- end }}
 
-  {{- $lead := (partial "trips/sorted.html" (site.GetPage "/trips").RegularPages).lead -}}
-  {{- $notes := first 3 (where site.RegularPages "Type" "notes").ByDate.Reverse -}}
-  <div class="home-split">
     {{- with $lead }}{{ $p := .page }}
-    <section class="home-block" aria-labelledby="trip-title">
+    <section class="home-block home-trip" aria-labelledby="trip-title">
       <h2 id="trip-title">Latest trip</h2>
       <a href="{{ $p.RelPermalink }}" aria-hidden="true" tabindex="-1">{{ partial "trips/photo-or-fallback.html" (dict "page" $p "size" "lead") }}</a>
       <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
