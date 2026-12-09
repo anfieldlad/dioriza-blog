@@ -1,7 +1,7 @@
 {{- $years := where site.RegularPages "Section" "watchlist" -}}
 <header class="sidebar">
   <div class="sidebar-top">
-    <a class="brand" href="/">{{ replace site.Title " " "<br>" | safeHTML }}</a>
+    <a class="brand" href="/">{{ replace site.Title " " " <br>" | safeHTML }}</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
   </div>
   <div class="sidebar-menu" id="site-menu">

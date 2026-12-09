@@ -9,6 +9,12 @@ def body(path):
 
 
 class ShellTest(unittest.TestCase):
+    def test_brand_link_text_keeps_its_space(self):
+        html = site.read("/")
+        brand = re.search(r'<a class="?brand"?[^>]*>(.*?)</a>', html, re.S).group(1)
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", brand)).strip()
+        self.assertEqual(text, "Bobby Dioriza")
+
     def test_skip_link_is_first_focusable_element(self):
         html = body("/")
         first_link = re.search(r"<a [^>]*>", html).group(0)
