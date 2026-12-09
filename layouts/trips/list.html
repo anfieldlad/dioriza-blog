@@ -1,0 +1,33 @@
+{{ define "main" }}
+  {{- $trips := slice -}}
+  {{- range .RegularPages }}{{ $t := partial "trips/trip.html" . }}{{ $trips = $trips | append (dict "page" . "trip" $t "key" (printf "%s|%s" (cond (ne .Params.start nil) (string .Params.start) (.Date.Format "2006-01-02")) .Title)) }}{{ end -}}
+  {{- $trips = sort $trips "key" "desc" -}}
+  {{- $lead := false -}}
+  {{- range $trips }}{{ if and (not $lead) (not .trip.cancelled) }}{{ $lead = . }}{{ end }}{{ end -}}
+  <header class="article-head">
+    <p class="label">{{ .Title }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="section-copy">{{ . }}</p>{{ end }}
+  </header>
+  {{- with $lead }}{{ $p := .page }}
+  <section class="trip-lead" aria-labelledby="lead-title">
+    <a href="{{ $p.RelPermalink }}" aria-hidden="true" tabindex="-1">
+      {{ partial "trips/photo-or-fallback.html" (dict "page" $p "size" "lead") }}
+    </a>
+    <p class="label">Latest trip</p>
+    <h2 id="lead-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    <p class="meta">{{ $p.Params.country }} · {{ (time.AsTime $p.Params.start).Format "January 2006" }}</p>
+    <p>{{ $p.Params.summary }}</p>
+  </section>
+  {{- end }}
+  {{- $years := slice -}}
+  {{- range $trips }}{{ if not (in $years .trip.year) }}{{ $years = $years | append .trip.year }}{{ end }}{{ end -}}
+  {{- range $years }}{{ $y := . }}
+  <section class="trip-year" aria-labelledby="y{{ $y }}">
+    <h2 id="y{{ $y }}">{{ $y }}</h2>
+    <ol class="trip-list">
+      {{- range $trips }}{{ if eq .trip.year $y }}{{ partial "trips/trip-row.html" .page }}{{ end }}{{ end }}
+    </ol>
+  </section>
+  {{- end }}
+{{ end }}

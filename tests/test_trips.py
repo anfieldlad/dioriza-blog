@@ -201,3 +201,39 @@ class PhotoTest(unittest.TestCase):
         code, log, _ = build_copy(edit)
         self.assertNotEqual(code, 0)
         self.assertIn("gallery needs alt or caption", log)
+
+
+class TripsIndexTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/trips/")
+
+    def test_lead_is_latest_done_trip(self):
+        lead = re.search(r'<section class="trip-lead"[^>]*>(.*?)</section>', self.html, re.S).group(1)
+        self.assertIn('href="/trips/umroh-2024/"', lead)
+        self.assertIn("Saudi Arabia", lead)
+        self.assertIn("October 2024", lead)
+        self.assertIn('<div class="trip-band trip-band-lead" aria-hidden="true"><span>', lead)
+
+    def test_lead_image_link_is_hidden_from_assistive_tech(self):
+        lead = re.search(r'<section class="trip-lead"[^>]*>(.*?)</section>', self.html, re.S).group(1)
+        self.assertRegex(lead, r'<a href="/trips/umroh-2024/" aria-hidden="true" tabindex="-1">\s*<div class="trip-band')
+        self.assertRegex(lead, r'<h2 id="lead-title"><a href="/trips/umroh-2024/">')
+
+    def test_grouped_by_year_newest_first(self):
+        years = re.findall(r'<h2 id="y(\d{4})">', self.html)
+        self.assertEqual(years, ["2024", "2023", "2020", "2019", "2018"])
+        rows = re.findall(r'<li class="trip-row[^"]*">.*?href="/trips/([^/]+)/"', self.html, re.S)
+        self.assertEqual(rows, ["umroh-2024", "tokyo-2023", "cancelled-singapore-2020", "osaka-kyoto-2019", "singapore-2019", "tokyo-2018"])
+
+    def test_row_content(self):
+        row = re.search(r'<li class="trip-row">(?:(?!</li>).)*tokyo-2023(?:(?!</li>).)*</li>', self.html, re.S).group(0)
+        self.assertIn("Tokyo", row)
+        self.assertIn("Japan", row)
+        self.assertIn("Disneyland, Kawaguchiko, Coldplay", row)
+        self.assertIn("4–11 November 2023", row)
+        self.assertIn('trip-band-thumb', row)
+
+    def test_cancelled_row_is_spelled_out(self):
+        row = re.search(r'<li class="trip-row is-cancelled">(.*?)</li>', self.html, re.S).group(1)
+        self.assertIn("<s>", row)
+        self.assertIn('<span class="trip-status">Cancelled</span>', row)

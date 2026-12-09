@@ -52,3 +52,22 @@
   .trip-band-hero, .trip-band-lead { padding-bottom: 32px; }
   .trip-hero figcaption { margin-bottom: 16px; }
 }
+
+/* Trips index */
+.trip-lead { margin: 0 0 3rem; }
+.trip-lead > a { display: block; margin-bottom: 14px; }
+.trip-lead h2 { margin: 0.2rem 0; }
+.trip-year h2 { font-size: 1.5rem; border-top: 1px solid var(--ink); padding-top: 10px; }
+.trip-list { list-style: none; margin: 0 0 2rem; padding: 0; }
+.trip-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.trip-row-link { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 14px; align-items: center; color: var(--ink); text-decoration: none; }
+.trip-row-link:hover .trip-row-title { color: var(--accent); text-decoration: underline; }
+.trip-row-title { display: block; font-size: 1.125rem; }
+.trip-row-dates { text-align: right; font-variant-numeric: tabular-nums; }
+.trip-row .trip-status { display: block; }
+.trip-row.is-cancelled s { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.trip-photo-thumb { width: 80px; height: 60px; object-fit: cover; }
+@media (max-width: 599px) {
+  .trip-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .trip-row-dates { text-align: left; padding-left: 94px; }
+}

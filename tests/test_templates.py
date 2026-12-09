@@ -38,7 +38,7 @@ class ArchiveTemplateTest(unittest.TestCase):
 
     def test_trips_index_lists_all_six_trips(self):
         html = site.read("/trips/")
-        self.assertEqual(len(re.findall(r'class="?archive-row"?', html)), 6)
+        self.assertEqual(len(re.findall(r'<li class="?trip-row[ "]', html)), 6)
 
     def test_home_lists_recent_posts_without_pages(self):
         html = site.read("/")
