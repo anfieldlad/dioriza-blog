@@ -1,0 +1,19 @@
+{{ define "main" }}
+  {{- $t := partial "trips/trip.html" . -}}
+  <article class="trip{{ if $t.cancelled }} is-cancelled{{ end }}">
+    <header class="article-head">
+      <nav class="crumbs label" aria-label="Breadcrumb"><a href="{{ (site.GetPage "/trips").RelPermalink }}">Trips</a> · {{ .Params.country }} · {{ $t.year }}</nav>
+      <h1>{{ .Title }}</h1>
+      {{- if $t.cancelled }}<p class="trip-status">Cancelled</p>{{ end }}
+    </header>
+    <figure class="trip-hero">
+      {{ partial "trips/photo-or-fallback.html" (dict "page" . "size" "hero") }}
+      {{- with .Params.hero_caption }}{{ if $.Params.hero }}<figcaption class="meta">{{ . }}</figcaption>{{ end }}{{ end }}
+    </figure>
+    {{ partial "trips/summary-card.html" (dict "page" . "trip" $t) }}
+    <div class="trip-body">
+      {{ partial "trips/day-index.html" . }}
+      <div class="prose">{{ .Content }}</div>
+    </div>
+  </article>
+{{ end }}

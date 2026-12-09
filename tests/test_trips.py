@@ -52,3 +52,78 @@ class BundleTest(unittest.TestCase):
     def test_trip_urls_unchanged(self):
         for slug in TRIPS:
             self.assertIn("<h1", site.read(f"/trips/{slug}/"), slug)
+
+
+def build_copy(edit):
+    tmp = tempfile.mkdtemp(prefix="dioriza-trip-")
+    src = pathlib.Path(tmp) / "site"
+    shutil.copytree(site.ROOT, src, ignore=shutil.ignore_patterns(
+        ".git", ".venv", "tools", "public", "resources", ".superpowers", "__pycache__"))
+    edit(src)
+    out = pathlib.Path(tmp) / "out"
+    r = subprocess.run([site.HUGO, "--source", str(src), "--destination", str(out), "--quiet"], capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr, out
+
+
+class TripPageTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/trips/tokyo-2023/")
+
+    def test_breadcrumb_and_title(self):
+        self.assertRegex(self.html, r'<nav class="crumbs label" aria-label="Breadcrumb"><a href="/trips/">Trips</a> · Japan · 2023</nav>')
+        self.assertIn("<h1>Tokyo 2023</h1>", self.html)
+
+    def test_fallback_band_without_photos(self):
+        self.assertRegex(self.html, r'<div class="trip-band trip-band-hero" aria-hidden="true"><span>Tokyo</span></div>')
+
+    def test_summary_card_cells(self):
+        card = re.search(r'<dl class="trip-card">(.*?)</dl>', self.html, re.S).group(1)
+        self.assertEqual(re.findall(r"<dt>([^<]+)</dt>", card), ["Dates", "Route", "Stays", "Booked ahead"])
+        self.assertIn("4–11 November 2023", card)
+        self.assertIn("8 days", card)
+        self.assertIn("Jakarta → Bali → Hanoi → Tokyo → Singapore → Jakarta", card)
+
+    def test_card_omits_empty_cells(self):
+        card = re.search(r'<dl class="trip-card">(.*?)</dl>', site.read("/trips/tokyo-2018/"), re.S).group(1)
+        self.assertNotIn("<dt>Booked ahead</dt>", card)
+
+    def test_day_index_from_headings(self):
+        nav = re.search(r'<nav class="trip-day-index" aria-label="Days">(.*?)</nav>', self.html, re.S).group(1)
+        links = re.findall(r'<a href="#([^"]+)">([^<]+)</a>', nav)
+        self.assertEqual(links[0], ("day-0-departure-and-transit", "Day 0"))
+        self.assertEqual(len([l for l in links if l[1].startswith("Day ")]), 8)
+        for anchor, _ in links:
+            self.assertIn(f'id="{anchor}"', self.html)
+
+    def test_cancelled_trip_page(self):
+        html = site.read("/trips/cancelled-singapore-2020/")
+        self.assertIn('<p class="trip-status">Cancelled</p>', html)
+        self.assertNotIn("<dt>Dates</dt>", html)
+        self.assertRegex(html, r'<nav class="crumbs label"[^>]*>.*· 2020</nav>')
+
+    def test_no_horizontal_layout_assumptions_in_css(self):
+        css = (site.ROOT / "assets" / "css" / "components" / "trips.css").read_text(encoding="utf-8")
+        self.assertIn("@media (max-width: 899px)", css)
+        self.assertNotRegex(css, r"gradient")
+
+    def test_date_labels_rendered(self):
+        card = lambda slug: re.search(r'<dl class="trip-card">(.*?)</dl>', site.read(f"/trips/{slug}/"), re.S).group(1)
+        c = card("osaka-kyoto-2019")
+        self.assertIn("1–6 September 2019", c)
+        self.assertIn("6 days", c)
+        self.assertIn("28 February – 3 March 2019", card("singapore-2019"))
+
+    def test_single_day_trip(self):
+        def edit(src):
+            f = src / "content" / "trips" / "tokyo-2018" / "index.md"
+            text = f.read_text(encoding="utf-8")
+            fm = tomllib.loads(text.split("+++")[1])
+            start = text.split("+++")[1]
+            import re as _re
+            new = _re.sub(r"(?m)^end\s*=.*$", lambda m: "end = " + _re.search(r"(?m)^start\s*=\s*(.*)$", start).group(1), start)
+            f.write_text(text.replace(start, new), encoding="utf-8")
+        code, out, dest = build_copy(edit)
+        self.assertEqual(code, 0, out)
+        html = (dest / "trips" / "tokyo-2018" / "index.html").read_text(encoding="utf-8")
+        card = re.search(r'<dl class="trip-card">(.*?)</dl>', html, re.S).group(1)
+        self.assertRegex(card, r"<dd>\d{1,2} \w+ 2018<span class=\"meta\"> · 1 day</span>")

@@ -8,9 +8,11 @@
   {{- with $p.Params.end }}{{ else }}{{ errorf "trip %s: \"start\" without \"end\"" $p.File.Path }}{{ end -}}
   {{- $e := time.AsTime $p.Params.end -}}
   {{- if $e.Before $s }}{{ errorf "trip %s: \"end\" is before \"start\"" $p.File.Path }}{{ end -}}
-  {{- $days = add (div ($e.Sub $s).Hours 24 | int) 1 -}}
+  {{- $days = add (math.Round (div ($e.Sub $s).Hours 24) | int) 1 -}}
   {{- $year = $s.Format "2006" -}}
-  {{- if eq ($s.Format "2006-01") ($e.Format "2006-01") -}}
+  {{- if eq ($s.Format "2006-01-02") ($e.Format "2006-01-02") -}}
+    {{- $dates = $s.Format "2 January 2006" -}}
+  {{- else if eq ($s.Format "2006-01") ($e.Format "2006-01") -}}
     {{- $dates = printf "%d–%s" $s.Day ($e.Format "2 January 2006") -}}
   {{- else if eq $s.Year $e.Year -}}
     {{- $dates = printf "%s – %s" ($s.Format "2 January") ($e.Format "2 January 2006") -}}

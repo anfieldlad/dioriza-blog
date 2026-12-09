@@ -1,0 +1,7 @@
+{{- $p := .page -}}{{- $t := .trip -}}
+<dl class="trip-card">
+  {{- with $t.dates }}<div><dt>Dates</dt><dd>{{ . }}<span class="meta"> · {{ $t.days }} {{ cond (eq $t.days 1) "day" "days" }}</span></dd></div>{{ end }}
+  {{- with $p.Params.route }}<div><dt>Route</dt><dd>{{ delimit . " → " }}</dd></div>{{ end }}
+  {{- with $p.Params.stays }}<div><dt>Stays</dt><dd><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd></div>{{ end }}
+  {{- with $p.Params.booked }}<div><dt>Booked ahead</dt><dd><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd></div>{{ end }}
+</dl>

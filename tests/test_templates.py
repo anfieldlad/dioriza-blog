@@ -14,7 +14,7 @@ class ArticleTemplateTest(unittest.TestCase):
 
     def test_trip_article_shows_country(self):
         html = site.read("/trips/tokyo-2023/")
-        self.assertRegex(html, r'<p class="?label"?>Trips</p>')
+        self.assertRegex(html, r'<nav class="?crumbs label"? aria-label="?Breadcrumb"?><a href="?/trips/"?>Trips</a> · Japan')
         self.assertIn("Japan", re.search(r'<header class="?article-head"?>(.*?)</header>', html, re.S).group(1))
 
     def test_standalone_page_has_no_date(self):
