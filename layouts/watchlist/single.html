@@ -25,12 +25,26 @@
 
     {{ partial "watchlist/fact-row.html" (dict "entries" $entries "compact" false) }}
 
-    {{ block "watch-controls" . }}{{ end }}
+    <div class="watch-controls" hidden>
+      <div class="segmented" role="group" aria-label="Show">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="movie" aria-pressed="false">Movies</button>
+        <button type="button" data-filter="series" aria-pressed="false">Series</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Sort by">
+        <button type="button" data-sort="order" aria-pressed="true">Watch order</button>
+        <button type="button" data-sort="rating" aria-pressed="false">Rating</button>
+      </div>
+      <p class="watch-status meta" aria-live="polite"></p>
+    </div>
 
+    <h2 class="visually-hidden">Titles</h2>
     <ol class="watch-list">
       {{- range $entries }}
       {{ partial "watchlist/watch-row.html" . }}
       {{- end }}
     </ol>
   </article>
+  {{- $js := resources.Get "js/watchlist.js" | js.Build (dict "minify" true "target" "es2018") | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}

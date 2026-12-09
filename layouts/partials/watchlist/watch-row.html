@@ -11,6 +11,6 @@
   </div>
   {{ partial "watchlist/rating-bar.html" $e.rating }}
   {{- with $e.review }}
-  <div class="watch-review prose" id="review-{{ $e.n }}">{{ . | markdownify }}</div>
+  <div class="watch-review prose" id="review-{{ $e.n }}">{{ $html := . | markdownify }}{{ if strings.HasPrefix $html "<p>" }}{{ $html }}{{ else }}<p>{{ $html }}</p>{{ end }}</div>
   {{- end }}
 </li>

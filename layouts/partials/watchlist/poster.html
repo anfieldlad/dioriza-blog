@@ -13,5 +13,5 @@
     <img src="{{ $jpg.RelPermalink }}" alt="" width="{{ $w }}" height="{{ $h }}" loading="lazy" decoding="async">
   </picture>
 {{- else -}}
-  <span class="poster poster-{{ $size }} poster-fallback" aria-hidden="true">{{ range first 2 (split $e.title " ") }}{{ substr . 0 1 | upper }}{{ end }}</span>
+  <span class="poster poster-{{ $size }} poster-fallback" aria-hidden="true">{{ $ini := "" }}{{ $n := 0 }}{{ range split (replaceRE `[^\p{L}\s]` "" $e.title) " " }}{{ if and . (lt $n 2) }}{{ $ini = printf "%s%s" $ini (substr . 0 1 | upper) }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $ini | default "•" }}</span>
 {{- end -}}

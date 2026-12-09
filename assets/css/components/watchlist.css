@@ -91,3 +91,25 @@
   .rating { grid-column: 3; justify-self: start; padding-top: 8px; }
   .watch-review { grid-column: 1 / -1; }
 }
+
+/* Controls (shown only when watchlist.js runs) */
+.watch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 0 0 1rem;
+}
+.segmented { display: flex; gap: 6px; }
+.segmented button {
+  background: none;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  font: 500 0.8125rem var(--sans);
+  padding: 5px 11px;
+  cursor: pointer;
+}
+.segmented button:hover { border-color: var(--accent); color: var(--accent); }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.watch-status { margin: 0; }

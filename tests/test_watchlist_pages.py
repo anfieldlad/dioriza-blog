@@ -90,5 +90,54 @@ class ValidationTest(unittest.TestCase):
         self.assertIn('watchlist 2026 entry 1 (Na Willa): missing "rating"', result.stdout + result.stderr)
 
 
+class ControlsTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/watchlist/2026/")
+
+    def test_controls_are_hidden_until_script_runs(self):
+        self.assertIn('<div class="watch-controls" hidden>', self.html)
+
+    def test_filter_and_sort_buttons(self):
+        self.assertIn('<div class="segmented" role="group" aria-label="Show">', self.html)
+        self.assertIn('<div class="segmented" role="group" aria-label="Sort by">', self.html)
+        filters = re.findall(r'<button type="button" data-filter="(\w+)" aria-pressed="(true|false)">([^<]+)</button>', self.html)
+        self.assertEqual(filters, [("all", "true", "All"), ("movie", "false", "Movies"), ("series", "false", "Series")])
+        sorts = re.findall(r'<button type="button" data-sort="(\w+)" aria-pressed="(true|false)">([^<]+)</button>', self.html)
+        self.assertEqual(sorts, [("order", "true", "Watch order"), ("rating", "false", "Rating")])
+        self.assertIn('<p class="watch-status meta" aria-live="polite"></p>', self.html)
+
+    def test_script_only_on_year_pages(self):
+        self.assertRegex(self.html, r'<script src="/js/watchlist(?:\.min)?\.[0-9a-f]+\.js" integrity="[^"]+" defer></script>')
+        self.assertNotRegex(site.read("/notes/it-project-paradox/"), r"/js/watchlist")
+
+    def test_script_source_handles_toggle_filter_sort_and_hash(self):
+        js = (site.ROOT / "assets" / "js" / "watchlist.js").read_text(encoding="utf-8")
+        for needle in ('aria-expanded', 'aria-pressed', 'dataset.rating', 'dataset.order', 'location.hash', 'Read review'):
+            self.assertIn(needle, js)
+
+
+class TidyTest(unittest.TestCase):
+    def setUp(self):
+        self.html = site.read("/watchlist/2026/")
+
+    def test_fallback_initials_are_letters_only(self):
+        found = re.findall(r'poster-fallback" aria-hidden="true">([^<]*)<', self.html)
+        self.assertTrue(found)
+        for text in found:
+            self.assertRegex(text, r"^(?:[^\W\d_]{1,2}|•)$")
+            self.assertEqual(text, text.upper())
+
+    def test_reviews_start_with_a_paragraph(self):
+        reviews = re.findall(r'<div class="watch-review prose" id="review-\d+">(\s*<?[^>]{0,3})', self.html)
+        self.assertTrue(reviews)
+        for r in reviews:
+            self.assertTrue(r.strip().startswith("<p"), r)
+
+    def test_titles_heading_precedes_list(self):
+        h = '<h2 class="visually-hidden">Titles</h2>'
+        self.assertIn(h, self.html)
+        self.assertLess(self.html.index(h), self.html.index('<ol class="watch-list">'))
+
+
 if __name__ == "__main__":
     unittest.main()
