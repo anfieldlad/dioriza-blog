@@ -71,7 +71,7 @@ class ParseTest(unittest.TestCase):
 
 EXPECTED = {
     "2019": (17, 8, 7.5), "2020": (14, 7, 7.4), "2021": (17, 8, 7.7), "2022": (13, 9, 8.0),
-    "2023": (22, 20, 7.5), "2024": (11, 5, 8.1), "2025": (31, 20, 7.7), "2026": (28, 10, 7.7),
+    "2023": (22, 20, 7.5), "2024": (11, 5, 8.1), "2025": (31, 20, 7.7), "2026": (30, 12, 7.7),
 }
 
 
@@ -93,7 +93,7 @@ class MigratedDataTest(unittest.TestCase):
     def test_2026_reviews_survive(self):
         entries = wd.load(wd.DATA_DIR / "2026.yaml")["entries"]
         reviews = [e for e in entries if "review" in e]
-        self.assertEqual(len(reviews), 4)
+        self.assertEqual(len(reviews), 6)
         self.assertTrue(any("best anime of all time" in e["review"] for e in reviews))
 
 
