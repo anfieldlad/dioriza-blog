@@ -10,7 +10,7 @@ import yaml
 
 from tests import site
 
-COUNTS = {"2019": 17, "2020": 14, "2021": 17, "2022": 13, "2023": 22, "2024": 11, "2025": 31, "2026": 28}
+COUNTS = {"2019": 17, "2020": 14, "2021": 17, "2022": 13, "2023": 22, "2024": 11, "2025": 31, "2026": 30}
 
 
 def facts(html):
@@ -28,17 +28,17 @@ class YearPageTest(unittest.TestCase):
 
     def test_rows_are_in_watch_order_with_numbers(self):
         rows = re.findall(r'<li class="watch-row" id="e(\d+)" data-kind="(movie|series)" data-rating="([0-9.]+)" data-order="(\d+)"', self.html)
-        self.assertEqual([int(r[0]) for r in rows], list(range(1, 29)))
+        self.assertEqual([int(r[0]) for r in rows], list(range(1, 31)))
         self.assertEqual(rows[0][1:], ("series", "7.5", "1"))
 
     def test_movies_and_series_interleave_in_watch_order(self):
         titles = re.findall(r'<h3 class="watch-title"><a [^>]*>([^<]+)</a>', self.html)
         self.assertEqual(titles[:5], ["Leanne: Season 1 (2025)", "Frieren: Season 2", "One Piece: Season 2", "Na Willa", "Tunggu Aku Sukses Nanti"])
-        self.assertEqual(titles[-3:], ["The Hunger Games: Sunrise on the Reaping", "Attack on Titan: Complete Series (2013–2023)", "Pulang Kampung"])
+        self.assertEqual(titles[-3:], ["Pulang Kampung", "Avengers: Doomsday", "Dune: Part Three"])
         self.assertIn('<span class="watch-n">1</span>', self.html)
 
     def test_fact_row_is_computed_from_data(self):
-        self.assertEqual(facts(self.html), {"Titles": "28", "Movies": "10", "Series": "18", "Average": "7.7", "Reviews": "4"})
+        self.assertEqual(facts(self.html), {"Titles": "30", "Movies": "12", "Series": "18", "Average": "7.7", "Reviews": "6"})
         self.assertEqual(facts(site.read("/watchlist/2023/"))["Movies"], "20")
 
     def test_rating_bar(self):
@@ -52,14 +52,14 @@ class YearPageTest(unittest.TestCase):
     def test_reviews_are_in_the_html_and_toggles_start_hidden(self):
         self.assertIn("best anime of all time", self.html)
         toggles = re.findall(r'<button class="watch-toggle" type="button" aria-expanded="true" aria-controls="review-(\d+)" hidden><span class="watch-toggle-text">Close review</span><span class="visually-hidden">: [^<]+</span></button>', self.html)
-        self.assertEqual(len(toggles), 4)
+        self.assertEqual(len(toggles), 6)
         for n in toggles:
             self.assertIn(f'<div class="watch-review prose" id="review-{n}">', self.html)
 
     def test_every_row_has_a_poster_or_fallback(self):
         posters = len(re.findall(r'<picture class="poster poster-thumb"', self.html))
         fallbacks = len(re.findall(r'<span class="poster poster-thumb poster-fallback" aria-hidden="true">', self.html))
-        self.assertEqual(posters + fallbacks, 28)
+        self.assertEqual(posters + fallbacks, 30)
 
     def test_breadcrumb_and_year_navigation(self):
         self.assertRegex(self.html, r'<nav class="crumbs label" aria-label="Breadcrumb"><a href="/watchlist/">Watchlist</a> · 2026</nav>')
@@ -194,7 +194,7 @@ class IndexTest(unittest.TestCase):
 
     def test_written_reviews(self):
         reviews = re.search(r'<ol class="review-list">(.*?)</ol>', self.html, re.S).group(1)
-        self.assertEqual(len(re.findall(r'<li class="review-item">', reviews)), 4)
+        self.assertEqual(len(re.findall(r'<li class="review-item">', reviews)), 6)
         self.assertIn('href="/watchlist/2026/#e', reviews)
         self.assertIn("For me, it&rsquo;s the best anime of all time.", reviews)
         self.assertIn("Finally, after years, I&rsquo;ve finished this series.", reviews)

@@ -212,6 +212,7 @@ entries:
     kind: movie
     rating: 7.5
     where: Plaza Senayan XXI Infinity Vision
+    tmdb: movie/1003596
     imdb: tt21357150
     review: |
       Watched it in an Infinity Vision hall at Plaza Senayan XXI, Disney's certification for screens at least 45 feet wide with 7.1 or Dolby Atmos sound.
@@ -225,6 +226,7 @@ entries:
     kind: movie
     rating: 7.5
     where: Summarecon Mal Bekasi IMAX
+    tmdb: movie/1170608
     imdb: tt31378509
     review: |
       Watching it in IMAX meant the visuals and audio could be enjoyed to the fullest. From the beginning to the middle, the story is still engaging.
