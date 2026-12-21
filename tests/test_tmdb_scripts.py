@@ -110,8 +110,9 @@ class ClientTest(unittest.TestCase):
             raise urllib.error.HTTPError(request.full_url, 404, "nf", {}, None)
 
         with mock.patch.object(tmdb.time, "sleep") as sleep:
-            with self.assertRaises(urllib.error.HTTPError):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
                 tmdb.Client("s", urlopen=urlopen).get("/x")
+        ctx.exception.close()
         sleep.assert_not_called()
 
     def test_from_env_exits_without_token(self):

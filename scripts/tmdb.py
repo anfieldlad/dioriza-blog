@@ -32,7 +32,9 @@ class Client:
                     return response.read()
             except urllib.error.HTTPError as error:
                 if attempt < 2 and (error.code == 429 or error.code >= 500):
-                    time.sleep(self._delay(error))
+                    delay = self._delay(error)
+                    error.close()  # release the response before retrying
+                    time.sleep(delay)
                     continue
                 raise
             except urllib.error.URLError:
