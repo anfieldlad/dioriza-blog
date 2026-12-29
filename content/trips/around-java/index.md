@@ -65,7 +65,7 @@ Our *mudik* trip, after celebrating Eid in Jakarta with my wife's family.
 21–22 June 2025 · Pineus Tilu Riverside Camping Ground
 {.trip-meta}
 
-Three of us went camping this time: my wife, a relative, and me. We stopped at the tea plantations, ate at Nawasena Country House & Eatery, and had coffee at Malabar Mountain Coffee before reaching Pineus Tilu. We slept in a riverside tent among the pines and cooked together that night.
+Three of us went camping this time: my wife, our nephew, and me. We stopped at the tea plantations, ate at Nawasena Country House & Eatery, and had coffee at Malabar Mountain Coffee before reaching Pineus Tilu. We slept in a riverside tent among the pines and cooked together that night.
 
 The morning was foggy. We lay in the hammock, then played badminton and frisbee by the river. Warung Kopi Gunung was the last stop before home.
 
