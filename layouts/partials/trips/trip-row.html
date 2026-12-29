@@ -3,7 +3,7 @@
   <a class="trip-row-link" href="{{ $p.RelPermalink }}">
     {{ partial "trips/photo-or-fallback.html" (dict "page" $p "size" "thumb") }}
     <span class="trip-row-text">
-      <span class="trip-row-title">{{ if $t.cancelled }}<s>{{ $p.Params.city }}</s>{{ else }}{{ $p.Params.city }}{{ end }}<span class="meta"> · {{ $p.Params.country }}</span></span>
+      <span class="trip-row-title">{{ if $t.cancelled }}<s>{{ $p.Params.city }}</s>{{ else if $p.Params.compilation }}{{ $p.Title }}{{ else }}{{ $p.Params.city }}{{ end }}<span class="meta"> · {{ $p.Params.country }}</span></span>
       <span class="meta">{{ $p.Params.highlights }}</span>
     </span>
   </a>

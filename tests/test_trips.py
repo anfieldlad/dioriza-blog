@@ -9,7 +9,7 @@ import unittest
 
 from tests import site
 
-TRIPS = ["tokyo-2018", "singapore-2019", "osaka-kyoto-2019", "cancelled-singapore-2020", "tokyo-2023", "umroh-2024"]
+TRIPS = ["tokyo-2018", "singapore-2019", "osaka-kyoto-2019", "cancelled-singapore-2020", "tokyo-2023", "umroh-2024", "around-java"]
 
 
 def front_matter(slug):
@@ -26,12 +26,13 @@ class BundleTest(unittest.TestCase):
     def test_front_matter_fields(self):
         for slug in TRIPS:
             fm = front_matter(slug)
-            for key in ("title", "slug", "summary", "aliases", "country", "city", "highlights", "status"):
+            for key in ("title", "slug", "summary", "country", "city", "highlights", "status"):
                 self.assertIn(key, fm, f"{slug}: {key}")
             self.assertIn(fm["status"], ("done", "cancelled"))
             if fm["status"] == "done":
                 self.assertLessEqual(fm["start"], fm["end"], slug)
-                self.assertGreaterEqual(len(fm["route"]), 2, slug)
+                if "compilation" not in fm:
+                    self.assertGreaterEqual(len(fm["route"]), 2, slug)
 
     def test_tokyo_2023_matches_the_spec(self):
         fm = front_matter("tokyo-2023")
@@ -290,9 +291,9 @@ class TripsIndexTest(unittest.TestCase):
 
     def test_grouped_by_year_newest_first(self):
         years = re.findall(r'<h2 id="y(\d{4})">', self.html)
-        self.assertEqual(years, ["2024", "2023", "2020", "2019", "2018"])
+        self.assertEqual(years, ["2026", "2024", "2023", "2020", "2019", "2018"])
         rows = re.findall(r'<li class="trip-row[^"]*">.*?href="/trips/([^/]+)/"', self.html, re.S)
-        self.assertEqual(rows, ["umroh-2024", "tokyo-2023", "cancelled-singapore-2020", "osaka-kyoto-2019", "singapore-2019", "tokyo-2018"])
+        self.assertEqual(rows, ["around-java", "umroh-2024", "tokyo-2023", "cancelled-singapore-2020", "osaka-kyoto-2019", "singapore-2019", "tokyo-2018"])
 
     def test_row_content(self):
         row = re.search(r'<li class="trip-row">(?:(?!</li>).)*tokyo-2023(?:(?!</li>).)*</li>', self.html, re.S).group(0)
@@ -306,6 +307,45 @@ class TripsIndexTest(unittest.TestCase):
         row = re.search(r'<li class="trip-row is-cancelled">(.*?)</li>', self.html, re.S).group(1)
         self.assertIn("<s>", row)
         self.assertIn('<span class="trip-status">Cancelled</span>', row)
+
+
+class CompilationTest(unittest.TestCase):
+    PLACES = ["Tawangmangu and Semarang", "Lembang", "Yogyakarta, Surabaya, and Batu", "Pangalengan",
+              "Bandung, Magetan, Madiun, and Surakarta", "Sukabumi", "Salatiga, Magetan, and Yogyakarta", "Bogor"]
+
+    def setUp(self):
+        self.html = site.read("/trips/around-java/")
+
+    def test_index_lists_every_trip_with_its_year(self):
+        nav = re.search(r'<nav class="trip-day-index"[^>]*>(.*?)</nav>', self.html, re.S).group(1)
+        items = re.findall(r'<a href="#([^"]+)">([^<]+)</a><span class="meta">(\d{4})</span>', nav)
+        self.assertEqual([name for _, name, _ in items], self.PLACES)
+        self.assertEqual([year for _, _, year in items], ["2024"] + ["2025"] * 3 + ["2026"] * 4)
+        for anchor, _, _ in items:
+            self.assertIn(f'<h3 id="{anchor}">', self.html)
+
+    def test_card_counts_trips_instead_of_one_long_trip(self):
+        card = re.search(r'<dl class="trip-card">(.*?)</dl>', self.html, re.S).group(1)
+        self.assertEqual(re.findall(r"<dt>([^<]+)</dt>", card), ["Dates", "Trips", "Regions"])
+        self.assertIn("June 2024 – November 2026", card)
+        self.assertIn('8<span class="meta"> · 34 days in total</span>', card)
+        self.assertNotIn("898", card)
+
+    def test_every_trip_has_a_date_line(self):
+        self.assertEqual(self.html.count('<p class="trip-meta">'), 8)
+        self.assertNotIn("{.trip-meta}", self.html)
+
+    def test_row_uses_the_title_and_it_is_never_the_latest_trip(self):
+        index = site.read("/trips/")
+        self.assertRegex(index, r'<span class="trip-row-title">Around Java: 2024, 2025 and 2026<')
+        lead = re.search(r'<section class="trip-lead"[^>]*>(.*?)</section>', index, re.S).group(1)
+        self.assertNotIn("/trips/around-java/", lead)
+        self.assertNotIn("/trips/around-java/", site.read("/"))
+
+    def test_incomplete_compilation_fails_build(self):
+        code, log, _ = build_copy(edit_trip("around-java", lambda t: t.replace("trips = 8\n", "", 1)))
+        self.assertNotEqual(code, 0)
+        self.assertIn('compilation needs "trips", "days" and "regions"', log)
 
 
 class UmrohHeroTest(unittest.TestCase):

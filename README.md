@@ -118,6 +118,19 @@ The build checks these keys (`layouts/partials/trips/trip.html`) and fails with 
 - `city` is required.
 - `start` and `end` are required for `done` trips, and `end` must not be before `start`.
 
+### Several trips on one page
+
+`content/trips/around-java/index.md` collects short local trips. A page like this has a `[compilation]` table, which must come last in the front matter:
+
+```toml
+[compilation]
+trips = 8
+days = 34
+regions = ["West Java", "Central Java", "Yogyakarta", "East Java"]
+```
+
+`start` and `end` cover the first and last trip. The page is listed under the year it ends and is never picked as "Latest trip". Use `## 2026` for years and `### Bogor` for trips; the trips become the sticky index. Put the date line under each heading, followed by `{.trip-meta}` on the next line. When you add a trip, update `trips`, `days`, `end`, the title and `CompilationTest`.
+
 ### Day index and sections
 
 Write each day as a `## Day N: Title` heading. The headings become the sticky day index (chips on mobile), and the current day is highlighted while you scroll. Costs go under `## Costs` and practical notes under `## Details`.
