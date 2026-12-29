@@ -68,7 +68,7 @@ Our *mudik* trip, after celebrating Eid in Jakarta with my wife's family.
 
 - **Wednesday, 2 April: Jakarta to Yogyakarta.** Checked in at Greenhost Boutique Hotel Prawirotaman.
 - **Thursday, 3 April: Yogyakarta to Surabaya.** A morning around Prawirotaman: My Little Warung, the traditional market, Lokabana, and roadside *gudeg* (young jackfruit stew). After checkout, midday prayer at Masjid Gedhe Kauman, a meal at Bale Raos, then a walk around Alun-Alun Utara and coffee at HSCO. Had Some Coffee. We left for Surabaya later that day.
-- **Friday, 4 April: Surabaya.** Time with family, Soto Madura Imam Bonjol, coffee at Blue Doors, and a film at Trans Icon Mall.
+- **Friday, 4 April: Surabaya.** Time with family, Soto Madura Imam Bonjol, coffee at Blue Doors, and [*Jumbo*](/watchlist/2025/#e10) at Trans Icon Mall.
 - **Saturday, 5 April: Surabaya to Batu.** A slow day with family, then on to Villa Qianna in the late afternoon.
 - **Sunday, 6 April: Batu.** Family time at the villa, my younger cousin's wedding, and a stop at Retrorika Coffee Bar & Resto near the venue.
 - **Monday, 7 April: Batu to Jakarta.** The journey home.
@@ -97,7 +97,7 @@ The longest one: Eid in Bandung with my family, then Magetan to see my wife's fa
 - **Sunday, 22 March: Bandung.** Padel at Sydney Social Club in Arcamanik, family portraits at Jonas Photo with a crescent moon backdrop, and [*Na Willa*](/watchlist/2026/#e4) at Trans Studio Mall.
 - **Monday, 23 March: Bandung to Magetan.** A day on the road to my wife's family home.
 - **Tuesday, 24 March: Magetan.** A quiet day with family, among the rice fields.
-- **Wednesday, 25 March: Madiun and back.** Suncity Mall, where we watched *Na Willa* again, then Pahlawan Religi Center with its miniature Kaaba, Eiffel Tower, and Statue of Liberty.
+- **Wednesday, 25 March: Madiun and back.** Suncity Mall, where we watched *Na Willa* for the second time, then Pahlawan Religi Center with its miniature Kaaba, Eiffel Tower, and Statue of Liberty.
 - **Thursday, 26 March: Magetan.** A meal at Warung Eropa and a stop at a nearby mosque.
 - **Friday, 27 March: Magetan to Surakarta.** Morning coffee at White Desk Coffee, Friday prayer, then Pura Mangkunegaran and Pracima Tuin. We stayed at Aston Solo Hotel.
 - **Saturday, 28 March: Surakarta to Jakarta.** Breakfast at Soto Triwindu (Hj. Yoso Sumarto), coffee at Loske Coffee Service, and the journey home.
