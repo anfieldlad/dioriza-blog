@@ -35,7 +35,7 @@ Not every trip needs a passport. These are all nine local trips I took from 2024
 
 - **Friday, 12 April: Jakarta to Kediri via Prambon.** We left at 2 a.m., stopped in Prambon, then went on to Kediri and checked in at Hotel Penataran.
 - **Saturday, 13 April: Kediri.** Dinner at Nasi Pecel Tumpang Bu Anik: rice and vegetables with peanut sauce and *tumpang*, a sauce of aged tempeh.
-- **Sunday, 14 April: Kediri.** Breakfast at Soto Podjok on Jalan Dhoho, a film at Golden Kediri, and a stop at Rocabana, a café.
+- **Sunday, 14 April: Kediri.** Breakfast at Soto Podjok on Jalan Dhoho, *Siksa Kubur* (*Grave Torture*) at Golden Kediri, and a stop at Rocabana, a café.
 - **Monday, 15 April: Prambon to Surakarta.** We set off from Prambon at 3 p.m. and checked in at Grand Mercure Solo Baru. Dinner was at Wedangan Mbak Wiryo, then back to the hotel.
 - **Tuesday, 16 April: Surakarta to Jakarta.** Goat satay and spicy *thengkleng* (goat bone stew) at Pak Manto. After checkout we visited The Park mall and the Sheikh Zayed Grand Mosque, then went home to Jakarta.
 
