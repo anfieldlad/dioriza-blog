@@ -34,7 +34,7 @@ class YearPageTest(unittest.TestCase):
     def test_movies_and_series_interleave_in_watch_order(self):
         titles = re.findall(r'<h3 class="watch-title"><a [^>]*>([^<]+)</a>', self.html)
         self.assertEqual(titles[:5], ["Leanne: Season 1 (2025)", "Frieren: Season 2", "One Piece: Season 2", "Na Willa", "Tunggu Aku Sukses Nanti"])
-        self.assertEqual(titles[-3:], ["Avengers: Doomsday", "Dune: Part Three", "Dune: Prophecy: Season 1"])
+        self.assertEqual(titles[-3:], ["Avengers: Doomsday", "Dune: Part Three", "Dune: Prophecy: Season 1 (2024)"])
         self.assertIn('<span class="watch-n">1</span>', self.html)
 
     def test_fact_row_is_computed_from_data(self):

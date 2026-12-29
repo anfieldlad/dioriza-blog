@@ -24,7 +24,7 @@ class RecentTest(unittest.TestCase):
 
     def test_card_content(self):
         card = re.search(r'<li class="recent-item">(.*?)</li>', self.block, re.S).group(1)
-        self.assertIn("Dune: Prophecy: Season 1", card)
+        self.assertIn("Dune: Prophecy: Season 1 (2024)", card)
         self.assertRegex(card, r'<span class="rating-chip"><span class="visually-hidden">Rated </span>[0-9.]+<span class="visually-hidden"> out of 10</span></span>')
         self.assertRegex(card, r'class="recent-where meta">[^<]+<')
         self.assertRegex(card, r'<img [^>]*alt=""')
@@ -36,7 +36,7 @@ class LatestReviewTest(unittest.TestCase):
 
     def test_latest_review_is_dune_prophecy(self):
         self.assertIn('<h2 id="review-title">Latest review</h2>', self.block)
-        self.assertIn("Dune: Prophecy: Season 1", self.block)
+        self.assertIn("Dune: Prophecy: Season 1 (2024)", self.block)
         self.assertIn('href="/watchlist/2026/#e31"', self.block)
         self.assertIn(">Read the review →</a>", self.block)
 
