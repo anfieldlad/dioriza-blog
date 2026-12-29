@@ -9,7 +9,7 @@ OLD_URLS = [l.strip() for l in FIXTURE.read_text().splitlines() if l.strip()]
 
 NEW_PAGES = [
     "/watchlist/", "/watchlist/2026/", "/watchlist/2019/",
-    "/trips/", "/trips/tokyo-2023/", "/trips/cancelled-singapore-2020/",
+    "/trips/", "/trips/around-java/", "/trips/tokyo-2023/", "/trips/cancelled-singapore-2020/",
     "/notes/", "/notes/it-project-paradox/",
 ]
 

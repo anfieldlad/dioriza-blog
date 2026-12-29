@@ -36,9 +36,9 @@ class ArchiveTemplateTest(unittest.TestCase):
         self.assertEqual(len(re.findall(r'<li class="archive-row">', html)), 8)
         self.assertNotIn('class="pagination"', html)
 
-    def test_trips_index_lists_all_six_trips(self):
+    def test_trips_index_lists_every_trip(self):
         html = site.read("/trips/")
-        self.assertEqual(len(re.findall(r'<li class="?trip-row[ "]', html)), 6)
+        self.assertEqual(len(re.findall(r'<li class="?trip-row[ "]', html)), 7)
 
     def test_home_lists_recent_posts_without_pages(self):
         html = site.read("/")
