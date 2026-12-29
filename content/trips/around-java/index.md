@@ -22,7 +22,7 @@ days = 39
 regions = ["West Java", "Central Java", "Yogyakarta", "East Java"]
 +++
 
-Not every trip needs a passport. These are all nine local trips I took from 2024 to 2026, in the order they happened. I left out day trips around Greater Jakarta and our monthly visits to Bandung, where we stay at my parents' house. Three of the nine were *mudik*, the yearly journey home to family for Eid.
+Not every trip needs a passport. These are all nine local trips I took from 2024 to 2026, in the order they happened. I left out day trips around Greater Jakarta and our (almost) monthly visits to Bandung, where we stay at my parents' house. Three of the nine were *mudik*, the yearly journey home to family for Eid.
 
 ## 2024
 
