@@ -107,7 +107,7 @@ Across Java with my wife: a day of stops in Salatiga, her family home in Magetan
 
 - **Friday, 13 November: Jakarta to Magetan via Salatiga.** Breakfast at Soto Reksa Pak Bas, then Omah Kriya Salatiga, Pasar Raya II, Banonna Heritage, and 1915 Arts Koffie Huis. We ate beef satay at Sate Sapi Suruh Bu Harkim and picked up chicken from Ayam Gandu before reaching Magetan that night.
 - **Saturday, 14 November: Magetan.** A slow day at home with family.
-- **Sunday, 15 November: Magetan.** Car Free Day around the town square, the Kilometre Zero marker, Pasar Baru, and Masjid Agung Baitussalam, with a traditional dance performance and snacks from the morning market.
+- **Sunday, 15 November: Magetan.** Car Free Day around Alun-Alun Magetan (the town square), the Kilometre Zero marker, and Pasar Baru, with a traditional dance performance and snacks from the morning market.
 - **Monday, 16 November: Magetan to Yogyakarta.** Coffee at Space Roastery, then a walk back to the hotel past Tugu Yogyakarta. At night, a GrabCar to Oseng-Oseng Mercon Bu Narti (very spicy stir-fried beef) and a walk to Malioboro.
 - **Tuesday, 17 November: Yogyakarta to Jakarta.** A morning walk to Lupis Mbah Satinem for sticky rice cakes, a run around Mangkubumi, and coffee at Burabura Coffee. Lunch at Pawon Tempuran, then home.
 
