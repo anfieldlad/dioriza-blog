@@ -20,11 +20,11 @@ class RecentTest(unittest.TestCase):
 
     def test_six_newest_entries_latest_first(self):
         links = re.findall(r'<a class="recent-card" href="/watchlist/(\d{4})/#e(\d+)">', self.block)
-        self.assertEqual(links, [("2026", str(n)) for n in (30, 29, 28, 27, 26, 25)])
+        self.assertEqual(links, [("2026", str(n)) for n in (31, 30, 29, 28, 27, 26)])
 
     def test_card_content(self):
         card = re.search(r'<li class="recent-item">(.*?)</li>', self.block, re.S).group(1)
-        self.assertIn("Dune: Part Three", card)
+        self.assertIn("Dune: Prophecy: Season 1 (2024)", card)
         self.assertRegex(card, r'<span class="rating-chip"><span class="visually-hidden">Rated </span>[0-9.]+<span class="visually-hidden"> out of 10</span></span>')
         self.assertRegex(card, r'class="recent-where meta">[^<]+<')
         self.assertRegex(card, r'<img [^>]*alt=""')
@@ -34,10 +34,10 @@ class LatestReviewTest(unittest.TestCase):
     def setUp(self):
         self.block = section(site.read("/"), "review-title")
 
-    def test_latest_review_is_dune_part_three(self):
+    def test_latest_review_is_dune_prophecy(self):
         self.assertIn('<h2 id="review-title">Latest review</h2>', self.block)
-        self.assertIn("Dune: Part Three", self.block)
-        self.assertIn('href="/watchlist/2026/#e30"', self.block)
+        self.assertIn("Dune: Prophecy: Season 1 (2024)", self.block)
+        self.assertIn('href="/watchlist/2026/#e31"', self.block)
         self.assertIn(">Read the review →</a>", self.block)
 
     def test_pull_quote_uses_the_entry_quote(self):
@@ -46,14 +46,14 @@ class LatestReviewTest(unittest.TestCase):
         def add_quote(src):
             f = src / "data/watchlist/2026.yaml"
             f.write_text(f.read_text().replace(
-                "    where: Summarecon Mal Bekasi IMAX\n",
-                "    where: Summarecon Mal Bekasi IMAX\n    quote: The ending is where it falls short.\n"))
+                "    where: HBO Max\n",
+                "    where: HBO Max\n    quote: Like Game of Thrones mixed with Star Wars.\n"))
 
         code, log, out = build_copy(add_quote)
         self.assertEqual(code, 0, log)
         block = section((out / "index.html").read_text(), "review-title")
         quote = re.search(r'<blockquote class="pull">\s*<p>(.*?)</p>', block, re.S).group(1)
-        self.assertEqual(quote.strip(), "The ending is where it falls short.")
+        self.assertEqual(quote.strip(), "Like Game of Thrones mixed with Star Wars.")
 
     def test_pull_quote_falls_back_to_first_sentence(self):
         from tests.test_trips import build_copy
@@ -66,7 +66,7 @@ class LatestReviewTest(unittest.TestCase):
         self.assertEqual(code, 0, log)
         block = section((out / "index.html").read_text(), "review-title")
         quote = re.search(r'<blockquote class="pull">\s*<p>(.*?)</p>', block, re.S).group(1)
-        self.assertTrue(quote.startswith("Watching it in IMAX"), quote)
+        self.assertTrue(quote.startswith("Watching it feels different"), quote)
         self.assertTrue(quote.rstrip().endswith((".", "!", "?")), quote)
         self.assertNotIn("<", quote)
 
