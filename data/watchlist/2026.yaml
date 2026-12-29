@@ -236,6 +236,7 @@ entries:
     kind: series
     rating: 7.5
     where: HBO Max
+    tmdb: tv/90228
     imdb: tt10466872
     link: https://www.rottentomatoes.com/tv/dune_prophecy/s01
     review: |
