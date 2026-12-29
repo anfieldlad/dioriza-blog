@@ -124,8 +124,8 @@ The build checks these keys (`layouts/partials/trips/trip.html`) and fails with 
 
 ```toml
 [compilation]
-trips = 8
-days = 34
+trips = 9
+days = 39
 regions = ["West Java", "Central Java", "Yogyakarta", "East Java"]
 ```
 

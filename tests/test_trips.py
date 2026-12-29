@@ -310,7 +310,7 @@ class TripsIndexTest(unittest.TestCase):
 
 
 class CompilationTest(unittest.TestCase):
-    PLACES = ["Tawangmangu and Semarang", "Lembang", "Yogyakarta, Surabaya, and Batu", "Pangalengan",
+    PLACES = ["Kediri and Surakarta", "Tawangmangu and Semarang", "Lembang", "Yogyakarta, Surabaya, and Batu", "Pangalengan",
               "Bandung, Magetan, Madiun, and Surakarta", "Sukabumi", "Salatiga, Magetan, and Yogyakarta", "Bogor"]
 
     def setUp(self):
@@ -320,19 +320,19 @@ class CompilationTest(unittest.TestCase):
         nav = re.search(r'<nav class="trip-day-index"[^>]*>(.*?)</nav>', self.html, re.S).group(1)
         items = re.findall(r'<a href="#([^"]+)">([^<]+)</a><span class="meta">(\d{4})</span>', nav)
         self.assertEqual([name for _, name, _ in items], self.PLACES)
-        self.assertEqual([year for _, _, year in items], ["2024"] + ["2025"] * 3 + ["2026"] * 4)
+        self.assertEqual([year for _, _, year in items], ["2024"] * 2 + ["2025"] * 3 + ["2026"] * 4)
         for anchor, _, _ in items:
             self.assertIn(f'<h3 id="{anchor}">', self.html)
 
     def test_card_counts_trips_instead_of_one_long_trip(self):
         card = re.search(r'<dl class="trip-card">(.*?)</dl>', self.html, re.S).group(1)
         self.assertEqual(re.findall(r"<dt>([^<]+)</dt>", card), ["Dates", "Trips", "Regions"])
-        self.assertIn("June 2024 – November 2026", card)
-        self.assertIn('8<span class="meta"> · 34 days in total</span>', card)
-        self.assertNotIn("898", card)
+        self.assertIn("April 2024 – November 2026", card)
+        self.assertIn('9<span class="meta"> · 39 days in total</span>', card)
+        self.assertNotIn("962", card)
 
     def test_every_trip_has_a_date_line(self):
-        self.assertEqual(self.html.count('<p class="trip-meta">'), 8)
+        self.assertEqual(self.html.count('<p class="trip-meta">'), 9)
         self.assertNotIn("{.trip-meta}", self.html)
 
     def test_row_uses_the_title_and_it_is_never_the_latest_trip(self):
@@ -343,7 +343,7 @@ class CompilationTest(unittest.TestCase):
         self.assertNotIn("/trips/around-java/", site.read("/"))
 
     def test_incomplete_compilation_fails_build(self):
-        code, log, _ = build_copy(edit_trip("around-java", lambda t: t.replace("trips = 8\n", "", 1)))
+        code, log, _ = build_copy(edit_trip("around-java", lambda t: t.replace("trips = 9\n", "", 1)))
         self.assertNotEqual(code, 0)
         self.assertIn('compilation needs "trips", "days" and "regions"', log)
 

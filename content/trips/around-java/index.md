@@ -4,27 +4,40 @@ date = 2026-12-29T09:00:00+07:00
 draft = false
 type = "trips"
 slug = "around-java"
-summary = "Eight local trips between June 2024 and November 2026: forest cabins, riverside tents, two Eid journeys to see family, and a lot of coffee."
+summary = "Nine local trips between April 2024 and November 2026: forest cabins, riverside tents, three Eid journeys to see family, and a lot of coffee."
 categories = ["travel"]
 destinations = ["java"]
 country = "Indonesia"
 city = "Java"
-start = 2024-06-15
+start = 2024-04-12
 end = 2026-11-29
-highlights = "Eight local trips, from Tawangmangu to Bogor"
+highlights = "Nine local trips, from Kediri to Bogor"
 status = "done"
 
 # One page for several trips: no single day count, listed under the year it ends,
 # and never picked as the "Latest trip".
 [compilation]
-trips = 8
-days = 34
+trips = 9
+days = 39
 regions = ["West Java", "Central Java", "Yogyakarta", "East Java"]
 +++
 
-Not every trip needs a passport. These are the eight I took around Java from June 2024 to November 2026, in the order they happened. Two of them were *mudik*, the yearly journey home to family for Eid.
+Not every trip needs a passport. These are the nine I took around Java from April 2024 to November 2026, in the order they happened. Three of them were *mudik*, the yearly journey home to family for Eid.
 
 ## 2024
+
+### Kediri and Surakarta
+
+12–16 April 2024 · Kediri and Grand Mercure Solo Baru
+{.trip-meta}
+
+*Mudik* after celebrating Eid in Jakarta with my wife's family.
+
+- **Friday, 12 April: Jakarta to Kediri via Prambon.** We left at 2 a.m., stopped in Prambon, then went on to Kediri for the night.
+- **Saturday, 13 April: Kediri.** Dinner at Nasi Pecel Tumpang Bu Anik: rice and vegetables with peanut sauce and *tumpang*, a sauce of aged tempeh.
+- **Sunday, 14 April: Kediri.** Breakfast at Soto Podjok on Jalan Dhoho, a film at Golden Kediri, and a stop at Rocabana, a café.
+- **Monday, 15 April: Prambon to Surakarta.** We set off from Prambon at 3 p.m. and checked in at Grand Mercure Solo Baru. Dinner was at Wedangan Mbak Wiryo, then back to the hotel.
+- **Tuesday, 16 April: Surakarta to Jakarta.** Goat satay and spicy *thengkleng* (goat bone stew) at Pak Manto. After checkout we visited The Park mall and the Sheikh Zayed Grand Mosque, then went home to Jakarta.
 
 ### Tawangmangu and Semarang
 
