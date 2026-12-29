@@ -39,6 +39,12 @@ entries:
     tmdb: tv/108545
     imdb: tt13016388
     link: https://www.rottentomatoes.com/tv/3_body_problem/s01
+  - title: Siksa Kubur
+    kind: movie
+    rating: 7.5
+    where: Golden Kediri
+    tmdb: movie/1119527
+    imdb: tt27004148
   - title: Inside Out 2
     kind: movie
     rating: 8.5
