@@ -243,6 +243,14 @@ class ErrorPathTest(unittest.TestCase):
         self.assertNotIn("nil", log)
 
 
+class CancelledSingaporeBoardTest(unittest.TestCase):
+    def test_page_shows_the_board_with_a_caption(self):
+        html = site.read("/trips/cancelled-singapore-2020/")
+        figure = re.search(r'<figure class="trip-hero">(.*?)</figure>', html, re.S).group(1)
+        self.assertRegex(figure, r'<img class="trip-photo trip-photo-hero" src="/trips/cancelled-singapore-2020/departure-board_[^"]+\.webp"')
+        self.assertIn('<figcaption class="meta">No photos from this one, so here is a departure board instead.</figcaption>', figure)
+
+
 class TripBodyLayoutTest(unittest.TestCase):
     def test_trip_without_days_has_no_index_column(self):
         html = site.read("/trips/cancelled-singapore-2020/")
