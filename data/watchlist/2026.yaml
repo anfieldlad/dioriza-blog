@@ -247,6 +247,8 @@ entries:
     kind: series
     rating: 7
     where: HBO Max
+    tmdb: tv/287620
+    imdb: tt27497393
     link: https://www.rottentomatoes.com/tv/stuart_fails_to_save_the_universe/s01
     review: |
       Having watched all of The Big Bang Theory, Young Sheldon and Georgie & Mandy, I'd call this the least funny show in the franchise. It's more mature and more creative than the others, and I liked its creative ideas, but the comedy is too thin.
